@@ -186,6 +186,7 @@ def main() -> None:
         "zh/publications/index.html",
         "zh/contact/index.html",
         "404.html",
+        "zh/404.html",
     ]
     for rel in expected_routes:
         if not (root / rel).is_file():
@@ -223,7 +224,8 @@ def main() -> None:
             if img_local is None or not img_local.is_file():
                 errors.append(f"{label}: og:image does not point to an existing generated asset: {doc.meta['og:image']}")
 
-        if label != "404.html":
+        is_error_page = label in {"404.html", "zh/404.html"}
+        if not is_error_page:
             if set(doc.alternates) != {"en", "zh-CN", "x-default"}:
                 errors.append(f"{label}: incomplete hreflang alternates {set(doc.alternates)}")
             for alt_lang, alt_href in doc.alternates.items():
@@ -233,7 +235,7 @@ def main() -> None:
                 if target_doc is None or target_doc.lang != want_lang:
                     errors.append(f"{label}: invalid {alt_lang} alternate -> {alt_href}")
         elif doc.meta.get("robots") != "noindex,follow":
-            errors.append("404.html: expected robots=noindex,follow")
+            errors.append(f"{label}: expected robots=noindex,follow")
 
         visible_text = " ".join(doc.visible_parts)
         if re.search(
@@ -274,7 +276,7 @@ def main() -> None:
     try:
         sitemap = ET.parse(root / "sitemap.xml")
         sitemap_urls = {node.text for node in sitemap.findall("{*}url/{*}loc")}
-        page_urls = {doc.canonical for p, doc in pages.items() if p.name != "404.html"}
+        page_urls = {doc.canonical for p, doc in pages.items() if p.relative_to(root).as_posix() not in {"404.html", "zh/404.html"}}
         if sitemap_urls != page_urls:
             errors.append(f"sitemap.xml mismatch: sitemap={len(sitemap_urls)} vs indexable={len(page_urls)}")
         if any("localhost" in (u or "") or "127.0.0.1" in (u or "") for u in sitemap_urls) and home_url.hostname not in {"localhost", "127.0.0.1"}:
@@ -301,6 +303,24 @@ def main() -> None:
             if htext.count("agent-network/agent-network.js") != 1 or htext.count("agent-network/agent-network.css") != 1:
                 errors.append(f"{home_rel}: expected agent-network CSS and JS loaded exactly once")
 
+    # Verify People directory anchors & non-empty group sections
+    published_people = [p for p in json.loads((ROOT / "data/people.json").read_text(encoding="utf-8")) if p.get("publish") is True and p.get("isExample") is False]
+    published_pubs = [p for p in json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8")) if p.get("publish") is True and p.get("isExample") is False]
+    for ppl_rel in ("people/index.html", "zh/people/index.html"):
+        ppl_doc = pages.get((root / ppl_rel).resolve())
+        if ppl_doc:
+            if "people-list" not in ppl_doc.ids:
+                errors.append(f"{ppl_rel}: missing #people-list container")
+            for person in published_people:
+                if person["id"] not in ppl_doc.ids:
+                    errors.append(f"{ppl_rel}: missing person anchor #{person['id']}")
+    for pub_rel in ("publications/index.html", "zh/publications/index.html"):
+        pub_doc = pages.get((root / pub_rel).resolve())
+        if pub_doc:
+            for pub in published_pubs:
+                if pub["id"] not in pub_doc.ids:
+                    errors.append(f"{pub_rel}: missing publication anchor #{pub['id']}")
+
     if errors:
         print("Verification failed:")
         for err in errors:
@@ -308,10 +328,10 @@ def main() -> None:
         raise SystemExit(1)
 
     total_bytes = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
-    en_count = sum(1 for p in pages if p.name != "404.html" and not p.relative_to(root).as_posix().startswith("zh/"))
-    zh_count = sum(1 for p in pages if p.relative_to(root).as_posix().startswith("zh/"))
+    en_count = sum(1 for p in pages if p.relative_to(root).as_posix() not in {"404.html", "zh/404.html"} and not p.relative_to(root).as_posix().startswith("zh/"))
+    zh_count = sum(1 for p in pages if p.relative_to(root).as_posix() != "zh/404.html" and p.relative_to(root).as_posix().startswith("zh/"))
     print(
-        f"PASS: {len(pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html); "
+        f"PASS: {len(pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html + zh/404.html); "
         "pure #000/#fff CSS, 6-node SVG geometry, optical favicons, canonical/hreflang, JSON-LD, local links & sitemap all valid."
     )
     print(f"Static output size: {total_bytes:,} bytes.")

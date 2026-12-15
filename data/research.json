@@ -1,119 +1,142 @@
 [
   {
     "id": "learning-self-improvement",
+    "levelEyebrow": "01 · Individual Agents",
     "title": "Learning & Self-Improvement",
     "jumpLabel": "01 Learning",
     "shortDescription": "Feedback, planning, and strategy revision.",
-    "description": "We investigate learning from feedback, strategy revision, and planning under uncertainty and limited resources.",
+    "leadQuestion": "When should an agent gather more evidence, revise a strategy, or distrust retrieved experience?",
+    "description": "We study how resource-bounded agents use feedback, retrieved trajectories, and verification checks across multi-step tasks without mistaking surface similarity for transferable progress.",
     "questions": [
-      "When should an agent gather information, revise a strategy, or spend more computation?",
-      "How can feedback support better decisions across long interactions?"
+      "When does a retrieved past trajectory accelerate multi-step search versus inducing negative transfer under changed observations?"
     ],
     "keywords": [
-      "Learning from feedback",
-      "Memory",
-      "Planning",
-      "Self-improvement"
+      "Trajectory retrieval",
+      "Selective memory gating",
+      "Planning under budgets",
+      "Strategy revision"
     ],
+    "featuredProjectSlugs": [
+      "wsdm-agentic-search"
+    ],
+    "featuredPublicationIds": [],
     "zh": {
+      "levelEyebrow": "01 · 个体智能体",
       "title": "学习与自我改进",
       "jumpLabel": "01 学习与改进",
       "shortDescription": "反馈利用、长期规划与策略修订。",
-      "description": "我们研究不确定性与有限计算资源条件下的反馈学习、策略修订与长期规划。",
+      "leadQuestion": "智能体在何时应当继续取证、修订策略，或拒绝表面相似的历史经验？",
+      "description": "我们研究受限预算下的智能体如何在多步交互中利用反馈、历史轨迹检索与门控校验改进决策，区分可迁移经验与误导性示范。",
       "questions": [
-        "智能体在何时应当收集更多信息、修订既有策略或投入额外计算？",
-        "反馈如何在长期交互过程中帮助智能体持续做出更好的决策？"
+        "跨任务检索到的历史示范何时加速多步搜索，何时又因初始观测状态不同而导致负迁移？"
       ],
       "keywords": [
-        "反馈学习",
-        "记忆机制",
-        "长期规划",
-        "自我改进"
+        "轨迹检索",
+        "选择性记忆门控",
+        "受限预算规划",
+        "策略修订"
       ]
     },
     "order": 1,
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-confirmed research direction; descriptive copy does not assert achieved results."
+      "User-confirmed research direction; consolidated single-layer format per AEL_Implementation.md."
     ]
   },
   {
     "id": "multi-agent-systems",
+    "levelEyebrow": "02 · Interactions",
     "title": "Multi-Agent Systems",
     "jumpLabel": "02 Systems",
     "shortDescription": "Cooperation, competition, and communication.",
-    "description": "We study cooperation, competition, communication, and adaptation across interacting LLM agents.",
+    "leadQuestion": "How do interacting LLM agents bargain, communicate, and adapt when counterparts also respond strategically?",
+    "description": "We analyze multi-round communication, strategic bargaining, and persuasion through controlled configuration comparisons and deterministic replay against responsive opponent families.",
     "questions": [
-      "How do communication, shared information, and incentives affect collective decisions?",
-      "How do agents adapt when other agents also change their behavior?"
+      "Which strategy changes actually alter executed multi-round actions and improve outcomes against strategic counterparts?"
     ],
     "keywords": [
-      "Communication",
-      "Cooperation",
-      "Competition",
-      "Coordination"
+      "Sequential bargaining",
+      "Strategic communication",
+      "Opponent simulation",
+      "Execution auditing"
+    ],
+    "featuredProjectSlugs": [
+      "glee-economic-games"
+    ],
+    "featuredPublicationIds": [
+      "hou2026strategy"
     ],
     "zh": {
+      "levelEyebrow": "02 · 多主体交互",
       "title": "多智能体系统",
       "jumpLabel": "02 多智能体系统",
       "shortDescription": "合作、竞争与多主体通信。",
-      "description": "我们研究交互式大语言模型智能体之间的合作、竞争、通信与相互适应。",
+      "leadQuestion": "当交互对手同样按策略演化时，智能体如何在多轮通信、议价与竞争中做出可靠决策？",
+      "description": "我们通过同身份受控配置对照与响应式对手离线回放，分析多轮语言博弈中的讨价还价、议价谈判与说服交互。",
       "questions": [
-        "通信机制、信息共享与激励设计如何影响多智能体的集体决策？",
-        "当交互对象同样在调整策略时，智能体应当如何适应？"
+        "哪些策略与顾问改动真正改变了多轮博弈中的实际执行动作，并在策略性对手面前改善结果？"
       ],
       "keywords": [
-        "多主体通信",
-        "合作博弈",
-        "竞争交互",
-        "协调机制"
+        "序贯议价",
+        "策略性通信",
+        "响应式对手模拟",
+        "执行审计"
       ]
     },
     "order": 2,
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-confirmed research direction; descriptive copy does not assert achieved results."
+      "User-confirmed research direction; consolidated single-layer format per AEL_Implementation.md."
     ]
   },
   {
     "id": "agent-economies",
+    "levelEyebrow": "03 · Collective Systems",
     "title": "Agent Economies",
     "jumpLabel": "03 Economies",
     "shortDescription": "Economic and financial simulations.",
-    "description": "We study incentives, agent loyalty, and collective outcomes through economic and financial simulations.",
+    "leadQuestion": "How do individual agent decisions aggregate into surplus division, loyalty to principals, and evidence-grounded financial outcomes?",
+    "description": "We evaluate delegated agents by the utility and evidentiary provenance they deliver to human principals across simulated markets, bilateral negotiations, and structured financial workflows.",
     "questions": [
-      "How should we evaluate agents acting on behalf of people?",
-      "What individual and collective outcomes arise in economic and financial simulations?"
+      "How can task completion mask principal-agent loyalty failures or ungrounded financial judgments?"
     ],
     "keywords": [
-      "Incentives",
-      "Economic simulation",
-      "Financial simulation",
-      "Agent loyalty"
+      "Principal-agent loyalty",
+      "Surplus distribution",
+      "Evidence attribution",
+      "Financial workflows"
+    ],
+    "featuredProjectSlugs": [
+      "glee-economic-games",
+      "finnlp-financial-agents"
+    ],
+    "featuredPublicationIds": [
+      "hou2027task"
     ],
     "zh": {
+      "levelEyebrow": "03 · 集体与经济系统",
       "title": "智能体经济",
       "jumpLabel": "03 智能体经济",
       "shortDescription": "激励机制、忠诚度与经济金融模拟。",
-      "description": "我们通过经济与金融模拟环境研究激励机制、委托代理忠诚度（agent loyalty）以及多主体集体结果。",
+      "leadQuestion": "个体智能体的微观决策如何汇聚为剩余分配、委托代理忠诚度与金融判断质量？",
+      "description": "我们以委托人真实效用与证据可追溯性为基准，在双边经济博弈与结构化金融工作流中评估代理人的忠诚度与集体结果。",
       "questions": [
-        "应当如何评估代表人类委托人行事的智能体，区分任务表面完成与委托人真实效用？",
-        "在经济与金融模拟环境中，个体策略与交互会产生怎样的个体收益与集体结果？"
+        "任务表面完成如何掩盖委托代理剩余流失，或掩盖缺乏准入证据支撑的金融判断？"
       ],
       "keywords": [
-        "激励机制",
-        "经济模拟",
-        "金融模拟",
-        "智能体忠诚度"
+        "委托代理忠诚度",
+        "交易剩余分配",
+        "金融证据归因",
+        "经济与金融模拟"
       ]
     },
     "order": 3,
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-confirmed research direction; includes human institutions and economic systems formed among AI agents."
+      "User-confirmed research direction; consolidated single-layer format per AEL_Implementation.md."
     ]
   }
 ]
