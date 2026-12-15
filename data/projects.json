@@ -1,1 +1,196 @@
-[]
+[
+  {
+    "id": "glee-economic-games",
+    "slug": "glee-economic-games",
+    "title": "Multi-Agent Economic Games & Decision Auditing in GLEE",
+    "summary": "Strategic bargaining, negotiation, and persuasion agents, paired with a 430,964-match / 4.31M-decision evaluation archive and deterministic execution auditing from the NeurIPS 2026 IAB GLEE environment.",
+    "themeIds": [
+      "agent-economies",
+      "multi-agent-systems",
+      "learning-self-improvement"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "overview": "Economic games such as sequential bargaining, bilateral negotiation, and strategic persuasion expose failure modes that single-turn benchmarks miss: an LLM agent can satisfy surface protocol rules and complete deals while quietly conceding its principal's surplus or issuing non-executable terminal actions.\n\nOriginating from our participation in the NeurIPS 2026 IAB Workshop GLEE competition, this project maintains the Lab's core multi-agent game research asset: controlled competition agent configurations, a reconstructed corpus of 430,964 matches and 4.31 million sequential decisions, and an offline rule-aligned referee and decision-audit framework.",
+    "researchQuestions": [
+      "Which strategy modifications actually change executed actions and improve realized payoffs across multi-round economic games?",
+      "When does task completion mask principal-agent loyalty failures through surplus redistribution to strategic counterparts?",
+      "How can deterministic execution guards and offline replay audit candidate LLM proposals before irreversible economic commitments occur?"
+    ],
+    "approach": "We separate decision quality across three layers—protocol execution, step-level action selection under identical information states, and realized utility / surplus division. Across 29 same-identity configuration comparisons and 10,881 per-match randomized LLM-advisor trials in GLEE, we pair empirical payoff accounting with deterministic rule-aligned replay against responsive opponent families.",
+    "findings": [
+      "Across 430,964 matches and 4.31 million decisions in bargaining, negotiation, and persuasion, targeted quoting and signal-handling revisions produced measurable payoff gains, whereas an enabled LLM advisor modified economic actions in 77.7% of enabled matches yet reduced negotiation profit by 1.93 percentage points of private valuation (NeurIPS 2026 IAB Workshop, PMLR).",
+      "In 10,881 randomized bilateral negotiations, enabling the LLM decision module left deal-completion rates and joint surplus statistically unchanged while shifting surplus from the principal (-1.93 percentage points) to the counterpart (+1.70 percentage points), driven by reservation-price anchoring (32.1% of LLM offers placed directly at the principal's reservation price) and non-executable final-round counteroffers (AAAI 2027 Workshop on Loyal Agents, Contributed Talk)."
+    ],
+    "limitations": [
+      "Historical competition logs support fixed-trajectory auditing and randomized within-competition comparisons; counterfactual full-episode rollouts after mid-game deviations require responsive opponent simulation rather than static log replay.",
+      "Public releases expose verified manuscripts, aggregate statistics, and synthetic audit fixtures; raw competition dialogue release remains bounded by organizer data terms."
+    ],
+    "zh": {
+      "title": "多智能体经济博弈与决策审计（GLEE / IAB）",
+      "summary": "围绕 NeurIPS 2026 IAB Workshop GLEE 经济博弈环境构建的讨价还价、议价谈判与说服智能体，以及覆盖 430,964 场比赛与 431 万次序贯决策的评估与执行审计资产。",
+      "status": "进行中",
+      "overview": "序贯讨价还价（bargaining）、双边议价谈判（negotiation）与策略性说服（persuasion）等经济博弈，能够暴露出单轮任务评测难以察觉的失效模式：智能体表面上遵守协议并促成交易完成，却可能在博弈中悄然让渡委托人剩余，或在末轮发出不可执行的动作。\n\n该项目源于团队在 NeurIPS 2026 IAB Workshop GLEE 竞赛中的智能体开发与实证研究，沉淀为实验室的核心博弈与评测资产，包含受控策略演进配置、覆盖 430,964 场比赛与 431 万次决策的结构化对局档案，以及离线规则对齐的裁判与决策审计链路。",
+      "researchQuestions": [
+        "在多轮经济博弈中，哪些策略与顾问模块改动真正改变了实际执行动作并提升了终局收益？",
+        "任务表面成交何时以及如何通过“交易剩余再分配”掩盖智能体对委托人利益的忠诚度失效（loyalty failure）？",
+        "如何通过确定性执行约束与离线对局回放，在不可逆的经济承诺发生前审计 LLM 的候选决策？"
+      ],
+      "approach": "我们将智能体博弈表现拆解为执行层（动作合法性与可执行性）、决策层（同一信息状态下的动作对照）与结果层（委托人效用及双边剩余分配）三个维度。基于 GLEE 三类博弈中的 29 组同身份受控配置比较与 10,881 局按局随机对照实验，将大规模实证收益核算与针对多类响应式对手的离线确定性回放相结合。",
+      "findings": [
+        "在覆盖 430,964 场比赛与 431 万次决策的受控比较中，针对报价与信号处理的定向策略修订显著改善了收益；而启用 LLM 顾问虽在 77.7% 的启用局中改变了实际经济动作，却使按自身估值计的谈判利润下降 1.93 个百分点（NeurIPS 2026 IAB Workshop，收录于 PMLR）。",
+        "在 10,881 局按局随机分配的双边谈判中，启用 LLM 决策模块未显著改变成交率与联合剩余，却使委托人收益下降 1.93 个百分点、对手收益上升 1.70 个百分点；机制分析表明失效主要来自保留价锚定（32.1% 的报价直接落在委托人底价）以及末轮不可执行还价（AAAI 2027 Loyal Agents Workshop 口头报告）。"
+      ],
+      "limitations": [
+        "历史竞赛对局日志支持固定轨迹审计与赛内随机对照分析；对于中途改变动作后的整局反事实推演，需依赖响应式对手模拟器而非静态日志回放。",
+        "公开材料提供已核验论文定稿、汇总统计证据与合成审计样例；原始竞赛完整对话的公开范围受赛事方数据许可约束。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "paper",
+        "label": "Workshop Paper (IAB)",
+        "labelZh": "Workshop 论文（IAB）",
+        "url": "https://glee-competition.com/papers/2026/38",
+        "version": null
+      },
+      {
+        "type": "pdf",
+        "label": "Author Manuscript (PDF)",
+        "labelZh": "作者定稿（PDF）",
+        "url": "https://gy-hou.github.io/assets/pdf/hou2026-glee-camera-ready.pdf",
+        "version": "2026-11-17"
+      },
+      {
+        "type": "openreview",
+        "label": "OpenReview",
+        "labelZh": "OpenReview",
+        "url": "https://openreview.net/forum?id=ILmFfE0ZkH",
+        "version": null
+      },
+      {
+        "type": "website",
+        "label": "GLEE Competition",
+        "labelZh": "GLEE 竞赛官网",
+        "url": "https://glee-competition.com/",
+        "version": null
+      }
+    ],
+    "peopleIds": [
+      "guangyu-hou",
+      "khanh-chi-giang",
+      "huaduo-li",
+      "yijian-mei"
+    ],
+    "publicationIds": [
+      "hou2027task",
+      "hou2026strategy"
+    ],
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "wsdm-agentic-search",
+    "slug": "wsdm-agentic-search",
+    "title": "Trajectory Retrieval & Evaluation Asset for Agentic Search",
+    "summary": "Multi-domain trajectory corpus audit and reproducible retrieval-guidance harness across ALFWorld, WebShop, and HotpotQA (150 development tasks and 3,000 reference trajectories across 18,798 steps) built around WSDM Cup 2027.",
+    "themeIds": [
+      "learning-self-improvement"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "overview": "Retrieving historical demonstrations for interactive agents can either accelerate multi-step search or induce negative transfer when surface-similar tasks diverge in environment state. Built around the WSDM Cup 2027 Agentic Search challenge, this project develops a standardized multi-domain evaluation and trajectory-audit asset spanning embodied household planning (ALFWorld), interactive web shopping (WebShop), and multi-hop question answering (HotpotQA).\n\nThe asset pairs checksum-verified corpus inventories and fixed development/holdout splits with containerized dual-image execution and paired per-task audit protocols under a fixed open-weight agent backbone.",
+    "researchQuestions": [
+      "When does injecting retrieved cross-task trajectories help a fixed interactive agent versus causing negative transfer under mismatched initial observations?",
+      "Can lightweight sparse-dense rank agreement (BM25 and dense embeddings) selectively gate trajectory display more reliably than unconditional top-k injection?",
+      "How do step-level action budgets, latency caps, and partial-reward demonstrations affect cross-domain retrieval evaluation?"
+    ],
+    "approach": "We audit all 150 official development tasks and 3,000 reference trajectories (18,798 total interaction steps; 50 tasks and 1,000 trajectories per domain) with SHA-256 provenance checks, payload deduplication, and pre-registered 35/15 per-domain development/holdout splits. Using containerized linux/amd64 environments and a fixed Qwen3.5-9B agent configuration, we benchmark No Retrieval, Random, BM25, and Dense Static baselines alongside selective retrieval-gating candidates via paired task-level comparisons.",
+    "findings": [
+      "Corpus-level structural auditing verified 2,999 unique historical trajectory payloads across 18,798 interaction steps (median trajectory length 6 steps in ALFWorld and WebShop, 3 steps in HotpotQA) with zero task-ID overlap between reference banks and evaluation tasks.",
+      "Goal-collision diagnostics revealed sharp domain asymmetry: 36 of 50 ALFWorld development tasks match historical demonstrations with identical goal text, and 24 of 50 match demonstrations sharing identical goals but different initial observations and opening actions—establishing a concrete empirical testbed for selective trajectory gating."
+    ],
+    "limitations": [
+      "Official challenge datasets and starter-kit environments remain governed by WSDM Cup 2027 organizer access terms; restricted raw data and full run logs stay on authorized machines and are not redistributed publicly.",
+      "Full four-baseline serial runs and gated hybrid-retrieval ablations are currently in progress; no official leaderboard or held-out performance claims are asserted at this stage."
+    ],
+    "zh": {
+      "title": "智能体搜索轨迹检索与评测数据资产（WSDM Cup 2027）",
+      "summary": "面向 WSDM Cup 2027 Agentic Search 构建的多域轨迹语料审计与可复现检索引导评测资产，覆盖 ALFWorld、WebShop 与 HotpotQA 三类交互环境（150 项开发任务、3,000 条参考轨迹与 18,798 个交互步）。",
+      "status": "进行中",
+      "overview": "为交互式智能体检索历史示范轨迹既可能加速多步搜索，也可能在表面目标相似但初始环境状态不同的任务上引发负迁移。该项目围绕 WSDM Cup 2027 Agentic Search 挑战赛，构建跨越具身家务规划（ALFWorld）、交互式电商检索（WebShop）与多跳问答搜索（HotpotQA）的标准化多域数据审计与可复现评测资产。\n\n该资产将经哈希校验的轨迹清点、预先冻结的开发/留出集划分，与双容器隔离运行环境及固定开源权重基座下的逐题配对评测协议统一封装。",
+      "researchQuestions": [
+        "对于固定的交互式智能体，何时注入跨任务历史轨迹能够带来正向收益，何时又会因初始观测状态差异导致负迁移？",
+        "稀疏检索与稠密向量检索（BM25 与 Dense）的排名一致性信号，能否比无条件注入 top-k 轨迹更稳健地充当“选择性展示门控”？",
+        "环境步数预算、单题超时上限以及含部分奖励的历史示范，如何影响多域轨迹检索方法的真实收益评估？"
+      ],
+      "approach": "我们对三域共 150 项官方开发任务与 3,000 条参考轨迹（每域 50 题、1,000 条轨迹，合计 18,798 个交互步）完成了 SHA-256 完整性校验、去重清点与每域 35/15 的预冻结开发/留出划分；在固定 Qwen3.5-9B 模型配置与 linux/amd64 双容器评测环境下，对 No Retrieval、Random、BM25、Dense Static 四类基线及混合门控检索方案开展同题配对比较。",
+      "findings": [
+        "语料结构审计完成了全部 18,798 个交互步与 2,999 条独立历史轨迹负载的核验（ALFWorld 与 WebShop 轨迹步数中位数为 6 步，HotpotQA 为 3 步），确认各域历史库与开发任务之间不存在任务 ID 泄漏。",
+        "同目标冲突诊断揭示了显著的跨领域异质性：ALFWorld 中有 36/50 道开发题可在历史库中找到目标文本完全一致的示范，其中 24/50 道存在目标相同但初始观测与首步动作均不同的多条历史轨迹，为检验“选择性轨迹门控”提供了明确的实证判别场景。"
+      ],
+      "limitations": [
+        "赛事官方数据集受 WSDM Cup 2027 主办方访问条款约束，受限原始文件与完整交互日志仅保留在获授权设备上，不作公开二次分发。",
+        "四组官方基线的完整串行复现与选择性检索消融实验正在推进中，当前页面仅记录经核验的数据结构审计与评测协议，不主张排行榜或留出集性能增益。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "WSDM Cup 2027 Challenge",
+        "labelZh": "WSDM Cup 2027 赛事主页",
+        "url": "https://wsdm2027-cup.github.io/agenticsearch/",
+        "version": null
+      }
+    ],
+    "peopleIds": [],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "finnlp-financial-agents",
+    "slug": "finnlp-financial-agents",
+    "title": "Financial NLP & Evidence-Grounded Agent Evaluation (FinNLP)",
+    "summary": "Ongoing early-stage work on financial natural language processing and evidence-grounded decision evaluation for LLM agents in structured financial workflows.",
+    "themeIds": [
+      "agent-economies",
+      "learning-self-improvement"
+    ],
+    "status": "in-progress",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "overview": "Financial disclosures, risk assessments, and market-facing narratives require strict provenance between retrieved textual or tabular evidence and downstream agent judgments. We are developing an ongoing FinNLP workstream focused on evaluating and improving evidence-grounded reasoning, claim verification, and calibrated decision-making under realistic budget and information constraints.",
+    "researchQuestions": [
+      "How reliably do LLM agents ground financial classifications and risk judgments in admitted source evidence rather than parametric priors?",
+      "When additional evidence retrieval is costly or noisy, how should an agent decide whether further evidence gathering improves decision utility?"
+    ],
+    "approach": "We design controlled evaluation pipelines with frozen data splits, explicit evidence-attribution checks, and matched non-agentic or single-pass baselines so that multi-step retrieval and reasoning overhead is measured directly against decision accuracy and calibration.",
+    "findings": [],
+    "limitations": [
+      "This workstream is currently in active early-stage development; task protocols, benchmark splits, and empirical results will be published on this page once internal verification and reproducibility checks are complete."
+    ],
+    "zh": {
+      "title": "金融自然语言处理与证据约束智能体评测（FinNLP）",
+      "summary": "围绕金融自然语言处理（FinNLP）与结构化金融决策场景开展的在研项目，关注大语言模型智能体的证据核验、风险推理与可靠性评估。",
+      "status": "推进中",
+      "overview": "金融信息披露、风险评估与研究分析场景要求智能体在检索到的文本或表格证据与下游判断之间保持严格的可追溯性。我们正在推进 FinNLP 方向的在研工作流，重点探索受限信息与调用预算下大语言模型智能体的证据对齐推理、事实核验与校准决策评估。",
+      "researchQuestions": [
+        "大语言模型智能体在金融文本分类与风险判断中，多大程度上真正依赖准入证据（admitted evidence），而非参数化先验？",
+        "当进一步检索证据存在成本或噪声时，智能体应如何判断额外取证能否带来显著的决策效用增量？"
+      ],
+      "approach": "我们采用冻结数据划分、显式证据归因核对与同预算非智能体/单次推理基线对照的评测流程，将多步检索与推理开销同最终决策准确度及校准表现直接挂钩。",
+      "findings": [],
+      "limitations": [
+        "该项目目前处于早期稳步推进阶段；具体任务设置、数据划分回执与实证结果将在完成内部复现核验后公开更新。"
+      ]
+    },
+    "resources": [],
+    "peopleIds": [],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  }
+]

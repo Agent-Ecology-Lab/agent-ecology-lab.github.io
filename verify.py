@@ -273,8 +273,10 @@ def main() -> None:
         raise SystemExit(1)
 
     total_bytes = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+    en_count = sum(1 for p in pages if p.name != "404.html" and not p.relative_to(root).as_posix().startswith("zh/"))
+    zh_count = sum(1 for p in pages if p.relative_to(root).as_posix().startswith("zh/"))
     print(
-        f"PASS: {len(pages)} HTML pages verified (6 English routes + 6 Chinese /zh/ routes + 404.html); "
+        f"PASS: {len(pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html); "
         "pure #000/#fff CSS, 6-node SVG geometry, optical favicons, canonical/hreflang, JSON-LD, local links & sitemap all valid."
     )
     print(f"Static output size: {total_bytes:,} bytes.")

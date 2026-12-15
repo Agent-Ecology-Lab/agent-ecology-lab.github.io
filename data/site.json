@@ -21,13 +21,13 @@
   "defaultShowExamples": false,
   "contentStatus": {
     "people": "user-provided",
-    "projects": "not-imported",
-    "publications": "not-imported"
+    "projects": "imported",
+    "publications": "imported"
   },
   "sourceNotes": [
     "user-provided GitHub organization URL",
-    "Founder name, current study, and finance background are user-provided.",
-    "Empty public project and publication arrays mean verified records have not been imported; they do not assert an absence of research or publications."
+    "Team member names, academic backgrounds, institutions, personal websites, and OpenReview profiles are user-provided.",
+    "Projects (GLEE/IAB economic games, WSDM Cup 2027 Agentic Search asset, and ongoing FinNLP workstream) and two accepted top-conference workshop papers are imported from verified user repositories."
   ],
   "navigation": [
     {

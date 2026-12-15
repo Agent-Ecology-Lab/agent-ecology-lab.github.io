@@ -548,6 +548,12 @@
               "label": {
                 "type": "string"
               },
+              "labelZh": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "url": {
                 "type": "string",
                 "format": "uri"
@@ -749,6 +755,13 @@
               "format": "uri"
             },
             "pdf": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "openreview": {
               "type": [
                 "string",
                 "null"
