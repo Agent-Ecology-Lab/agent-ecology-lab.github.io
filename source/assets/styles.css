@@ -370,23 +370,28 @@ main {
 
 /* Home Hero */
 .hero {
-  padding-top: var(--hero-padding-top, 2.5rem);
-  padding-bottom: var(--hero-padding-bottom, 3.5rem);
+  padding-top: clamp(1.75rem, 3vw, 2.75rem);
+  padding-bottom: clamp(2rem, 3.5vw, 3.25rem);
   border-bottom: 1px solid #000;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: center;
-  gap: 64px;
+  gap: 36px;
 }
 
 .hero h1 {
   margin-bottom: 24px;
-  font-size: var(--text-display, 2.5rem);
+  font-size: clamp(2.5rem, 4.4vw, 3.875rem);
   line-height: var(--leading-display, 1.08);
   letter-spacing: var(--tracking-display, -0.035em);
+}
+
+html[lang="zh-CN"] .hero h1 {
+  font-size: clamp(2.125rem, 4.05vw, 3.5rem);
+  line-height: 1.16;
 }
 
 .hero h1 span {
@@ -399,7 +404,8 @@ main {
 
 .hero-mark {
   width: 100%;
-  max-width: 340px;
+  max-width: 560px;
+  min-width: 0;
   justify-self: end;
 }
 
@@ -1472,7 +1478,7 @@ html[lang="zh-CN"] .person-meta-item dt {
   }
 
   .hero-grid {
-    gap: 36px;
+    gap: 24px;
   }
 
   .theme-card {
@@ -1507,11 +1513,12 @@ html[lang="zh-CN"] .person-meta-item dt {
 
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 24px;
   }
 
   .hero h1 {
     max-width: 16ch;
+    font-size: clamp(2.25rem, 8.8vw, 3.25rem);
   }
 
   html[lang="zh-CN"] .hero h1 {
@@ -1520,8 +1527,8 @@ html[lang="zh-CN"] .person-meta-item dt {
   }
 
   .hero-mark {
-    width: 184px;
-    max-width: 60%;
+    width: min(100%, 480px);
+    max-width: 100%;
     justify-self: center;
   }
 

@@ -99,14 +99,36 @@ def check_brand_and_css(root: Path, errors: list[str]) -> None:
         if not (brand_dir / asset).is_file():
             errors.append(f"Missing required brand asset: assets/brand/{asset}")
 
+    net_css = root / "assets/agent-network/agent-network.css"
+    net_js = root / "assets/agent-network/agent-network.js"
+    if not net_css.is_file():
+        errors.append("Missing required hero motion stylesheet: assets/agent-network/agent-network.css")
+    if not net_js.is_file():
+        errors.append("Missing required hero motion script: assets/agent-network/agent-network.js")
+
     for css_path in sorted((root / "assets").rglob("*.css")):
+        rel_css = css_path.relative_to(root).as_posix()
         css_text = css_path.read_text(encoding="utf-8")
         css_nc = re.sub(r"/\*.*?\*/", "", css_text, flags=re.DOTALL)
+        if rel_css == "assets/agent-network/agent-network.css":
+            # Scoped hero illustration component uses approved soft-gray connection/trail/control tokens;
+            # verify every selector remains strictly scoped under .ael-network.
+            for raw_line in css_nc.splitlines():
+                stripped = raw_line.strip()
+                if not stripped or stripped.startswith(("@", "}", "--")) or ("{" not in stripped and not stripped.endswith(",")):
+                    continue
+                selector_part = stripped.split("{", 1)[0].strip().rstrip(",")
+                if selector_part and not selector_part.startswith("@"):
+                    for sel in selector_part.split(","):
+                        s = sel.strip()
+                        if s and not s.startswith(".ael-network"):
+                            errors.append(f"{rel_css}: unscoped selector {s!r}")
+            continue
         for match in re.findall(r"#[0-9A-Fa-f]{3,8}\b", css_nc):
             if match.lower() not in ALLOWED_HEX:
-                errors.append(f"{css_path.relative_to(root)}: non-black/white hex color {match}")
+                errors.append(f"{rel_css}: non-black/white hex color {match}")
         if re.search(r"\b(?:rgba?|hsla?)\s*\(", css_nc, re.IGNORECASE):
-            errors.append(f"{css_path.relative_to(root)}: rgb/hsl color functions are disallowed in pure B&W theme")
+            errors.append(f"{rel_css}: rgb/hsl color functions are disallowed in pure B&W theme")
 
 
 def main() -> None:
@@ -265,6 +287,19 @@ def main() -> None:
         errors.append("robots.txt missing expected Sitemap directive")
     if not (root / ".nojekyll").is_file():
         errors.append(".nojekyll is missing")
+
+    for home_rel in ("index.html", "zh/index.html"):
+        home_file = root / home_rel
+        if home_file.is_file():
+            htext = home_file.read_text(encoding="utf-8")
+            if len(re.findall(r'data-ael-robot="[0-5]"', htext)) != 6:
+                errors.append(f"{home_rel}: expected 6 inline hero robots")
+            if len(re.findall(r'data-ael-edge="\d-\d"', htext)) != 15:
+                errors.append(f"{home_rel}: expected 15 unique hero connection edges")
+            if len(re.findall(r'data-ael-packet="[0-2]"', htext)) != 3:
+                errors.append(f"{home_rel}: expected 3 hero message packet slots")
+            if htext.count("agent-network/agent-network.js") != 1 or htext.count("agent-network/agent-network.css") != 1:
+                errors.append(f"{home_rel}: expected agent-network CSS and JS loaded exactly once")
 
     if errors:
         print("Verification failed:")

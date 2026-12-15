@@ -249,6 +249,9 @@ class SiteBuilder:
         self.base = normalize_base(site.get("basePath", ""))
         self.origin = site["siteOrigin"].rstrip("/")
         self.template = Template((SOURCE_DIR / "templates/base.html").read_text(encoding="utf-8"))
+        self.hero_network_template = Template(
+            (SOURCE_DIR / "templates/agent-network.fragment.html").read_text(encoding="utf-8")
+        )
         self.research = sorted(
             [r for r in research if r.get("publish") is True and r.get("isExample") is False],
             key=lambda item: item.get("order", 0),
@@ -464,6 +467,14 @@ class SiteBuilder:
                 f"</section>"
             )
 
+        hero_network_html = self.hero_network_template.substitute(
+            svg_title=esc(h["networkSvgTitle"]),
+            svg_desc=esc(h["networkSvgDesc"]),
+            label_pause=esc(h["networkPauseLabel"]),
+            label_play=esc(h["networkPlayLabel"]),
+            label_reduced=esc(h["networkReducedLabel"]),
+        )
+
         return (
             f'    <section class="hero" aria-labelledby="home-heading">\n'
             f'      <div class="hero-grid">\n'
@@ -474,7 +485,7 @@ class SiteBuilder:
             f'          <div class="link-row">{"".join(hero_actions)}</div>\n'
             f"        </div>\n"
             f'        <figure class="hero-mark" aria-label="{esc(h["markFigureLabel"])}">\n'
-            f'          <img src="{esc(self.base)}/assets/brand/mark-black.svg" width="350" height="350" alt="{esc(h["markAlt"])}">\n'
+            f"{hero_network_html}\n"
             f"        </figure>\n"
             f"      </div>\n"
             f"    </section>\n"
@@ -980,6 +991,14 @@ class SiteBuilder:
             "description": c["siteDescription"],
         }
 
+        asset_base_escaped = esc(f"{self.base}/assets")
+        extra_head = ""
+        if page_id == "home":
+            extra_head = (
+                f'\n  <link rel="stylesheet" href="{asset_base_escaped}/agent-network/agent-network.css">'
+                f'\n  <script defer src="{asset_base_escaped}/agent-network/agent-network.js"></script>'
+            )
+
         return self.template.substitute(
             html_lang=esc(c["htmlLang"]),
             page_title=esc(page_title),
@@ -991,7 +1010,8 @@ class SiteBuilder:
             og_locale=esc(c["ogLocale"]),
             social_image_meta=social_image_meta,
             twitter_card="summary_large_image" if social_image_meta else "summary",
-            asset_base=esc(f"{self.base}/assets"),
+            asset_base=asset_base_escaped,
+            extra_head=extra_head,
             structured_data=json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c"),
             page_id=esc(page_id),
             skip_link=esc(c["skipLink"]),
