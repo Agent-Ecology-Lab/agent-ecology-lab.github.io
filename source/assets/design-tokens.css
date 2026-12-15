@@ -36,26 +36,26 @@
   --weight-bold: 700;
 
   /* Mobile-first type; breakpoints below change role sizes, not browser root size. */
-  --text-display: 2.5rem;
-  --text-h1: 2.125rem;
-  --text-h2: 1.75rem;
-  --text-h3: 1.375rem;
-  --text-publication: 1.25rem;
-  --text-lead: 1.1875rem;
-  --text-body: 1.0625rem;
-  --text-compact: 1rem;
+  --text-display: 2.1875rem;
+  --text-h1: 1.875rem;
+  --text-h2: 1.375rem;
+  --text-h3: 1.1875rem;
+  --text-publication: 1.125rem;
+  --text-lead: 1rem;
+  --text-body: 1rem;
+  --text-compact: 0.96875rem;
   --text-ui: 0.9375rem;
   --text-meta: 0.875rem;
   --text-eyebrow: 0.75rem;
 
   --leading-display: 1.08;
-  --leading-h1: 1.15;
+  --leading-h1: 1.16;
   --leading-h2: 1.25;
   --leading-h3: 1.3;
-  --leading-publication: 1.4;
+  --leading-publication: 1.38;
   --leading-lead: 1.55;
-  --leading-body: 1.65;
-  --leading-body-zh: 1.8;
+  --leading-body: 1.6;
+  --leading-body-zh: 1.75;
   --leading-ui: 1.4;
   --leading-meta: 1.55;
   --tracking-display: -0.035em;
@@ -87,16 +87,16 @@
   --section-heading-gap: 1.5rem;
   --column-gap: 1.5rem;
   --row-padding: 1.25rem;
-  --hero-padding-top: 2.5rem;
-  --hero-padding-bottom: 3.5rem;
-  --page-title-padding-top: 2.5rem;
-  --page-title-padding-bottom: 2rem;
-  --header-height: 4.5rem;
-  --header-mark-size: 2.25rem;
-  --header-wordmark-size: 1.125rem;
-  --header-brand-gap: 0.75rem;
-  --footer-padding: 2.5rem;
-  --scroll-header-offset: 5.5rem;
+  --hero-padding-top: 1.75rem;
+  --hero-padding-bottom: 2.25rem;
+  --page-title-padding-top: 1.125rem;
+  --page-title-padding-bottom: 0.875rem;
+  --header-height: 4rem;
+  --header-mark-size: 2rem;
+  --header-wordmark-size: 1.0625rem;
+  --header-brand-gap: 0.625rem;
+  --footer-padding: 2.25rem;
+  --scroll-header-offset: 5rem;
 
   --button-height: 2.75rem;
   --button-height-prominent: 3rem;
@@ -128,28 +128,28 @@
 /* 768–1023 px: tablet typography. Expanded navigation begins at 1120 px. */
 @media (min-width: 768px) {
   :root {
-    --text-display: 3.25rem;
-    --text-h1: 2.625rem;
-    --text-h2: 1.875rem;
-    --text-h3: 1.5rem;
-    --text-publication: 1.3125rem;
-    --text-lead: 1.3125rem;
-    --text-body: 1.125rem;
+    --text-display: 2.875rem;
+    --text-h1: 2.125rem;
+    --text-h2: 1.5rem;
+    --text-h3: 1.25rem;
+    --text-publication: 1.1875rem;
+    --text-lead: 1.0625rem;
+    --text-body: 1.03125rem;
     --page-gutter: 2rem;
-    --section-gap: 4rem;
-    --section-heading-gap: 1.75rem;
+    --section-gap: 3.5rem;
+    --section-heading-gap: 1.5rem;
     --column-gap: 2rem;
-    --row-padding: 1.5rem;
-    --hero-padding-top: 3.5rem;
-    --hero-padding-bottom: 4.5rem;
-    --page-title-padding-top: 3rem;
-    --page-title-padding-bottom: 2.5rem;
-    --header-height: 5rem;
-    --header-mark-size: 2.5rem;
-    --header-wordmark-size: 1.1875rem;
-    --footer-padding: 4rem;
-    --portrait-size: 6rem;
-    --scroll-header-offset: 6rem;
+    --row-padding: 1.25rem;
+    --hero-padding-top: 2rem;
+    --hero-padding-bottom: 2.75rem;
+    --page-title-padding-top: 1.25rem;
+    --page-title-padding-bottom: 0.9375rem;
+    --header-height: 4.5rem;
+    --header-mark-size: 2.25rem;
+    --header-wordmark-size: 1.125rem;
+    --footer-padding: 3.25rem;
+    --portrait-size: 3rem;
+    --scroll-header-offset: 5.25rem;
   }
 }
 
@@ -157,23 +157,25 @@
    The 1200 px content maximum prevents overexpansion on wide screens. */
 @media (min-width: 1024px) {
   :root {
-    --text-display: 4rem;
-    --text-h1: 3rem;
-    --text-h2: 2rem;
-    --text-publication: 1.375rem;
-    --text-lead: 1.375rem;
+    --text-display: 3.4375rem;
+    --text-h1: 2.25rem;
+    --text-h2: 1.5625rem;
+    --text-h3: 1.25rem;
+    --text-publication: 1.1875rem;
+    --text-lead: 1.125rem;
+    --text-body: 1.03125rem;
     --page-gutter: 3rem;
-    --section-gap: 6rem;
-    --section-heading-gap: 2rem;
-    --column-gap: 3rem;
-    --hero-padding-top: 4.5rem;
-    --hero-padding-bottom: 6rem;
-    --page-title-padding-top: 4rem;
-    --page-title-padding-bottom: 3rem;
-    --header-height: 5.5rem;
-    --header-mark-size: 2.75rem;
-    --header-wordmark-size: 1.25rem;
-    --scroll-header-offset: 6.5rem;
+    --section-gap: 4.5rem;
+    --section-heading-gap: 1.75rem;
+    --column-gap: 2.5rem;
+    --hero-padding-top: 2.25rem;
+    --hero-padding-bottom: 3rem;
+    --page-title-padding-top: 1.3125rem;
+    --page-title-padding-bottom: 0.9375rem;
+    --header-height: 4.5rem;
+    --header-mark-size: 2.25rem;
+    --header-wordmark-size: 1.1875rem;
+    --scroll-header-offset: 5.25rem;
   }
 }
 

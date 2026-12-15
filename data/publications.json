@@ -25,14 +25,14 @@
     "year": 2027,
     "type": "workshop",
     "previewType": "workshop",
-    "status": "accepted",
+    "status": "Accepted",
     "scope": "lab-work",
     "scopeNote": null,
-    "summary": "Analyzes 10,881 per-match randomized negotiations in GLEE to test whether task completion reflects principal-aligned utility, showing that an enabled LLM decision module preserves deal-completion rates and joint surplus while redistributing surplus from the principal to the counterpart via reservation-price anchoring and non-executable final-round counteroffers.",
+    "summary": "In 10,881 randomized negotiations in GLEE, the LLM module reduced the principal’s payoff by 1.93 percentage points of private valuation while increasing the counterpart’s payoff by 1.70 percentage points. We detected no statistically significant change in deal rates or joint surplus; surplus shifted through reservation-price anchoring (32.1% of LLM offers at the principal’s reservation price) and non-executable final-round counteroffers.",
     "zh": {
       "venue": "AAAI 2027 Loyal Agents Workshop · 口头报告（Contributed Talk）",
       "status": "已录用",
-      "summary": "基于 GLEE 环境中 10,881 局按局随机对照谈判实验，检验任务完成率能否反映委托人真实效用；结果表明启用 LLM 决策模块虽未改变成交率与联合剩余，却因保留价锚定与末轮不可执行还价将交易剩余从委托人转移给对手，揭示仅看任务成功会掩盖委托代理忠诚度失效。"
+      "summary": "在 GLEE 环境的 10,881 场随机化谈判中，启用 LLM 模块后，委托人收益占私人估值的比例下降 1.93 个百分点，对手收益上升 1.70 个百分点；成交率和联合剩余的变化均未达到统计显著性。机制分析表明，剩余转移主要来自保留价锚定（32.1% 的报价落在委托人保留价）与末轮不可执行还价。"
     },
     "themeIds": [
       "agent-economies",
@@ -73,18 +73,18 @@
         "personId": "huaduo-li"
       }
     ],
-    "venue": "NeurIPS 2026 Workshop on Interpreting Agent Behavior (IAB) — GLEE Competition Track · PMLR",
+    "venue": "NeurIPS 2026 Workshop on Interpreting Agent Behavior (IAB) · GLEE Competition Track",
     "year": 2026,
     "type": "workshop",
     "previewType": "workshop",
-    "status": "accepted",
+    "status": "Accepted · PMLR",
     "scope": "lab-work",
     "scopeNote": null,
-    "summary": "Evaluates 29 controlled agent configuration comparisons across bargaining, negotiation, and persuasion games in the GLEE environment (430,964 matches and 4.31 million decisions), decoupling protocol action execution from realized economic payoffs.",
+    "summary": "Evaluates 29 controlled same-identity configuration comparisons across bargaining, negotiation, and persuasion games in GLEE (430,964 matches and 4.31 million decisions), separating protocol action execution from realized economic payoffs.",
     "zh": {
-      "venue": "NeurIPS 2026 IAB Workshop — GLEE 竞赛论文轨道 · 收录于 PMLR",
-      "status": "已录用",
-      "summary": "围绕 NeurIPS 2026 IAB Workshop GLEE 经济博弈环境的三类博弈（430,964 场比赛、431 万次序贯决策）开展 29 组同身份受控配置对照，将智能体协议动作的实际执行效果与终局经济收益解耦评估。"
+      "venue": "NeurIPS 2026 IAB Workshop · GLEE 竞赛论文轨道",
+      "status": "已录用 · 收录于 PMLR",
+      "summary": "在 GLEE 经济博弈环境的三类博弈（430,964 场比赛、431 万次序贯决策）上开展 29 组同身份受控配置对照，将智能体的协议动作执行率与终局实际经济收益解耦评估。"
     },
     "themeIds": [
       "agent-economies",

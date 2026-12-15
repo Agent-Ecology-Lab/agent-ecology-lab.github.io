@@ -261,6 +261,18 @@
           "type": "string",
           "minLength": 1
         },
+        "shortTitle": {
+          "type": "string"
+        },
+        "navLabel": {
+          "type": "string"
+        },
+        "leadQuestion": {
+          "type": "string"
+        },
+        "evidenceMeta": {
+          "type": "string"
+        },
         "shortDescription": {
           "type": "string",
           "minLength": 1
@@ -324,6 +336,7 @@
       "type": "object",
       "required": [
         "id",
+        "group",
         "name",
         "role",
         "position",
@@ -338,6 +351,15 @@
         "id": {
           "type": "string",
           "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "member",
+            "collaborator",
+            "advisor",
+            "alumnus"
+          ]
         },
         "name": {
           "type": "string",
@@ -356,6 +378,18 @@
           "type": "string"
         },
         "affiliation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "affiliationShort": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "activeYears": {
           "type": [
             "string",
             "null"
@@ -480,6 +514,18 @@
         "title": {
           "type": "string",
           "minLength": 1
+        },
+        "shortTitle": {
+          "type": "string"
+        },
+        "navLabel": {
+          "type": "string"
+        },
+        "leadQuestion": {
+          "type": "string"
+        },
+        "evidenceMeta": {
+          "type": "string"
         },
         "summary": {
           "type": "string"
@@ -656,6 +702,18 @@
         "title": {
           "type": "string",
           "minLength": 1
+        },
+        "shortTitle": {
+          "type": "string"
+        },
+        "navLabel": {
+          "type": "string"
+        },
+        "leadQuestion": {
+          "type": "string"
+        },
+        "evidenceMeta": {
+          "type": "string"
         },
         "author": {
           "type": "string"
