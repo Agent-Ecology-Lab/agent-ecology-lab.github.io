@@ -949,8 +949,21 @@ main {
 }
 
 /* People Page */
+.people-section-eyebrow {
+  max-width: none;
+  padding-top: 8px;
+  margin-bottom: 18px;
+}
+
 .people-list {
   border-top: 1px solid #000;
+}
+
+.people-list.people-grid {
+  border-top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
 }
 
 .person-card {
@@ -959,6 +972,20 @@ main {
   gap: 52px;
   padding-block: 44px;
   border-bottom: 1px solid #000;
+}
+
+.people-grid .person-card {
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 32px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .people-grid .person-card:nth-child(1),
+  .people-grid .person-card:nth-child(2) {
+    border-top: 1px solid #000;
+  }
 }
 
 .initials-portrait {
@@ -972,11 +999,21 @@ main {
   max-width: 220px;
 }
 
+.people-grid .initials-portrait,
+.people-grid .person-avatar {
+  max-width: 88px;
+}
+
 .initials-portrait .initials {
   font-size: 4rem;
   font-weight: var(--weight-medium, 500);
   letter-spacing: -0.05em;
   line-height: 1;
+}
+
+.people-grid .initials-portrait .initials {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
 }
 
 .person-avatar {
@@ -992,27 +1029,65 @@ main {
 }
 
 .person-info .eyebrow {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .person-info h2 {
   margin-bottom: 14px;
 }
 
-.person-position {
-  font-size: var(--text-compact, 1rem);
-  font-weight: var(--weight-medium, 500);
+.people-grid .person-info h2 {
+  font-size: var(--text-h3, 1.375rem);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.person-meta {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.person-meta-item dt {
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+html[lang="zh-CN"] .person-meta-item dt {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.person-meta-item dd {
+  margin: 0;
+  font-size: 0.96875rem;
   line-height: 1.55;
-  margin-bottom: 20px;
 }
 
 .person-info .bio {
   max-width: 65ch;
+  margin-top: 14px;
 }
 
 .person-info .tag-list {
   margin-bottom: 0;
-  margin-top: 22px;
+  margin-top: 18px;
+}
+
+.person-info .person-links {
+  margin-top: 14px;
+  gap: 8px 20px;
+}
+
+.person-info .person-links .text-link {
+  min-height: 36px;
+  font-size: var(--text-meta, 0.875rem);
+  padding-bottom: 1px;
 }
 
 /* Publications Page */
@@ -1486,10 +1561,25 @@ main {
     gap: 4px 20px;
   }
 
+  .people-list.people-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
   .person-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding-block: 32px;
+  }
+
+  .people-grid .person-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 18px;
+    padding-block: 24px;
+  }
+
+  .people-grid .person-card:first-child {
+    border-top: 1px solid #000;
   }
 
   .initials-portrait,
@@ -1497,8 +1587,17 @@ main {
     max-width: 152px;
   }
 
+  .people-grid .initials-portrait,
+  .people-grid .person-avatar {
+    max-width: 72px;
+  }
+
   .initials-portrait .initials {
     font-size: 3.25rem;
+  }
+
+  .people-grid .initials-portrait .initials {
+    font-size: 1.45rem;
   }
 
   .publication {

@@ -407,6 +407,13 @@
                 "null"
               ],
               "format": "uri"
+            },
+            "openreview": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
             }
           }
         },

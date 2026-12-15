@@ -2,32 +2,25 @@
   {
     "id": "guangyu-hou",
     "name": "Guangyu Hou",
-    "preferredName": "Lucas",
+    "initials": "GH",
+    "preferredName": null,
     "role": "Founder",
-    "position": "Master of Computer Science student",
-    "affiliation": "The University of Sydney",
-    "bio": "Guangyu Hou (Lucas) holds a master's degree in finance from the University of Science and Technology of China and is pursuing a Master of Computer Science at the University of Sydney. His research interests include LLM-based agents, multi-agent systems, planning, and agent economies.",
-    "researchInterests": [
-      "LLM-based agents",
-      "Multi-agent systems",
-      "Agent planning",
-      "Agent economies"
-    ],
+    "position": "Economic Statistics, Finance & Computer Science",
+    "affiliation": "University of Science and Technology of China (USTC), University of Sydney (USYD)",
+    "affiliationPlural": true,
+    "bio": "",
+    "researchInterests": [],
     "zh": {
-      "displayName": "Guangyu Hou (Lucas)",
-      "role": "创始人（Founder）",
-      "position": "计算机科学硕士研究生（Master of Computer Science student）",
-      "affiliation": "悉尼大学（The University of Sydney）",
-      "bio": "Guangyu Hou（Lucas）拥有中国科学技术大学金融学硕士学位，目前于悉尼大学攻读计算机科学硕士学位。研究兴趣包括基于大语言模型的智能体（LLM-based agents）、多智能体系统、智能体规划与智能体经济。",
-      "researchInterests": [
-        "LLM 智能体",
-        "多智能体系统",
-        "智能体规划",
-        "智能体经济"
-      ]
+      "displayName": "Guangyu Hou",
+      "role": "创始人",
+      "position": "经济统计学、金融学与计算机科学",
+      "affiliation": "中国科学技术大学（USTC）、悉尼大学（USYD）",
+      "bio": "",
+      "researchInterests": []
     },
     "links": {
-      "website": null,
+      "website": "https://gy-hou.github.io/",
+      "openreview": "https://openreview.net/profile?id=~Guangyu_Hou3",
       "github": null,
       "scholar": null,
       "orcid": null
@@ -36,7 +29,139 @@
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-provided name, preferred name, founder role, current study, and finance background; no external biographical verification is asserted."
+      "User-provided team member profile, personal website, and OpenReview profile URL."
+    ]
+  },
+  {
+    "id": "huaduo-li",
+    "name": "Huaduo Li",
+    "initials": "HL",
+    "preferredName": null,
+    "role": "Team Member",
+    "position": "Physics & Computer Science",
+    "affiliation": "University of Sydney (USYD)",
+    "affiliationPlural": false,
+    "bio": "",
+    "researchInterests": [],
+    "zh": {
+      "displayName": "Huaduo Li",
+      "role": "团队成员",
+      "position": "物理学与计算机科学",
+      "affiliation": "悉尼大学（USYD）",
+      "bio": "",
+      "researchInterests": []
+    },
+    "links": {
+      "website": null,
+      "openreview": "https://openreview.net/profile?id=~huaduo_li1",
+      "github": null,
+      "scholar": null,
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided team member profile and OpenReview profile URL."
+    ]
+  },
+  {
+    "id": "yijian-mei",
+    "name": "Yijian Mei",
+    "initials": "YM",
+    "preferredName": null,
+    "role": "Team Member",
+    "position": "Data Science & Computer Science",
+    "affiliation": "University of Sydney (USYD)",
+    "affiliationPlural": false,
+    "bio": "",
+    "researchInterests": [],
+    "zh": {
+      "displayName": "Yijian Mei",
+      "role": "团队成员",
+      "position": "数据科学与计算机科学",
+      "affiliation": "悉尼大学（USYD）",
+      "bio": "",
+      "researchInterests": []
+    },
+    "links": {
+      "website": "https://sakolet.github.io/Yijian-Mei/",
+      "openreview": "https://openreview.net/profile?id=~Yijian_Mei1",
+      "github": null,
+      "scholar": null,
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided team member profile, personal website, and OpenReview profile URL."
+    ]
+  },
+  {
+    "id": "khanh-chi-giang",
+    "name": "Khanh Chi Giang",
+    "initials": "KG",
+    "preferredName": null,
+    "role": "Team Member",
+    "position": "Finance",
+    "affiliation": "University of Sydney (USYD)",
+    "affiliationPlural": false,
+    "bio": "",
+    "researchInterests": [],
+    "zh": {
+      "displayName": "Khanh Chi Giang",
+      "role": "团队成员",
+      "position": "金融学",
+      "affiliation": "悉尼大学（USYD）",
+      "bio": "",
+      "researchInterests": []
+    },
+    "links": {
+      "website": null,
+      "openreview": "https://openreview.net/profile?id=~Khanh_Chi_Giang1",
+      "github": null,
+      "scholar": null,
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided team member profile and OpenReview profile URL."
+    ]
+  },
+  {
+    "id": "jiaqi-jiang",
+    "name": "Jiaqi Jiang",
+    "initials": "JJ",
+    "preferredName": null,
+    "role": "Team Member",
+    "position": "Software Engineering & Electrical Engineering",
+    "affiliation": "Nanyang Technological University (NTU Singapore)",
+    "affiliationPlural": false,
+    "bio": "",
+    "researchInterests": [],
+    "zh": {
+      "displayName": "Jiaqi Jiang",
+      "role": "团队成员",
+      "position": "软件工程与电气工程",
+      "affiliation": "南洋理工大学（NTU Singapore）",
+      "bio": "",
+      "researchInterests": []
+    },
+    "links": {
+      "website": null,
+      "openreview": null,
+      "github": null,
+      "scholar": null,
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided team member profile (name, academic background, institution)."
     ]
   }
 ]
