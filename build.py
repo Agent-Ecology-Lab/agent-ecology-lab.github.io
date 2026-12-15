@@ -125,9 +125,11 @@ def validate_data(
             raise ValueError(f"{ctx}.id: duplicate person id {pid}")
         person_ids.add(pid)
         if pub:
-            for field in ("name", "role", "position", "bio"):
+            for field in ("name", "role", "position"):
                 if not isinstance(person.get(field), str) or not person[field].strip():
                     raise ValueError(f"{ctx}.{field}: required non-empty string")
+            if not isinstance(person.get("bio", ""), str):
+                raise ValueError(f"{ctx}.bio: must be a string")
             for lk, lv in (person.get("links") or {}).items():
                 if lv is not None:
                     require_web_url(lv, f"{ctx}.links.{lk}")
@@ -203,9 +205,29 @@ def validate_data(
             pass
 
 
-def pretty_label(value: str) -> str:
-    if value.lower() in {"pdf", "doi"}:
-        return value.upper()
+def pretty_label(value: str, lang: str = "en") -> str:
+    low = value.lower()
+    special_en = {
+        "pdf": "PDF",
+        "doi": "DOI",
+        "orcid": "ORCID",
+        "github": "GitHub",
+        "openreview": "OpenReview",
+        "scholar": "Google Scholar",
+        "website": "Website",
+    }
+    special_zh = {
+        "pdf": "PDF",
+        "doi": "DOI",
+        "orcid": "ORCID",
+        "github": "GitHub",
+        "openreview": "OpenReview",
+        "scholar": "Google Scholar",
+        "website": "个人主页",
+    }
+    table = special_zh if lang == "zh" else special_en
+    if low in table:
+        return table[low]
     cleaned = value.replace("-", " ").replace("_", " ").strip()
     return cleaned[:1].upper() + cleaned[1:] if cleaned else ""
 
@@ -672,21 +694,26 @@ class SiteBuilder:
     def render_people(self, lang: str) -> str:
         c = self.copy(lang)["people"]
         cards = []
+        multi = len(self.people) > 1
         for person in self.people:
             display_name = str(self.loc(person, "displayName", lang) or (
                 f'{person["name"]} ({person["preferredName"]})' if person.get("preferredName") else person["name"]
             ))
             role = str(self.loc(person, "role", lang))
-            position = str(self.loc(person, "position", lang) or "")
-            affiliation = str(self.loc(person, "affiliation", lang) or "")
-            bio = str(self.loc(person, "bio", lang))
+            position = str(self.loc(person, "position", lang) or "").strip()
+            affiliation = str(self.loc(person, "affiliation", lang) or "").strip()
+            bio = str(self.loc(person, "bio", lang) or "").strip()
             interests = list(self.loc(person, "researchInterests", lang) or [])
-            initials = "".join(part[0] for part in person["name"].split() if part)[:2].upper()
+            parts = [part for part in person["name"].split() if part]
+            default_initials = (parts[0][0] + parts[-1][0]).upper() if len(parts) >= 2 else "".join(p[0] for p in parts)[:2].upper()
+            initials = str(person.get("initials") or default_initials).upper()
+            inst_label = c["institutionsLabel"] if person.get("affiliationPlural") else c["institutionLabel"]
+            img_size = "88" if multi else "220"
 
             if person.get("avatarUrl"):
                 portrait_html = (
                     f'<img class="person-avatar" src="{esc(person["avatarUrl"])}" '
-                    f'width="220" height="220" alt="{esc(person["name"])}">'
+                    f'width="{img_size}" height="{img_size}" alt="{esc(person["name"])}">'
                 )
             else:
                 portrait_html = (
@@ -695,12 +722,26 @@ class SiteBuilder:
                     f"</div>"
                 )
 
-            pos_lines = "<br>".join(esc(part) for part in (position, affiliation) if part)
+            meta_rows = []
+            if position:
+                meta_rows.append(
+                    f'<div class="person-meta-item"><dt>{esc(c["academicBackgroundLabel"])}</dt><dd>{esc(position)}</dd></div>'
+                )
+            if affiliation:
+                meta_rows.append(
+                    f'<div class="person-meta-item"><dt>{esc(inst_label)}</dt><dd>{esc(affiliation)}</dd></div>'
+                )
+            meta_html = f'<dl class="person-meta">{"".join(meta_rows)}</dl>' if meta_rows else ""
+
             ext_links = []
-            for key, url in (person.get("links") or {}).items():
+            link_order = ("website", "openreview", "scholar", "github", "orcid")
+            person_links = person.get("links") or {}
+            ordered_keys = [k for k in link_order if k in person_links] + [k for k in person_links if k not in link_order]
+            for key in ordered_keys:
+                url = person_links.get(key)
                 if url:
-                    ext_links.append(self.text_link(url, pretty_label(key), lang))
-            links_html = f'<div class="link-row">{"".join(ext_links)}</div>' if ext_links else ""
+                    ext_links.append(self.text_link(url, pretty_label(key, lang), lang))
+            links_html = f'<div class="link-row person-links">{"".join(ext_links)}</div>' if ext_links else ""
 
             cards.append(
                 f'<article class="person-card" id="{esc(person["id"])}">'
@@ -708,15 +749,18 @@ class SiteBuilder:
                 f'<div class="person-info">'
                 f'<p class="eyebrow">{esc(role)}</p>'
                 f"<h2>{esc(display_name)}</h2>"
-                + (f'<p class="person-position">{pos_lines}</p>' if pos_lines else "")
-                + f'<p class="bio">{esc(bio)}</p>'
+                + meta_html
+                + (f'<p class="bio">{esc(bio)}</p>' if bio else "")
                 + self.render_tag_list(interests)
                 + links_html
                 + "</div></article>"
             )
 
+        grid_cls = "people-list people-grid" if multi else "people-list"
+        eyebrow_html = f'<p class="eyebrow people-section-eyebrow">{esc(c["sectionEyebrow"])}</p>\n    ' if (cards and c.get("sectionEyebrow")) else ""
+        note_html = f'\n    <p class="content-note">{esc(c["affiliationNote"])}</p>' if (cards and c.get("affiliationNote")) else ""
         body_html = (
-            f'<div class="people-list" id="people-list">{"".join(cards)}</div>'
+            f'{eyebrow_html}<div class="{grid_cls}" id="people-list">{"".join(cards)}</div>{note_html}'
             if cards
             else self.render_empty_state(
                 c["emptyTitle"],
