@@ -1,1 +1,111 @@
-[]
+[
+  {
+    "id": "hou2027task",
+    "title": "Task Success Can Mask Agent Loyalty Failures: Evidence from Surplus Redistribution in LLM Negotiation",
+    "author": "Guangyu Hou, Shuo Yang, Khanh Chi Giang, Yijian Mei",
+    "authors": [
+      {
+        "name": "Guangyu Hou",
+        "personId": "guangyu-hou"
+      },
+      {
+        "name": "Shuo Yang",
+        "personId": null
+      },
+      {
+        "name": "Khanh Chi Giang",
+        "personId": "khanh-chi-giang"
+      },
+      {
+        "name": "Yijian Mei",
+        "personId": "yijian-mei"
+      }
+    ],
+    "venue": "AAAI 2027 Workshop on Loyal Agents · Contributed Talk",
+    "year": 2027,
+    "type": "workshop",
+    "previewType": "workshop",
+    "status": "accepted",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "summary": "Analyzes 10,881 per-match randomized negotiations in GLEE to test whether task completion reflects principal-aligned utility, showing that an enabled LLM decision module preserves deal-completion rates and joint surplus while redistributing surplus from the principal to the counterpart via reservation-price anchoring and non-executable final-round counteroffers.",
+    "zh": {
+      "venue": "AAAI 2027 Loyal Agents Workshop · 口头报告（Contributed Talk）",
+      "status": "已录用",
+      "summary": "基于 GLEE 环境中 10,881 局按局随机对照谈判实验，检验任务完成率能否反映委托人真实效用；结果表明启用 LLM 决策模块虽未改变成交率与联合剩余，却因保留价锚定与末轮不可执行还价将交易剩余从委托人转移给对手，揭示仅看任务成功会掩盖委托代理忠诚度失效。"
+    },
+    "themeIds": [
+      "agent-economies",
+      "multi-agent-systems"
+    ],
+    "projectIds": [
+      "glee-economic-games"
+    ],
+    "links": {
+      "paper": null,
+      "pdf": null,
+      "openreview": null,
+      "code": null,
+      "doi": null
+    },
+    "bibtex": "@inproceedings{hou2027task,\n  title = {Task Success Can Mask Agent Loyalty Failures: Evidence from Surplus Redistribution in {LLM} Negotiation},\n  author = {Hou, Guangyu and Yang, Shuo and Giang, Khanh Chi and Mei, Yijian},\n  booktitle = {AAAI 2027 Workshop on Loyal Agents},\n  year = {2027},\n  address = {Montr{\\'e}al, Canada},\n  note = {Accepted (Contributed Talk)}\n}",
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "Verified from author personal website repository (_bibliography/papers.bib, entry hou2027task) and user confirmation."
+    ]
+  },
+  {
+    "id": "hou2026strategy",
+    "title": "Which Strategy Changes Matter? Evaluating Execution and Payoffs in GLEE Agent Development",
+    "author": "Guangyu Hou, Khanh Chi Giang, Huaduo Li",
+    "authors": [
+      {
+        "name": "Guangyu Hou",
+        "personId": "guangyu-hou"
+      },
+      {
+        "name": "Khanh Chi Giang",
+        "personId": "khanh-chi-giang"
+      },
+      {
+        "name": "Huaduo Li",
+        "personId": "huaduo-li"
+      }
+    ],
+    "venue": "NeurIPS 2026 Workshop on Interpreting Agent Behavior (IAB) — GLEE Competition Track · PMLR",
+    "year": 2026,
+    "type": "workshop",
+    "previewType": "workshop",
+    "status": "accepted",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "summary": "Evaluates 29 controlled agent configuration comparisons across bargaining, negotiation, and persuasion games in the GLEE environment (430,964 matches and 4.31 million decisions), decoupling protocol action execution from realized economic payoffs.",
+    "zh": {
+      "venue": "NeurIPS 2026 IAB Workshop — GLEE 竞赛论文轨道 · 收录于 PMLR",
+      "status": "已录用",
+      "summary": "围绕 NeurIPS 2026 IAB Workshop GLEE 经济博弈环境的三类博弈（430,964 场比赛、431 万次序贯决策）开展 29 组同身份受控配置对照，将智能体协议动作的实际执行效果与终局经济收益解耦评估。"
+    },
+    "themeIds": [
+      "agent-economies",
+      "multi-agent-systems",
+      "learning-self-improvement"
+    ],
+    "projectIds": [
+      "glee-economic-games"
+    ],
+    "links": {
+      "paper": "https://glee-competition.com/papers/2026/38",
+      "pdf": "https://gy-hou.github.io/assets/pdf/hou2026-glee-camera-ready.pdf",
+      "openreview": "https://openreview.net/forum?id=ILmFfE0ZkH",
+      "code": null,
+      "doi": null
+    },
+    "bibtex": "@inproceedings{hou2026strategy,\n  title = {Which Strategy Changes Matter? Evaluating Execution and Payoffs in {GLEE} Agent Development},\n  author = {Hou, Guangyu and Giang, Khanh Chi and Li, Huaduo},\n  booktitle = {NeurIPS 2026 IAB Workshop --- GLEE Competition Track},\n  year = {2026},\n  note = {Accepted for publication in PMLR},\n  url = {https://glee-competition.com/papers/2026/38}\n}",
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "Verified from author personal website repository (_bibliography/papers.bib, entry hou2026strategy), public paper page https://glee-competition.com/papers/2026/38, OpenReview forum, and camera-ready PDF."
+    ]
+  }
+]

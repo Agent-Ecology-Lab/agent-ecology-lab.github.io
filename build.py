@@ -208,7 +208,9 @@ def validate_data(
 def pretty_label(value: str, lang: str = "en") -> str:
     low = value.lower()
     special_en = {
+        "paper": "Paper",
         "pdf": "PDF",
+        "code": "Code",
         "doi": "DOI",
         "orcid": "ORCID",
         "github": "GitHub",
@@ -217,7 +219,9 @@ def pretty_label(value: str, lang: str = "en") -> str:
         "website": "Website",
     }
     special_zh = {
+        "paper": "论文页",
         "pdf": "PDF",
+        "code": "代码",
         "doi": "DOI",
         "orcid": "ORCID",
         "github": "GitHub",
@@ -353,7 +357,8 @@ class SiteBuilder:
         res_links = []
         for res in proj.get("resources") or []:
             if res.get("url"):
-                res_links.append(self.text_link(res["url"], res.get("label") or pretty_label(res.get("type", "Resource")), lang))
+                rlabel = (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label")) or pretty_label(res.get("type", "Resource"), lang)
+                res_links.append(self.text_link(res["url"], rlabel, lang))
         res_html = f'<div class="project-resources">{"".join(res_links)}</div>' if res_links else ""
         return (
             f'<article class="project-card" data-record-id="{esc(proj["id"])}" '
@@ -383,10 +388,10 @@ class SiteBuilder:
             else esc(title)
         )
         link_items = []
-        for key in ("paper", "pdf", "code", "doi"):
+        for key in ("paper", "pdf", "openreview", "code", "doi"):
             url = links_obj.get(key)
             if url:
-                link_items.append(self.text_link(url, pretty_label(key), lang))
+                link_items.append(self.text_link(url, pretty_label(key, lang), lang))
         links_html = f'<div class="publication-links">{"".join(link_items)}</div>' if link_items else ""
         bibtex_html = ""
         if item.get("bibtex"):
@@ -639,7 +644,11 @@ class SiteBuilder:
         if resources:
             toc_items.append(f'<li><a href="#detail-resources">{esc(d["resources"])}</a></li>')
             rlinks = "".join(
-                self.text_link(res["url"], res.get("label") or pretty_label(res.get("type", "Resource")), lang)
+                self.text_link(
+                    res["url"],
+                    (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label")) or pretty_label(res.get("type", "Resource"), lang),
+                    lang,
+                )
                 for res in resources
             )
             body_sections.append(
@@ -669,7 +678,12 @@ class SiteBuilder:
             )
 
         hero_links = [
-            self.button_link(res["url"], res.get("label") or pretty_label(res.get("type", "Resource")), lang, secondary=(i > 0))
+            self.button_link(
+                res["url"],
+                (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label")) or pretty_label(res.get("type", "Resource"), lang),
+                lang,
+                secondary=(i > 0),
+            )
             for i, res in enumerate(resources[:2])
         ]
         hero_links.append(self.text_link(self.page_path(lang, "contact"), d["contactCta"], lang))
