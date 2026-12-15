@@ -1,0 +1,199 @@
+/* Agent Ecology Lab — approved pure-black-and-white design tokens.
+   No external fonts, imports, background assets, gray fills, or opacity colors. */
+
+:root {
+  color-scheme: light;
+
+  --color-black: #000;
+  --color-white: #fff;
+  --color-canvas: #fff;
+  --color-ink: #000;
+  --color-secondary: #000;
+  --color-meta: #000;
+  --color-surface: #fff;
+  --color-hover: #fff;
+  --color-line: #000;
+  --color-control-line: #000;
+  --color-inverse: #fff;
+  --color-inverse-secondary: #fff;
+  --color-focus: #000;
+
+  --color-primary-background: #000;
+  --color-primary-text: #fff;
+  --color-primary-hover-background: #fff;
+  --color-primary-hover-text: #000;
+  --color-secondary-background: #fff;
+  --color-secondary-text: #000;
+  --color-secondary-hover-background: #000;
+  --color-secondary-hover-text: #fff;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Mobile-first type; breakpoints below change role sizes, not browser root size. */
+  --text-display: 2.5rem;
+  --text-h1: 2.125rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.375rem;
+  --text-publication: 1.25rem;
+  --text-lead: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-compact: 1rem;
+  --text-ui: 0.9375rem;
+  --text-meta: 0.875rem;
+  --text-eyebrow: 0.75rem;
+
+  --leading-display: 1.08;
+  --leading-h1: 1.15;
+  --leading-h2: 1.25;
+  --leading-h3: 1.3;
+  --leading-publication: 1.4;
+  --leading-lead: 1.55;
+  --leading-body: 1.65;
+  --leading-body-zh: 1.8;
+  --leading-ui: 1.4;
+  --leading-meta: 1.55;
+  --tracking-display: -0.035em;
+  --tracking-h1: -0.025em;
+  --tracking-h2: -0.02em;
+  --tracking-h3: -0.01em;
+  --tracking-eyebrow: 0.06em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --content-max: 75rem;
+  --reading-max: 68ch;
+  --lead-max: 58ch;
+  --page-gutter: 1.25rem;
+  --section-gap: 3rem;
+  --section-heading-gap: 1.5rem;
+  --column-gap: 1.5rem;
+  --row-padding: 1.25rem;
+  --hero-padding-top: 2.5rem;
+  --hero-padding-bottom: 3.5rem;
+  --page-title-padding-top: 2.5rem;
+  --page-title-padding-bottom: 2rem;
+  --header-height: 4.5rem;
+  --header-mark-size: 2.25rem;
+  --header-wordmark-size: 1.125rem;
+  --header-brand-gap: 0.75rem;
+  --footer-padding: 2.5rem;
+  --scroll-header-offset: 5.5rem;
+
+  --button-height: 2.75rem;
+  --button-height-prominent: 3rem;
+  --button-padding-inline: 1.25rem;
+  --icon-size: 1.25rem;
+  --hit-area-min: 2.75rem;
+  --portrait-size: 5rem;
+  --portrait-size-compact: 3.5rem;
+
+  --border-width: 1px;
+  --border-rule: 1px solid #000;
+  --radius-control: 0.25rem;
+  --radius-surface: 0.25rem;
+  --radius-portrait: 50%;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --underline-width: 1px;
+  --underline-hover-width: 2px;
+  --underline-offset: 4px;
+  --shadow-none: none;
+
+  --duration-feedback: 160ms;
+  --duration-reveal: 200ms;
+  --easing-feedback: cubic-bezier(.2, .7, .2, 1);
+  --z-header: 40;
+  --z-menu: 50;
+}
+
+/* 768–1023 px: tablet typography. Expanded navigation begins at 1120 px. */
+@media (min-width: 768px) {
+  :root {
+    --text-display: 3.25rem;
+    --text-h1: 2.625rem;
+    --text-h2: 1.875rem;
+    --text-h3: 1.5rem;
+    --text-publication: 1.3125rem;
+    --text-lead: 1.3125rem;
+    --text-body: 1.125rem;
+    --page-gutter: 2rem;
+    --section-gap: 4rem;
+    --section-heading-gap: 1.75rem;
+    --column-gap: 2rem;
+    --row-padding: 1.5rem;
+    --hero-padding-top: 3.5rem;
+    --hero-padding-bottom: 4.5rem;
+    --page-title-padding-top: 3rem;
+    --page-title-padding-bottom: 2.5rem;
+    --header-height: 5rem;
+    --header-mark-size: 2.5rem;
+    --header-wordmark-size: 1.1875rem;
+    --footer-padding: 4rem;
+    --portrait-size: 6rem;
+    --scroll-header-offset: 6rem;
+  }
+}
+
+/* Desktop typography begins at 1024 px; navigation stays compact below 1120 px.
+   The 1200 px content maximum prevents overexpansion on wide screens. */
+@media (min-width: 1024px) {
+  :root {
+    --text-display: 4rem;
+    --text-h1: 3rem;
+    --text-h2: 2rem;
+    --text-publication: 1.375rem;
+    --text-lead: 1.375rem;
+    --page-gutter: 3rem;
+    --section-gap: 6rem;
+    --section-heading-gap: 2rem;
+    --column-gap: 3rem;
+    --hero-padding-top: 4.5rem;
+    --hero-padding-bottom: 6rem;
+    --page-title-padding-top: 4rem;
+    --page-title-padding-bottom: 3rem;
+    --header-height: 5.5rem;
+    --header-mark-size: 2.75rem;
+    --header-wordmark-size: 1.25rem;
+    --scroll-header-offset: 6.5rem;
+  }
+}
+
+/* A deliberately inverse block is still pure black and white, not a second theme. */
+[data-surface="inverse"] {
+  --color-canvas: #000;
+  --color-ink: #fff;
+  --color-secondary: #fff;
+  --color-meta: #fff;
+  --color-surface: #000;
+  --color-hover: #000;
+  --color-line: #fff;
+  --color-control-line: #fff;
+  --color-focus: #fff;
+  --border-rule: 1px solid #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-feedback: 0ms;
+    --duration-reveal: 0ms;
+  }
+}

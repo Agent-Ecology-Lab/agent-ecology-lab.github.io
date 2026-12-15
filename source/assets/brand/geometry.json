@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "brand": "Agent Ecology Lab",
+  "construction": {
+    "node_count": 6,
+    "edge_count": 6,
+    "layout": "Regular hexagon with a top vertex and a bottom vertex",
+    "connections": "Adjacent vertices only; every quadratic curve bows inward",
+    "rotations_degrees": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300
+    ],
+    "base_geometry_repeated_without_individual_adjustments": true,
+    "internal_edges": 0,
+    "central_nodes": 0,
+    "arrowheads": false,
+    "coordinate_precision_decimal_places": 9,
+    "color_palette": [
+      "#000",
+      "#fff"
+    ],
+    "wordmark": "Live HTML text in the system sans-serif stack; not outlined artwork"
+  },
+  "geometries": {
+    "master": {
+      "viewBox": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "center": [
+        48.0,
+        48.0
+      ],
+      "vertex_radius": 34,
+      "node_radius": 4.5,
+      "stroke_width": 2.1,
+      "inward_sagitta_at_midpoint": 3.0,
+      "base_edge": {
+        "start": [
+          48.0,
+          14.0
+        ],
+        "end": [
+          77.444863729,
+          31.0
+        ],
+        "chord_midpoint": [
+          62.722431864,
+          22.5
+        ],
+        "quadratic_control": [
+          59.722431864,
+          27.696152423
+        ]
+      }
+    },
+    "favicon_16": {
+      "viewBox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "center": [
+        8.0,
+        8.0
+      ],
+      "vertex_radius": 5.35,
+      "node_radius": 1.05,
+      "stroke_width": 0.9,
+      "inward_sagitta_at_midpoint": 0.45,
+      "base_edge": {
+        "start": [
+          8.0,
+          2.65
+        ],
+        "end": [
+          12.63323591,
+          5.325
+        ],
+        "chord_midpoint": [
+          10.316617955,
+          3.9875
+        ],
+        "quadratic_control": [
+          9.866617955,
+          4.766922863
+        ]
+      }
+    },
+    "favicon_32": {
+      "viewBox": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "center": [
+        16.0,
+        16.0
+      ],
+      "vertex_radius": 11,
+      "node_radius": 1.8,
+      "stroke_width": 1.25,
+      "inward_sagitta_at_midpoint": 0.9,
+      "base_edge": {
+        "start": [
+          16.0,
+          5.0
+        ],
+        "end": [
+          25.526279442,
+          10.5
+        ],
+        "chord_midpoint": [
+          20.763139721,
+          7.75
+        ],
+        "quadratic_control": [
+          19.863139721,
+          9.308845727
+        ]
+      }
+    }
+  },
+  "assets": {
+    "mark-black.svg": {
+      "geometry": "master",
+      "foreground": "#000",
+      "background": "transparent",
+      "automatic_light_dark_foreground": false
+    },
+    "mark-white.svg": {
+      "geometry": "master",
+      "foreground": "#fff",
+      "background": "transparent",
+      "automatic_light_dark_foreground": false
+    },
+    "mark.svg": {
+      "geometry": "master",
+      "foreground": "currentColor",
+      "background": "transparent",
+      "automatic_light_dark_foreground": false
+    },
+    "avatar-black.svg": {
+      "geometry": "master",
+      "foreground": "#fff",
+      "background": "#000",
+      "automatic_light_dark_foreground": false
+    },
+    "avatar-white.svg": {
+      "geometry": "master",
+      "foreground": "#000",
+      "background": "#fff",
+      "automatic_light_dark_foreground": false
+    },
+    "favicon-16.svg": {
+      "geometry": "favicon_16",
+      "foreground": "#000",
+      "background": "transparent",
+      "automatic_light_dark_foreground": false
+    },
+    "favicon-32.svg": {
+      "geometry": "favicon_32",
+      "foreground": "#000",
+      "background": "transparent",
+      "automatic_light_dark_foreground": false
+    },
+    "favicon.svg": {
+      "geometry": "favicon_32",
+      "foreground": "currentColor",
+      "background": "transparent",
+      "automatic_light_dark_foreground": true
+    }
+  },
+  "usage": {
+    "master_minimum_recommended_css_size_px": 40,
+    "compact_ui_24_to_32_px": "Use favicon-32.svg or its optical geometry",
+    "favicon_16_px": "Use favicon-16.svg; do not blindly scale the master",
+    "favicon_32_px": "Use favicon-32.svg; do not blindly scale the master",
+    "adaptive_vector_favicon": "favicon.svg uses optical 32 geometry and prefers-color-scheme",
+    "avatar_naming": "Black/white names refer to the solid background",
+    "mark_current_color": "Inherits text color when inlined; external img does not inherit page color",
+    "raster_exports": "Not produced by this script; render the matching optical SVG at the intended size"
+  }
+}

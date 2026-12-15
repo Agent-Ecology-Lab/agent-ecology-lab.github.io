@@ -1,0 +1,833 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Ecology Lab design-pack content",
+  "description": "Validates the combined object exposed as window.AEL_CONTENT. Public collections and design examples are separate.",
+  "type": "object",
+  "required": [
+    "site",
+    "research",
+    "people",
+    "projects",
+    "publications",
+    "exampleProjects",
+    "examplePublications"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "site": {
+      "$ref": "#/$defs/site"
+    },
+    "research": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/research"
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/person"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/project"
+          },
+          {
+            "properties": {
+              "isExample": {
+                "const": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/publication"
+          },
+          {
+            "properties": {
+              "isExample": {
+                "const": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    "exampleProjects": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/project"
+          },
+          {
+            "properties": {
+              "isExample": {
+                "const": true
+              },
+              "publish": {
+                "const": false
+              },
+              "scope": {
+                "const": "design-example"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "examplePublications": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/publication"
+          },
+          {
+            "properties": {
+              "isExample": {
+                "const": true
+              },
+              "publish": {
+                "const": false
+              },
+              "scope": {
+                "const": "design-example"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "site": {
+      "type": "object",
+      "required": [
+        "name",
+        "tagline",
+        "description",
+        "githubUrl",
+        "email",
+        "domain",
+        "links",
+        "sourceNotes",
+        "defaultShowExamples"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortName": {
+          "type": "string"
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locale": {
+          "type": "string"
+        },
+        "githubUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "email"
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "websiteUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "links": {
+          "type": "object",
+          "required": [
+            "github",
+            "email",
+            "website"
+          ],
+          "properties": {
+            "github": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email"
+            },
+            "website": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "defaultShowExamples": {
+          "const": false
+        },
+        "sourceNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contentStatus": {
+          "type": "object",
+          "properties": {
+            "people": {
+              "type": "string"
+            },
+            "projects": {
+              "type": "string",
+              "enum": [
+                "not-imported",
+                "partially-imported",
+                "imported"
+              ]
+            },
+            "publications": {
+              "type": "string",
+              "enum": [
+                "not-imported",
+                "partially-imported",
+                "imported"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "research": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "shortDescription",
+        "description",
+        "questions",
+        "keywords",
+        "order",
+        "publish",
+        "isExample"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "publish": {
+          "type": "boolean"
+        },
+        "isExample": {
+          "type": "boolean"
+        },
+        "sourceNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isExample": {
+                "const": true
+              }
+            },
+            "required": [
+              "isExample"
+            ]
+          },
+          "then": {
+            "properties": {
+              "publish": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "role",
+        "position",
+        "affiliation",
+        "bio",
+        "avatarUrl",
+        "links",
+        "publish",
+        "isExample"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preferredName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "affiliation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bio": {
+          "type": "string"
+        },
+        "researchInterests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "website": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "github": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "scholar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "orcid": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "publish": {
+          "type": "boolean"
+        },
+        "isExample": {
+          "type": "boolean"
+        },
+        "sourceNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isExample": {
+                "const": true
+              }
+            },
+            "required": [
+              "isExample"
+            ]
+          },
+          "then": {
+            "properties": {
+              "publish": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "summary",
+        "themeIds",
+        "status",
+        "scope",
+        "resources",
+        "peopleIds",
+        "publicationIds",
+        "publish",
+        "isExample"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "themeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "lab-work",
+            "member-prior-work",
+            "unassigned",
+            "design-example"
+          ]
+        },
+        "scopeNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "overview": {
+          "type": "string"
+        },
+        "researchQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approach": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "label",
+              "url"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "peopleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publicationIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publish": {
+          "type": "boolean"
+        },
+        "isExample": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isExample": {
+                "const": true
+              }
+            },
+            "required": [
+              "isExample"
+            ]
+          },
+          "then": {
+            "properties": {
+              "publish": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "publish": {
+                "const": true
+              }
+            },
+            "required": [
+              "publish"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "enum": [
+                  "lab-work",
+                  "member-prior-work"
+                ]
+              },
+              "isExample": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "publication": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "authors",
+        "venue",
+        "year",
+        "type",
+        "status",
+        "scope",
+        "links",
+        "publish",
+        "isExample"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "personId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "venue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "type": {
+          "type": "string"
+        },
+        "previewType": {
+          "type": "string",
+          "enum": [
+            "preprint",
+            "conference",
+            "workshop"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "lab-work",
+            "member-prior-work",
+            "unassigned",
+            "design-example"
+          ]
+        },
+        "scopeNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "themeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projectIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "links": {
+          "type": "object",
+          "required": [
+            "paper",
+            "pdf",
+            "code",
+            "doi"
+          ],
+          "properties": {
+            "paper": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "pdf": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "doi": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        },
+        "bibtex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publish": {
+          "type": "boolean"
+        },
+        "isExample": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isExample": {
+                "const": true
+              }
+            },
+            "required": [
+              "isExample"
+            ]
+          },
+          "then": {
+            "properties": {
+              "publish": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "publish": {
+                "const": true
+              }
+            },
+            "required": [
+              "publish"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "enum": [
+                  "lab-work",
+                  "member-prior-work"
+                ]
+              },
+              "isExample": {
+                "const": false
+              },
+              "type": {
+                "not": {
+                  "const": "design-example"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
