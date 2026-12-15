@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="$html_lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>$page_title</title>
+  <meta name="description" content="$description">
+  <meta name="robots" content="$robots">
+  <link rel="canonical" href="$canonical">
+  $alternates
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="$lab_name">
+  <meta property="og:title" content="$page_title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:locale" content="$og_locale">
+  $social_image_meta
+  <meta name="twitter:card" content="$twitter_card">
+  <meta name="twitter:title" content="$page_title">
+  <meta name="twitter:description" content="$description">
+  <link rel="icon" type="image/svg+xml" href="$asset_base/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="$asset_base/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="$asset_base/brand/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="$asset_base/brand/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="$asset_base/design-tokens.css">
+  <link rel="stylesheet" href="$asset_base/styles.css">
+  <script type="application/ld+json">$structured_data</script>
+  <script defer src="$asset_base/app.js"></script>
+</head>
+<body data-page="$page_id">
+  <a class="skip-link" href="#main-content">$skip_link</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="$home_url" aria-label="$brand_home_aria"$home_current>
+        <img src="$asset_base/brand/mark-black.svg" width="44" height="44" alt="">
+        <span class="brand-name">$lab_name</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
+        <span>$menu_label</span><span class="menu-symbol" aria-hidden="true">+</span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="$nav_aria">
+        $navigation
+        <a class="nav-external" href="$github_url" target="_blank" rel="noopener noreferrer" aria-label="$github_aria">$github_label<span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="nav-lang" href="$language_url" lang="$alternate_lang" hreflang="$alternate_lang" aria-label="$switch_title">$switch_label</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="shell" tabindex="-1">
+$body
+  </main>
+  <footer class="site-footer" data-surface="inverse">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <a href="$home_url" aria-label="$brand_home_aria">
+            <img src="$asset_base/brand/mark-white.svg" width="48" height="48" alt="">
+          </a>
+          <div>
+            <div class="brand-name">$lab_name</div>
+            <p class="footer-note">$footer_tagline</p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="$footer_nav_aria">
+          $footer_navigation
+          <a href="$github_url" target="_blank" rel="noopener noreferrer" aria-label="$github_aria">$github_label<span aria-hidden="true">&nbsp;↗</span></a>
+          $contact_email_link
+          <a href="$language_url" lang="$alternate_lang" hreflang="$alternate_lang" aria-label="$switch_title">$switch_label</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>$footer_note</p>
+        <span>© $copyright_year $lab_name</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

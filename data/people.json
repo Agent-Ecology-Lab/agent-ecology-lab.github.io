@@ -1,0 +1,42 @@
+[
+  {
+    "id": "guangyu-hou",
+    "name": "Guangyu Hou",
+    "preferredName": "Lucas",
+    "role": "Founder",
+    "position": "Master of Computer Science student",
+    "affiliation": "The University of Sydney",
+    "bio": "Guangyu Hou (Lucas) holds a master's degree in finance from the University of Science and Technology of China and is pursuing a Master of Computer Science at the University of Sydney. His research interests include LLM-based agents, multi-agent systems, planning, and agent economies.",
+    "researchInterests": [
+      "LLM-based agents",
+      "Multi-agent systems",
+      "Agent planning",
+      "Agent economies"
+    ],
+    "zh": {
+      "displayName": "Guangyu Hou (Lucas)",
+      "role": "创始人（Founder）",
+      "position": "计算机科学硕士研究生（Master of Computer Science student）",
+      "affiliation": "悉尼大学（The University of Sydney）",
+      "bio": "Guangyu Hou（Lucas）拥有中国科学技术大学金融学硕士学位，目前于悉尼大学攻读计算机科学硕士学位。研究兴趣包括基于大语言模型的智能体（LLM-based agents）、多智能体系统、智能体规划与智能体经济。",
+      "researchInterests": [
+        "LLM 智能体",
+        "多智能体系统",
+        "智能体规划",
+        "智能体经济"
+      ]
+    },
+    "links": {
+      "website": null,
+      "github": null,
+      "scholar": null,
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided name, preferred name, founder role, current study, and finance background; no external biographical verification is asserted."
+    ]
+  }
+]

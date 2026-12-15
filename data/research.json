@@ -1,0 +1,119 @@
+[
+  {
+    "id": "learning-self-improvement",
+    "title": "Learning & Self-Improvement",
+    "jumpLabel": "01 Learning",
+    "shortDescription": "Feedback, planning, and strategy revision.",
+    "description": "We investigate learning from feedback, strategy revision, and planning under uncertainty and limited resources.",
+    "questions": [
+      "When should an agent gather information, revise a strategy, or spend more computation?",
+      "How can feedback support better decisions across long interactions?"
+    ],
+    "keywords": [
+      "Learning from feedback",
+      "Memory",
+      "Planning",
+      "Self-improvement"
+    ],
+    "zh": {
+      "title": "学习与自我改进",
+      "jumpLabel": "01 学习与改进",
+      "shortDescription": "反馈利用、长期规划与策略修订。",
+      "description": "我们研究不确定性与有限计算资源条件下的反馈学习、策略修订与长期规划。",
+      "questions": [
+        "智能体在何时应当收集更多信息、修订既有策略或投入额外计算？",
+        "反馈如何在长期交互过程中帮助智能体持续做出更好的决策？"
+      ],
+      "keywords": [
+        "反馈学习",
+        "记忆机制",
+        "长期规划",
+        "自我改进"
+      ]
+    },
+    "order": 1,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-confirmed research direction; descriptive copy does not assert achieved results."
+    ]
+  },
+  {
+    "id": "multi-agent-systems",
+    "title": "Multi-Agent Systems",
+    "jumpLabel": "02 Systems",
+    "shortDescription": "Cooperation, competition, and communication.",
+    "description": "We study cooperation, competition, communication, and adaptation across interacting LLM agents.",
+    "questions": [
+      "How do communication, shared information, and incentives affect collective decisions?",
+      "How do agents adapt when other agents also change their behavior?"
+    ],
+    "keywords": [
+      "Communication",
+      "Cooperation",
+      "Competition",
+      "Coordination"
+    ],
+    "zh": {
+      "title": "多智能体系统",
+      "jumpLabel": "02 多智能体系统",
+      "shortDescription": "合作、竞争与多主体通信。",
+      "description": "我们研究交互式大语言模型智能体之间的合作、竞争、通信与相互适应。",
+      "questions": [
+        "通信机制、信息共享与激励设计如何影响多智能体的集体决策？",
+        "当交互对象同样在调整策略时，智能体应当如何适应？"
+      ],
+      "keywords": [
+        "多主体通信",
+        "合作博弈",
+        "竞争交互",
+        "协调机制"
+      ]
+    },
+    "order": 2,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-confirmed research direction; descriptive copy does not assert achieved results."
+    ]
+  },
+  {
+    "id": "agent-economies",
+    "title": "Agent Economies",
+    "jumpLabel": "03 Economies",
+    "shortDescription": "Economic and financial simulations.",
+    "description": "We study incentives, agent loyalty, and collective outcomes through economic and financial simulations.",
+    "questions": [
+      "How should we evaluate agents acting on behalf of people?",
+      "What individual and collective outcomes arise in economic and financial simulations?"
+    ],
+    "keywords": [
+      "Incentives",
+      "Economic simulation",
+      "Financial simulation",
+      "Agent loyalty"
+    ],
+    "zh": {
+      "title": "智能体经济",
+      "jumpLabel": "03 智能体经济",
+      "shortDescription": "激励机制、忠诚度与经济金融模拟。",
+      "description": "我们通过经济与金融模拟环境研究激励机制、委托代理忠诚度（agent loyalty）以及多主体集体结果。",
+      "questions": [
+        "应当如何评估代表人类委托人行事的智能体，区分任务表面完成与委托人真实效用？",
+        "在经济与金融模拟环境中，个体策略与交互会产生怎样的个体收益与集体结果？"
+      ],
+      "keywords": [
+        "激励机制",
+        "经济模拟",
+        "金融模拟",
+        "智能体忠诚度"
+      ]
+    },
+    "order": 3,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-confirmed research direction; includes human institutions and economic systems formed among AI agents."
+    ]
+  }
+]

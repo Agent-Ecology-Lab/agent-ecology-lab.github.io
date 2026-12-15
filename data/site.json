@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Agent Ecology Lab",
+  "shortName": "AEL",
+  "tagline": "How agents learn, interact, and evolve.",
+  "description": "Research on LLM agents, multi-agent systems, and simulated economies.",
+  "locale": "en",
+  "siteOrigin": "https://agent-ecology-lab.github.io",
+  "basePath": "",
+  "socialImage": "assets/brand/og-cover.png",
+  "copyrightYear": 2026,
+  "githubUrl": "https://github.com/Agent-Ecology-Lab",
+  "email": null,
+  "domain": null,
+  "websiteUrl": "https://agent-ecology-lab.github.io/",
+  "links": {
+    "github": "https://github.com/Agent-Ecology-Lab",
+    "email": null,
+    "website": "https://agent-ecology-lab.github.io/"
+  },
+  "defaultShowExamples": false,
+  "contentStatus": {
+    "people": "user-provided",
+    "projects": "not-imported",
+    "publications": "not-imported"
+  },
+  "sourceNotes": [
+    "user-provided GitHub organization URL",
+    "Founder name, current study, and finance background are user-provided.",
+    "Empty public project and publication arrays mean verified records have not been imported; they do not assert an absence of research or publications."
+  ],
+  "navigation": [
+    {
+      "id": "research",
+      "label": "Research",
+      "labelZh": "研究",
+      "path": "/research/"
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "labelZh": "项目",
+      "path": "/projects/"
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "labelZh": "成员",
+      "path": "/people/"
+    },
+    {
+      "id": "publications",
+      "label": "Publications",
+      "labelZh": "论文",
+      "path": "/publications/"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "labelZh": "联系",
+      "path": "/contact/"
+    }
+  ],
+  "emptyStates": {
+    "projects": {
+      "title": "Project information will be added here.",
+      "description": "Explore our research directions in the meantime.",
+      "actionLabel": "Explore research",
+      "actionPath": "/research/"
+    },
+    "publications": {
+      "title": "No publications are listed yet.",
+      "description": "Explore our research directions and available projects.",
+      "actionLabel": "Explore research",
+      "actionPath": "/research/"
+    },
+    "contact": {
+      "title": "Find us on GitHub.",
+      "description": "Visit the Agent Ecology Lab GitHub organization.",
+      "actionLabel": "Visit GitHub",
+      "actionUrl": "https://github.com/Agent-Ecology-Lab"
+    }
+  },
+  "contactCopy": {
+    "title": "Start with a shared research question.",
+    "description": "Conversations around LLM agents, multi-agent systems, and simulated economies."
+  },
+  "i18n": {
+    "en": {
+      "htmlLang": "en",
+      "ogLocale": "en_US",
+      "switchLabel": "中文",
+      "switchTitle": "Read this page in Chinese",
+      "skipLink": "Skip to main content",
+      "brandHomeAria": "Agent Ecology Lab — Home",
+      "navAria": "Main navigation",
+      "footerNavAria": "Footer navigation",
+      "menuLabel": "Menu",
+      "githubLabel": "GitHub",
+      "githubAria": "GitHub organization (opens in a new tab)",
+      "opensNewTab": "opens in a new tab",
+      "siteDescription": "Research on LLM agents, multi-agent systems, and simulated economies.",
+      "footerTagline": "Independent, student-led research group.",
+      "footerNote": "Agent Ecology Lab is an independent research group. Members’ institutional affiliations are listed individually.",
+      "home": {
+        "eyebrow": "Independent research group",
+        "headlineLines": [
+          "How agents learn,",
+          "interact,",
+          "and evolve."
+        ],
+        "lead": "Research on LLM agents, multi-agent systems, and simulated economies.",
+        "primaryCta": "Explore research",
+        "projectsCta": "View projects",
+        "githubCta": "View GitHub",
+        "githubCtaAria": "View GitHub organization (opens in a new tab)",
+        "markFigureLabel": "The six-node Agent Ecology Lab mark",
+        "markAlt": "Six equal nodes connected by a symmetric hexagonal loop",
+        "directionsHeading": "Research directions",
+        "selectedProjectsHeading": "Selected projects",
+        "allProjectsCta": "View all projects",
+        "recentPublicationsHeading": "Recent publications",
+        "allPublicationsCta": "All publications",
+        "questionEyebrow": "Open questions",
+        "questionHeading": "How do individual decisions become collective outcomes?",
+        "questionLead": "From individual adaptation to interacting economic systems.",
+        "questionCta": "Explore our research",
+        "collabHeading": "Start with a shared research question.",
+        "collabCta": "Start a conversation"
+      },
+      "research": {
+        "title": "Research",
+        "lead": "Learning, interaction, and collective behavior.",
+        "jumpsAria": "Research sections",
+        "levelsHeading": "Three levels of inquiry",
+        "levels": [
+          {
+            "eyebrow": "01 · Individual Agents",
+            "title": "Individual Agents",
+            "body": "Learning, planning, memory, and adaptation under uncertainty and limited resources."
+          },
+          {
+            "eyebrow": "02 · Interactions",
+            "title": "Interactions",
+            "body": "Communication, cooperation, competition, and coordination across interacting agents."
+          },
+          {
+            "eyebrow": "03 · Collective Systems",
+            "title": "Collective Systems",
+            "body": "Collective behavior, incentives, principal-agent loyalty, and simulated economic systems."
+          }
+        ],
+        "questionsLabel": "Questions",
+        "focusLabel": "Focus",
+        "relatedProjectsLabel": "Related projects",
+        "endNote": "Research themes guide our questions and evolve with the work.",
+        "collabHeading": "Discuss a research question.",
+        "collabCta": "Get in touch"
+      },
+      "projects": {
+        "title": "Projects",
+        "lead": "Research questions, methods, and the evidence behind them.",
+        "searchLabel": "Search projects",
+        "searchPlaceholder": "Search by title, topic, or keyword",
+        "searchButton": "Search",
+        "themeLegend": "Research theme",
+        "allThemes": "All themes",
+        "resetFilters": "Reset filters",
+        "countSuffix": "public project records",
+        "viewProject": "View project",
+        "emptyTitle": "Project information will be added here.",
+        "emptyBody": "Explore our research directions in the meantime.",
+        "emptyCta": "Explore research",
+        "noMatchTitle": "No projects match these filters.",
+        "noMatchBody": "Try another theme or search term, or reset the filters.",
+        "collabHeading": "Working on a related research problem?",
+        "collabCta": "Get in touch"
+      },
+      "projectDetail": {
+        "backToProjects": "All projects",
+        "onThisPage": "On this page",
+        "onThisPageAria": "On this project page",
+        "overview": "Overview",
+        "questions": "Research questions",
+        "approach": "Approach",
+        "findings": "Findings",
+        "limitations": "Limitations",
+        "resources": "Resources",
+        "people": "People",
+        "publications": "Related publications",
+        "contactCta": "Contact about this project"
+      },
+      "people": {
+        "title": "People",
+        "lead": "The people behind the research.",
+        "monogramAriaPrefix": "Typographic monogram for ",
+        "emptyTitle": "Member profiles will be added here.",
+        "emptyBody": "Explore our research directions or reach out to start a conversation.",
+        "collabHeading": "Interested in collaborating?",
+        "collabCta": "Start a conversation"
+      },
+      "publications": {
+        "title": "Publications",
+        "lead": "Research outputs and selected work by members, with publication status and attribution made explicit.",
+        "typeLegend": "Publication type",
+        "types": [
+          ["", "All types"],
+          ["preprint", "Preprints"],
+          ["conference", "Conference papers"],
+          ["workshop", "Workshop papers"],
+          ["journal", "Journal articles"]
+        ],
+        "resetFilters": "Reset filters",
+        "countSuffix": "public publication records",
+        "labWorkHeading": "Lab publications",
+        "priorWorkHeading": "Prior work by members",
+        "priorWorkBadge": "Prior work by member",
+        "labWorkBadge": "Lab work",
+        "bibtexLabel": "BibTeX",
+        "emptyTitle": "No publications are listed yet.",
+        "emptyBody": "Explore our research directions and available projects.",
+        "emptyCta": "Explore research",
+        "noMatchTitle": "No publications match these filters.",
+        "noMatchBody": "Choose another publication type, or reset the filters.",
+        "contentNote": "The public list includes only verified records. Work completed before the Lab’s formation is labelled explicitly as prior work by members."
+      },
+      "contact": {
+        "title": "Contact",
+        "lead": "Start with a shared research question.",
+        "leftHeadingLines": [
+          "Shared questions.",
+          "New conversations."
+        ],
+        "leftBody": "Conversations around LLM agents, multi-agent systems, and simulated economies.",
+        "suggestedHeading": "Helpful context to share",
+        "suggestedItems": [
+          "The research question or decision problem you are investigating.",
+          "Relevant papers, repositories, or technical notes, if available.",
+          "How you hope to exchange ideas or collaborate on open research."
+        ],
+        "cardEyebrow": "Find us on GitHub",
+        "cardTitle": "Agent Ecology Lab",
+        "cardBody": "Visit the Agent Ecology Lab GitHub organization to follow released repositories, templates, and issue discussions.",
+        "cardButton": "Visit GitHub",
+        "cardButtonAria": "Visit GitHub organization (opens in a new tab)",
+        "emailHeading": "Email"
+      },
+      "notFound": {
+        "code": "404 / PAGE NOT FOUND",
+        "title": "Let’s reconnect.",
+        "lead": "This page could not be found. Return to the homepage or follow a research direction.",
+        "homeCta": "Return home",
+        "researchCta": "Explore research",
+        "zhHomeCta": "中文首页"
+      }
+    },
+    "zh": {
+      "htmlLang": "zh-CN",
+      "ogLocale": "zh_CN",
+      "switchLabel": "EN",
+      "switchTitle": "Read this page in English",
+      "skipLink": "跳转到主要内容",
+      "brandHomeAria": "Agent Ecology Lab — 首页",
+      "navAria": "主导航",
+      "footerNavAria": "页脚导航",
+      "menuLabel": "菜单",
+      "githubLabel": "GitHub",
+      "githubAria": "访问 GitHub 组织主页（在新标签页打开）",
+      "opensNewTab": "在新标签页打开",
+      "siteDescription": "Agent Ecology Lab 研究 LLM 智能体、多智能体系统与模拟经济系统：关注学习、规划、适应、交互与评估。",
+      "footerTagline": "独立、由学生发起的研究团队。",
+      "footerNote": "Agent Ecology Lab 是独立的研究计划（research group）。成员个人所属学校或机构按个人身份单独列出，不代表机构隶属或官方背书。",
+      "home": {
+        "eyebrow": "独立研究团队",
+        "headlineLines": [
+          "理解智能体如何学习、",
+          "交互与演化。"
+        ],
+        "lead": "围绕大语言模型智能体（LLM Agents）、多智能体系统与模拟经济系统的开放研究。",
+        "primaryCta": "了解研究方向",
+        "projectsCta": "查看项目",
+        "githubCta": "访问 GitHub",
+        "githubCtaAria": "访问 GitHub 组织主页（在新标签页打开）",
+        "markFigureLabel": "Agent Ecology Lab 六节点标志",
+        "markAlt": "由对称六边形闭环连接的六个等大圆点标志",
+        "directionsHeading": "研究方向",
+        "selectedProjectsHeading": "代表项目",
+        "allProjectsCta": "查看全部项目",
+        "recentPublicationsHeading": "近期论文",
+        "allPublicationsCta": "查看全部论文",
+        "questionEyebrow": "核心问题",
+        "questionHeading": "个体决策如何汇聚为集体结果？",
+        "questionLead": "从单智能体的反馈与策略修订，到多主体交互的经济系统。",
+        "questionCta": "探索研究议题",
+        "collabHeading": "从共同关心的研究问题开始。",
+        "collabCta": "发起研究交流"
+      },
+      "research": {
+        "title": "研究方向",
+        "lead": "学习与策略修订、多智能体交互以及集体与经济行为。",
+        "jumpsAria": "研究方向导航",
+        "levelsHeading": "三个研究层次",
+        "levels": [
+          {
+            "eyebrow": "01 · 个体智能体",
+            "title": "个体智能体",
+            "body": "不确定性与有限资源条件下的反馈学习、记忆、规划与策略修订。"
+          },
+          {
+            "eyebrow": "02 · 多主体交互",
+            "title": "多主体交互",
+            "body": "多智能体之间的通信、合作、竞争、协调与相互适应。"
+          },
+          {
+            "eyebrow": "03 · 集体与经济系统",
+            "title": "集体与经济系统",
+            "body": "激励结构、委托代理忠诚度（loyalty）、集体结果以及经济与金融模拟环境。"
+          }
+        ],
+        "questionsLabel": "关键问题",
+        "focusLabel": "关注议题",
+        "relatedProjectsLabel": "相关项目",
+        "endNote": "研究主题用于组织我们关心的科学问题，并随具体研究推进而演进。",
+        "collabHeading": "围绕具体研究问题展开讨论。",
+        "collabCta": "联系与交流"
+      },
+      "projects": {
+        "title": "项目",
+        "lead": "具体研究问题、实验方法及其背后的可检验材料。",
+        "searchLabel": "搜索项目",
+        "searchPlaceholder": "按标题、主题或关键词检索",
+        "searchButton": "搜索",
+        "themeLegend": "研究主题",
+        "allThemes": "全部主题",
+        "resetFilters": "重置筛选",
+        "countSuffix": "项公开研究项目",
+        "viewProject": "查看项目",
+        "emptyTitle": "公开项目资料将在此更新。",
+        "emptyBody": "在项目仓库与材料完成核验发布前，可先浏览我们的研究方向。",
+        "emptyCta": "了解研究方向",
+        "noMatchTitle": "没有匹配当前筛选条件的项目。",
+        "noMatchBody": "请尝试其他研究主题或关键词，或重置筛选条件。",
+        "collabHeading": "正在关注相关的智能体研究问题？",
+        "collabCta": "联系与交流"
+      },
+      "projectDetail": {
+        "backToProjects": "全部项目",
+        "onThisPage": "本页目录",
+        "onThisPageAria": "项目页内目录",
+        "overview": "问题概览",
+        "questions": "研究问题",
+        "approach": "方法与设计",
+        "findings": "证据与发现",
+        "limitations": "范围与限制",
+        "resources": "公开资源",
+        "people": "参与成员",
+        "publications": "相关论文",
+        "contactCta": "就该项目展开交流"
+      },
+      "people": {
+        "title": "成员",
+        "lead": "参与和推动研究工作的成员。",
+        "monogramAriaPrefix": "姓名首字母标识：",
+        "emptyTitle": "成员资料将在此更新。",
+        "emptyBody": "欢迎先了解我们的研究方向，或通过联系页面发起交流。",
+        "collabHeading": "希望围绕具体课题开展研究合作？",
+        "collabCta": "发起研究交流"
+      },
+      "publications": {
+        "title": "论文",
+        "lead": "实验室研究成果与成员相关代表作，明确标注发表状态与成果归属。",
+        "typeLegend": "文献类型",
+        "types": [
+          ["", "全部类型"],
+          ["preprint", "预印本"],
+          ["conference", "会议论文"],
+          ["workshop", "Workshop 论文"],
+          ["journal", "期刊论文"]
+        ],
+        "resetFilters": "重置筛选",
+        "countSuffix": "篇已核实公开文献",
+        "labWorkHeading": "实验室成果",
+        "priorWorkHeading": "成员既往研究（Prior Work by Members）",
+        "priorWorkBadge": "成员既往工作",
+        "labWorkBadge": "实验室工作",
+        "bibtexLabel": "BibTeX",
+        "emptyTitle": "当前尚未列出公开论文条目。",
+        "emptyBody": "欢迎先了解我们的研究方向与公开项目规范。",
+        "emptyCta": "了解研究方向",
+        "noMatchTitle": "没有匹配该文献类型的条目。",
+        "noMatchBody": "请选择其他文献类型，或重置筛选条件。",
+        "contentNote": "本页仅收录经过核实且允许公开的文献记录。成员在实验室成立前完成的工作将明确标注为成员既往研究（Prior Work by Members）。"
+      },
+      "contact": {
+        "title": "联系",
+        "lead": "从共同关心的研究问题开始。",
+        "leftHeadingLines": [
+          "共同的问题，",
+          "开放的讨论。"
+        ],
+        "leftBody": "围绕 LLM 智能体、多智能体系统与模拟经济系统展开学术与开源交流。",
+        "suggestedHeading": "交流时建议说明的信息",
+        "suggestedItems": [
+          "你正在关注或研究的具体问题与决策场景。",
+          "相关的论文、代码仓库或技术笔记链接（如有）。",
+          "希望交流的问题角度或开放研究协作方式。"
+        ],
+        "cardEyebrow": "在 GitHub 找到我们",
+        "cardTitle": "Agent Ecology Lab",
+        "cardBody": "访问 Agent Ecology Lab 的 GitHub 组织主页，查看公开仓库、研究项目模板与 Issue 讨论。",
+        "cardButton": "访问 GitHub",
+        "cardButtonAria": "访问 GitHub 组织主页（在新标签页打开）",
+        "emailHeading": "联系邮箱"
+      },
+      "notFound": {
+        "code": "404 / 未找到页面",
+        "title": "未找到该页面。",
+        "lead": "你访问的路径不存在。可以返回首页或浏览研究方向。",
+        "homeCta": "返回首页",
+        "researchCta": "了解研究方向",
+        "zhHomeCta": "English Home"
+      }
+    }
+  }
+}

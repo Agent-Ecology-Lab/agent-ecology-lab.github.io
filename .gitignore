@@ -1,0 +1,9 @@
+dist/
+.preview/
+work/
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
+.env
+.env.*
