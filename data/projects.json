@@ -87,9 +87,7 @@
     ],
     "peopleIds": [
       "guangyu-hou",
-      "khanh-chi-giang",
-      "huaduo-li",
-      "yijian-mei"
+      "khanh-chi-giang"
     ],
     "publicationIds": [
       "hou2027task",
@@ -102,8 +100,8 @@
     "id": "wsdm-agentic-search",
     "slug": "wsdm-agentic-search",
     "title": "Trajectory Retrieval & Evaluation Asset for Agentic Search (WSDM Cup 2027)",
-    "shortTitle": "Agentic Search",
-    "navLabel": "Agentic Search",
+    "shortTitle": "WSDM Cup · Agentic Search",
+    "navLabel": "WSDM Cup",
     "leadQuestion": "When does a past trajectory mislead an agent facing a new task?",
     "evidenceMeta": "150 development tasks · 3,000 reference trajectories · Evaluation in progress",
     "summary": "When does a past trajectory mislead an agent facing a new task? A verified multi-domain corpus audit and paired retrieval-evaluation harness across ALFWorld, WebShop, and HotpotQA.",
@@ -130,8 +128,8 @@
     ],
     "zh": {
       "title": "智能体搜索轨迹检索与评测数据资产（WSDM Cup 2027）",
-      "shortTitle": "Agentic Search · 轨迹检索",
-      "navLabel": "Agentic Search",
+      "shortTitle": "WSDM Cup · 智能体搜索",
+      "navLabel": "WSDM Cup",
       "leadQuestion": "历史轨迹何时会误导面对新任务的智能体？",
       "evidenceMeta": "150 项开发任务 · 3,000 条参考轨迹（2,999 个唯一载荷）· 检索评测进行中",
       "summary": "历史轨迹何时会误导面对新任务的智能体？围绕 WSDM Cup 2027 构建覆盖 ALFWorld、WebShop 与 HotpotQA 的多域轨迹语料审计与配对评测资产。",
@@ -161,7 +159,202 @@
         "version": null
       }
     ],
-    "peopleIds": [],
+    "peopleIds": [
+      "yijian-mei",
+      "jiaqi-jiang"
+    ],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "anl-automated-negotiation",
+    "slug": "anl-automated-negotiation",
+    "title": "Bilateral Multi-Issue Automated Negotiation Agents (ANAC ANL)",
+    "shortTitle": "ANL · Automated Negotiation",
+    "navLabel": "ANL",
+    "leadQuestion": "How should an agent adapt concession timing and opponent modeling under unknown reservation values?",
+    "evidenceMeta": "ANAC Automated Negotiation League · Strategy & tournament evaluation in progress",
+    "summary": "How should an agent adapt concession timing and opponent modeling under unknown reservation values? Developing and auditing adaptive bilateral negotiation strategies in the ANAC Automated Negotiation League.",
+    "themeIds": [
+      "multi-agent-systems",
+      "agent-economies",
+      "learning-self-improvement"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "findings": [],
+    "overview": "Multi-issue bilateral automated negotiation under deadlines requires balancing value discovery against concession risk when an opponent’s preference weights and reservation utility are private. Built around the ANAC Automated Negotiation League (ANL) on NegMAS, this ongoing project investigates adaptive bidding, acceptance thresholds, and online opponent modeling across diverse tournament populations.",
+    "researchQuestions": [
+      "How can a negotiating agent infer counterpart preference structure online without conceding reservation surplus prematurely?",
+      "When do time-dependent concession schedules outperform reactive tit-for-tat policies across heterogeneous tournament opponents?",
+      "Which acceptance guards prevent end-of-deadline collapses without sacrificing Pareto-improving trade discoveries?"
+    ],
+    "approach": "We evaluate modular bidding, opponent-utility estimation, and acceptance-threshold components inside reproducible NegMAS tournament suites against standardized baseline populations and held-out opponent families.",
+    "limitations": [
+      "In progress: tournament benchmarking and ablation studies are currently underway. Quantitative rankings and empirical findings will be published after evaluation concludes."
+    ],
+    "zh": {
+      "title": "多议题双边自动谈判智能体研究（ANAC ANL）",
+      "shortTitle": "ANL · 自动谈判联赛",
+      "navLabel": "ANL",
+      "leadQuestion": "在对手偏好与保留效用未知时，谈判智能体应如何动态调整让步节奏与对手建模？",
+      "evidenceMeta": "ANAC 自动谈判联赛（ANL）· 策略研发与锦标赛评测进行中",
+      "summary": "在对手偏好与保留效用未知时，谈判智能体应如何动态调整让步节奏与对手建模？围绕 ANAC 自动谈判联赛开展多议题双边议价策略与对局评测研究。",
+      "status": "进行中",
+      "findings": [],
+      "overview": "在存在截止期限的多议题双边自动谈判中，对手的议题权重与保留效用均为私有信息，智能体需要在探索帕累托改进交易与防范过早让步之间取得平衡。该项目依托基于 NegMAS 的国际自动谈判竞赛自动谈判联赛（ANAC ANL），研究面向异质对手群体的在线偏好估计、报价生成与接受阈值控制。",
+      "researchQuestions": [
+        "谈判智能体如何在有限轮次内在线识别对手议题偏好结构，同时避免过早暴露自身保留底线？",
+        "面对异质锦标赛对手群体，时间依赖让步曲线与反应式对等让步策略在何种条件下各自占优？",
+        "如何设计临近截止轮次的接受与止损门控，兼顾成交率与单局剩余保留？"
+      ],
+      "approach": "在可复现的 NegMAS 本地锦标赛环境中解耦报价模块、对手效用估计模块与接受准则，针对标准基线池与留出对手家族开展配对消融评测。",
+      "limitations": [
+        "进行中课题：当前处于策略模块迭代与本地锦标赛消融评测阶段，具体定量指标将在完成完整核验后公开。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "ANAC Portal (ANL)",
+        "labelZh": "ANAC 竞赛平台（ANL）",
+        "url": "https://anac.cs.brown.edu/",
+        "version": null
+      }
+    ],
+    "peopleIds": [
+      "guangyu-hou",
+      "khanh-chi-giang"
+    ],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "scml-supply-chain-agents",
+    "slug": "scml-supply-chain-agents",
+    "title": "Concurrent Negotiation & Inventory Control in Supply Chain Markets (ANAC SCML)",
+    "shortTitle": "SCML · Supply Chain Agents",
+    "navLabel": "SCML",
+    "leadQuestion": "How do concurrent contract commitments propagate inventory and default risk across a multi-agent supply chain?",
+    "evidenceMeta": "ANAC Supply Chain Management League · Coupled strategy simulation in progress",
+    "summary": "How do concurrent contract commitments propagate inventory and default risk across a multi-agent supply chain? Studying coupled procurement-sales negotiation and production planning in ANAC SCML.",
+    "themeIds": [
+      "agent-economies",
+      "multi-agent-systems"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "findings": [],
+    "overview": "Unlike isolated bilateral bargaining, factory agents in a multi-echelon supply chain negotiate multiple upstream procurement and downstream sales contracts simultaneously under finite production capacity, storage costs, and exogenous market shocks. Built around the ANAC Supply Chain Management League (SCML), this ongoing project studies how local negotiation commitments couple with inventory exposure and breach penalties.",
+    "researchQuestions": [
+      "How should an autonomous factory manager coordinate concurrent buy-side and sell-side negotiations to bound inventory shortfall and over-commitment risk?",
+      "When do aggressive contract acceptance policies create cascading breach or bankruptcy exposure under shifting spot prices?",
+      "How can credit, capacity, and horizon-aware pricing guards stabilize long-run profitability across multi-step market simulations?"
+    ],
+    "approach": "We couple production-capacity accounting and exposure limits directly into concurrent NegMAS SCML negotiation threads, evaluating candidate policies across varying market-shock regimes and competitor populations.",
+    "limitations": [
+      "In progress: coupled negotiation-inventory strategies and stress-test simulations are actively under development; verified benchmark results will be added upon completion."
+    ],
+    "zh": {
+      "title": "多级供应链并发谈判与库存风险控制（ANAC SCML）",
+      "shortTitle": "SCML · 供应链管理联赛",
+      "navLabel": "SCML",
+      "leadQuestion": "并发采购与销售合约承诺如何在多智能体供应链中传导库存错配与违约风险？",
+      "evidenceMeta": "ANAC 供应链管理联赛（SCML）· 仿真建模与策略研发进行中",
+      "summary": "并发采购与销售合约承诺如何在多智能体供应链中传导库存错配与违约风险？围绕 ANAC SCML 研究生产产能约束下的双侧并发议价与敞口控制。",
+      "status": "进行中",
+      "findings": [],
+      "overview": "不同于孤立的双边议价，多级供应链市场中的工厂代理需要在有限产能、仓储成本与外部供需冲击下，同时与上游供应商和下游买方开展并发合约谈判。该项目围绕国际自动谈判竞赛供应链管理联赛（ANAC SCML），研究微观并发签约承诺如何与库存敞口、违约罚金及长期经营稳健性耦合。",
+      "researchQuestions": [
+        "自治工厂智能体应如何协同上游采购与下游销售两条并发谈判线程，以约束原料短缺与超额承诺风险？",
+        "在现货价格波动与需求冲击下，激进的成交策略何时会引发连锁违约或破产敞口？",
+        "引入产能余量与期限感知的报价护栏能否在多周期市场仿真中稳定长期净收益？"
+      ],
+      "approach": "在 NegMAS SCML 仿真框架中将产能核算、库存敞口上限与并发议价决策联合建模，在不同供需冲击与竞争对手构成下开展多局稳定性对照评测。",
+      "limitations": [
+        "进行中课题：当前正在推进并发议价—库存联动策略构建与多场景仿真测试，经核验的实证结果将在评测完成后补充。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "ANAC Portal (SCML)",
+        "labelZh": "ANAC 竞赛平台（SCML）",
+        "url": "https://anac.cs.brown.edu/",
+        "version": null
+      }
+    ],
+    "peopleIds": [
+      "guangyu-hou",
+      "khanh-chi-giang",
+      "yijian-mei"
+    ],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "frontieror-optimization-agents",
+    "slug": "frontieror-optimization-agents",
+    "title": "Agentic Algorithm Design for Large-Scale Operations Research (FrontierOR)",
+    "shortTitle": "FrontierOR · Optimization Agents",
+    "navLabel": "FrontierOR",
+    "leadQuestion": "Can iterative agentic coding loops exploit problem structure beyond one-shot solver formulations in large-scale optimization?",
+    "evidenceMeta": "FrontierOR Challenge · Iterative algorithm synthesis & verification in progress",
+    "summary": "Can iterative agentic coding loops exploit problem structure beyond one-shot solver formulations in large-scale optimization? Developing feedback-driven algorithm synthesis and verification workflows on FrontierOR.",
+    "themeIds": [
+      "learning-self-improvement"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "findings": [],
+    "overview": "On large-scale combinatorial and operations research problems, one-shot mathematical modeling often fails to scale even when the formulation is syntactically valid. Built around the FrontierOR benchmark and challenge (180 literature-grounded OR tasks), this ongoing project studies closed-loop agentic workflows that synthesize, profile, verify, and iteratively refine structure-aware heuristics and solver decompositions.",
+    "researchQuestions": [
+      "How should an optimization agent allocate test-time compute between mathematical reformulation, custom heuristic synthesis, and parameter search?",
+      "Which execution-feedback signals (feasibility violations, primal-dual gaps, runtime scaling on medium instances) guide reliable iterative code revision?",
+      "How can deterministic feasibility verifiers prevent reward hacking or invalid shortcuts during autonomous algorithm evolution?"
+    ],
+    "approach": "We build sandboxed test-time evolutionary and verification loops that pair candidate solver/heuristic generation with strict feasibility checkers, instance-scaling profiling, and structured failure attribution.",
+    "limitations": [
+      "In progress: sandboxed agentic synthesis loops and benchmark evaluations are currently in active development; quantitative objective-gap results will be reported after verification."
+    ],
+    "zh": {
+      "title": "面向大规模运筹优化的智能体算法设计（FrontierOR）",
+      "shortTitle": "FrontierOR · 运筹优化智能体",
+      "navLabel": "FrontierOR",
+      "leadQuestion": "迭代式智能体编码闭环能否突破单次求解器建模瓶颈，利用问题结构改进大规模组合优化？",
+      "evidenceMeta": "FrontierOR 挑战赛 · 算法合成与验证闭环研发进行中",
+      "summary": "迭代式智能体编码闭环能否突破单次求解器建模瓶颈，利用问题结构改进大规模组合优化？围绕 FrontierOR 开展基于执行反馈的求解算法与启发式迭代设计。",
+      "status": "进行中",
+      "findings": [],
+      "overview": "在大规模运筹学与组合优化任务中，仅靠单次生成的通用数学规划建模往往难以在大实例上取得可行或高质量解。该项目围绕源于运筹学文献的 FrontierOR 基准与挑战赛，研究如何通过“生成—剖析—可行性校验—结构化修订”的智能体闭环，自主设计利用问题结构的分解策略与启发式算法。",
+      "researchQuestions": [
+        "在受限测试时算力预算下，优化智能体应如何在数学重建模、定制启发式构造与参数调优之间分配搜索资源？",
+        "哪些执行反馈信号（可行性违背、原始—对偶间隙、中等规模实例耗时增长率）最能有效引导下一轮代码修订？",
+        "如何通过确定性可行性验证器防止自主算法演化过程中的无效捷径或伪可行解？"
+      ],
+      "approach": "构建隔离沙箱下的测试时算法演化与验证工作流，将候选求解器/启发式代码生成与严格可行性检验、规模扩展剖析及失败归因结合。",
+      "limitations": [
+        "进行中课题：当前处于测试时算法演化闭环搭建与基准实例评测阶段，经核验的目标间隙等定量结果将在评测完成后公开。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "FrontierOR Challenge",
+        "labelZh": "FrontierOR 挑战赛官网",
+        "url": "https://frontieror-challenge.com",
+        "version": null
+      }
+    ],
+    "peopleIds": [
+      "huaduo-li"
+    ],
     "publicationIds": [],
     "publish": true,
     "isExample": false

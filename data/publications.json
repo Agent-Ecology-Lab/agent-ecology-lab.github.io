@@ -1,6 +1,7 @@
 [
   {
     "id": "hou2027task",
+    "navLabel": "AAAI 2027 Loyal Agents",
     "title": "Task Success Can Mask Agent Loyalty Failures: Evidence from Surplus Redistribution in LLM Negotiation",
     "author": "Guangyu Hou, Shuo Yang, Khanh Chi Giang, Yijian Mei",
     "authors": [
@@ -10,7 +11,7 @@
       },
       {
         "name": "Shuo Yang",
-        "personId": null
+        "personId": "shuo-yang"
       },
       {
         "name": "Khanh Chi Giang",
@@ -57,6 +58,7 @@
   },
   {
     "id": "hou2026strategy",
+    "navLabel": "NeurIPS 2026 IAB",
     "title": "Which Strategy Changes Matter? Evaluating Execution and Payoffs in GLEE Agent Development",
     "author": "Guangyu Hou, Khanh Chi Giang, Huaduo Li",
     "authors": [

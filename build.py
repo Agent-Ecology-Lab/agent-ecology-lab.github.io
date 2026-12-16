@@ -938,38 +938,52 @@ class SiteBuilder:
                 f"</div>"
             )
 
+        gmeta = c["groups"][gkey]
         position = str(self.loc(person, "position", lang) or "").strip()
-        bg_html = (
-            f'<div class="directory-background"><span class="visually-hidden">{esc(c["academicBackgroundLabel"])}: </span>{esc(position)}</div>'
-            if position
-            else ""
-        )
+        if position:
+            bg_parts = [
+                f'<span class="bg-segment">{esc(seg.strip())}</span>'
+                for seg in position.split("·")
+                if seg.strip()
+            ]
+            bg_body = " · ".join(bg_parts)
+            bg_html = f'<div class="directory-background"><span class="visually-hidden">{esc(gmeta["colBg"])}: </span>{bg_body}</div>'
+        else:
+            bg_html = ""
 
         rec_links = self.directory_links.get(person["id"], {"projects": [], "papers": []})
         work_anchors: list[str] = []
-        for proj in rec_links["projects"]:
+        active_projects = [
+            proj for proj in rec_links["projects"]
+            if str(proj.get("status") or "").lower() not in {"completed", "archived"}
+        ] if gkey == "member" else rec_links["projects"]
+        for proj in active_projects:
             plabel = str(self.loc(proj, "navLabel", lang) or self.loc(proj, "shortTitle", lang) or self.loc(proj, "title", lang))
             work_anchors.append(self.text_link(self.project_path(lang, proj["slug"]), plabel, lang))
         if not work_anchors and gkey != "member":
             for paper in rec_links["papers"]:
                 yr = str(paper.get("year") or "")
-                venue_head = str(self.loc(paper, "venue", lang) or paper["title"]).split("·")[0].strip()
-                plabel = f"{venue_head} ({yr})" if yr else venue_head
+                nav_lbl = self.loc(paper, "navLabel", lang)
+                if nav_lbl:
+                    plabel = str(nav_lbl)
+                else:
+                    venue_head = str(self.loc(paper, "venue", lang) or paper["title"]).split("·")[0].strip()
+                    plabel = f"{venue_head} ({yr})" if (yr and yr not in venue_head) else venue_head
                 work_anchors.append(self.text_link(f'{self.page_path(lang, "publications")}#{paper["id"]}', plabel, lang))
 
         work_html = ""
         if work_anchors:
-            if len(work_anchors) <= 2:
+            if len(work_anchors) <= 3:
                 inner_work = "".join(work_anchors)
             else:
-                visible_work = "".join(work_anchors[:2])
-                extra_work = "".join(work_anchors[2:])
+                visible_work = "".join(work_anchors[:3])
+                extra_work = "".join(work_anchors[3:])
                 inner_work = (
                     f"{visible_work}"
-                    f'<details class="work-more"><summary>+{len(work_anchors) - 2} {esc(c["moreWorkLabel"])}</summary>'
+                    f'<details class="work-more"><summary>+{len(work_anchors) - 3} {esc(c["moreWorkLabel"])}</summary>'
                     f'<div class="work-more-list">{extra_work}</div></details>'
                 )
-            work_html = f'<div class="directory-work"><span class="visually-hidden">{esc(c["workLabel"])}: </span>{inner_work}</div>'
+            work_html = f'<div class="directory-work"><span class="visually-hidden">{esc(gmeta["colWork"])}: </span>{inner_work}</div>'
 
         ext_links: list[str] = []
         link_order = ("website", "openreview", "scholar", "github", "orcid")
@@ -1044,15 +1058,22 @@ class SiteBuilder:
             note_html = f'\n    <p class="content-note directory-note">{esc(c["affiliationNote"])}</p>' if c.get("affiliationNote") else ""
             body_html = f'<div id="people-list">{"".join(group_sections)}</div>{note_html}'
 
+        lead_block = (
+            f'      <div class="page-lead-row">\n'
+            f'        <p class="lead">{esc(c["lead"])}</p>\n'
+            f"        {jumps_html.strip()}\n"
+            f"      </div>\n"
+            if jumps_html
+            else f'      <p class="lead">{esc(c["lead"])}</p>\n'
+        )
         return (
             f'    <section class="page-heading">\n'
             f'      <div class="page-title-row">\n'
             f'        <h1>{esc(c["title"])}</h1>\n'
             f"        {header_cta}\n"
             f"      </div>\n"
-            f'      <p class="lead">{esc(c["lead"])}</p>\n'
+            f"{lead_block}"
             f"    </section>\n"
-            f"    {jumps_html}"
             f"    {body_html}"
         )
 
@@ -1342,8 +1363,13 @@ def prepare_output(output: Path) -> None:
     if output.exists():
         if any(output.iterdir()) and not (output / MARKER).is_file():
             raise ValueError(f"Refusing to overwrite unrecognized nonempty directory: {output}")
-        shutil.rmtree(output)
-    output.mkdir(parents=True)
+        for child in output.iterdir():
+            if child.is_dir() and not child.is_symlink():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+    else:
+        output.mkdir(parents=True)
     (output / MARKER).write_text("Generated by Agent Ecology Lab build.py. Do not edit manually.\n", encoding="utf-8")
 
 

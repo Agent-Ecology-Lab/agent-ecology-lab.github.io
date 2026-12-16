@@ -3,7 +3,7 @@
   "name": "Agent Ecology Lab",
   "shortName": "AEL",
   "tagline": "How agents learn, interact, and evolve.",
-  "description": "Research on LLM agents, multi-agent systems, and simulated economies.",
+  "description": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
   "locale": "en",
   "siteOrigin": "https://agent-ecology-lab.github.io",
   "basePath": "",
@@ -99,16 +99,16 @@
       "githubLabel": "GitHub",
       "githubAria": "GitHub organization (opens in a new tab)",
       "opensNewTab": "opens in a new tab",
-      "siteDescription": "Research on LLM agents, multi-agent systems, and simulated economies.",
-      "footerTagline": "Independent, student-led research group.",
-      "footerNote": "Agent Ecology Lab is an independent research group. Members’ institutional affiliations are listed individually.",
+      "siteDescription": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
+      "footerTagline": "Independent, interdisciplinary research group.",
+      "footerNote": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group. Institutional affiliations are listed individually.",
       "home": {
-        "eyebrow": "Independent research group",
+        "eyebrow": "Independent, interdisciplinary research",
         "headlineLines": [
           "How agents learn,",
           "interact, and evolve."
         ],
-        "lead": "Research on LLM agents, multi-agent systems, and simulated economies.",
+        "lead": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
         "primaryCta": "Explore research",
         "projectsCta": "View projects",
         "githubCta": "View GitHub",
@@ -116,7 +116,7 @@
         "markFigureLabel": "Six-agent communication network illustration",
         "markAlt": "Six equal nodes connected by a symmetric hexagonal loop",
         "networkSvgTitle": "Six-agent communication network",
-        "networkSvgDesc": "Six line-drawn robots arranged in a symmetric hexagon exchange messages across fifteen potential peer-to-peer connections, responding gently as messages arrive.",
+        "networkSvgDesc": "Six line-drawn robots arranged in a symmetric hexagon exchange signals along directional dashed peer-to-peer paths, tracking incoming messages with visual focus brackets and chest processing pulses.",
         "networkPauseLabel": "Pause animation",
         "networkPlayLabel": "Play animation",
         "networkReducedLabel": "Reduced motion",
@@ -178,13 +178,13 @@
       },
       "people": {
         "title": "People",
-        "lead": "An independent, student-led research group.",
+        "lead": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
         "discussCta": "Discuss a project",
         "contactOptionsCta": "Contact options",
         "jumpsAria": "Directory sections",
         "academicBackgroundLabel": "Academic background",
         "educationLabel": "Education",
-        "workLabel": "Related work",
+        "workLabel": "Current projects",
         "profilesLabel": "Profiles",
         "moreWorkLabel": "More",
         "groups": {
@@ -193,7 +193,7 @@
             "jump": "Members",
             "colName": "Name & Education",
             "colBg": "Academic Background",
-            "colWork": "Project",
+            "colWork": "Current Project",
             "colLinks": "Profiles"
           },
           "collaborator": {
@@ -291,16 +291,16 @@
       "githubLabel": "GitHub",
       "githubAria": "访问 GitHub 组织主页（在新标签页打开）",
       "opensNewTab": "在新标签页打开",
-      "siteDescription": "Agent Ecology Lab 研究 LLM 智能体、多智能体系统与模拟经济系统：关注学习、规划、适应、交互与评估。",
-      "footerTagline": "独立、由学生发起的研究团队。",
-      "footerNote": "Agent Ecology Lab 是独立的研究计划（research group）。成员个人所属学校或机构按个人身份单独列出，不代表机构隶属或官方背书。",
+      "siteDescription": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，致力于研究人工智能系统中的策略决策、智能体行为与群体智能。",
+      "footerTagline": "独立跨学科研究团队。",
+      "footerNote": "Agent Ecology Lab（AEL）是独立的跨学科研究团队。成员与合作者个人所属学校或机构按个人身份单独列出，不代表机构隶属或官方背书。",
       "home": {
-        "eyebrow": "独立研究团队",
+        "eyebrow": "独立跨学科研究",
         "headlineLines": [
           "理解智能体如何学习、",
           "交互与演化。"
         ],
-        "lead": "围绕大语言模型智能体（LLM Agents）、多智能体系统与模拟经济系统的开放研究。",
+        "lead": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，致力于研究人工智能系统中的策略决策、智能体行为与群体智能。",
         "primaryCta": "了解研究方向",
         "projectsCta": "查看项目",
         "githubCta": "访问 GitHub",
@@ -308,7 +308,7 @@
         "markFigureLabel": "六智能体全连接通信网络动态插图",
         "markAlt": "由对称六边形闭环连接的六个等大圆点标志",
         "networkSvgTitle": "六智能体全连接通信网络",
-        "networkSvgDesc": "六个对称排布的白底黑线小机器人在 15 条点对点潜在连接上按节奏传递信息包，并在接收消息时作出轻微回应。",
+        "networkSvgDesc": "六个对称排布的白底黑线机器人在 15 条点对点虚线流动路径上传递信号，接收方通过视线追踪、微型视觉聚焦框、胸前处理脉冲与轻微点头反馈状态。",
         "networkPauseLabel": "暂停动画",
         "networkPlayLabel": "播放动画",
         "networkReducedLabel": "已减少动态",
@@ -370,13 +370,13 @@
       },
       "people": {
         "title": "成员",
-        "lead": "我们是一个由学生发起的独立研究团队。",
+        "lead": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，致力于研究人工智能系统中的策略决策、智能体行为与群体智能。",
         "discussCta": "讨论合作",
         "contactOptionsCta": "联系方式",
         "jumpsAria": "名录分组导航",
         "academicBackgroundLabel": "学术背景",
         "educationLabel": "教育经历",
-        "workLabel": "相关项目",
+        "workLabel": "在研项目",
         "profilesLabel": "外部主页",
         "moreWorkLabel": "更多",
         "groups": {
@@ -385,12 +385,12 @@
             "jump": "团队成员",
             "colName": "姓名与院校",
             "colBg": "学术背景",
-            "colWork": "相关项目",
+            "colWork": "在研项目",
             "colLinks": "外部主页"
           },
           "collaborator": {
             "heading": "研究合作者",
-            "jump": "合作者",
+            "jump": "研究合作者",
             "colName": "姓名与机构",
             "colBg": "合作说明",
             "colWork": "共同成果",
@@ -413,7 +413,7 @@
             "colLinks": "外部主页"
           }
         },
-        "affiliationNote": "所列院校仅代表成员个人的教育与学术背景，不代表相关机构对实验室的隶属关系或官方背书。",
+        "affiliationNote": "所列院校与机构仅代表成员及合作者个人的学术背景，不代表相关机构对实验室的隶属关系或官方背书。",
         "monogramAriaPrefix": "姓名首字母标识：",
         "emptyTitle": "成员资料将在此更新。",
         "emptyBody": "欢迎先了解我们的研究方向，或通过联系页面发起交流。"

@@ -17,7 +17,8 @@
       "Strategy revision"
     ],
     "featuredProjectSlugs": [
-      "wsdm-agentic-search"
+      "wsdm-agentic-search",
+      "frontieror-optimization-agents"
     ],
     "featuredPublicationIds": [],
     "zh": {
@@ -62,7 +63,8 @@
       "Execution auditing"
     ],
     "featuredProjectSlugs": [
-      "glee-economic-games"
+      "glee-economic-games",
+      "anl-automated-negotiation"
     ],
     "featuredPublicationIds": [
       "hou2026strategy"
@@ -110,6 +112,7 @@
     ],
     "featuredProjectSlugs": [
       "glee-economic-games",
+      "scml-supply-chain-agents",
       "finnlp-financial-agents"
     ],
     "featuredPublicationIds": [
