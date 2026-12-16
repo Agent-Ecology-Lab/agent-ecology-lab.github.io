@@ -1,6 +1,6 @@
 # agent-ecology-lab.github.io
 
-Official website of **Agent Ecology Lab** — an independent research group studying LLM-based agents, multi-agent systems, and simulated economies.
+Official website of **Agent Ecology Lab (AEL)** — an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.
 
 ## Architecture & Design System
 
@@ -27,7 +27,7 @@ Then open `http://127.0.0.1:8765/` (English) or `http://127.0.0.1:8765/zh/` (Chi
 |---|---|---|
 | Contact email / site metadata | `data/site.json` | Set `email` and `links.email` to a verified address (or keep `null` for GitHub fallback) |
 | Research themes | `data/research.json` | `id`, `title`, `shortDescription`, `description`, `questions`, `keywords`, `zh`, `publish: true`, `isExample: false` |
-| People / members | `data/people.json` | `id`, `name`, `role`, `position`, `affiliation`, `bio`, `researchInterests`, `zh`, `publish: true`, `isExample: false` |
+| People / directory | `data/people.json` | `id`, `group` (`"member"`, `"collaborator"`, `"advisor"`, `"alumnus"`), `name`, `role`, `position`, `affiliation`, `zh`, `publish: true`, `isExample: false` |
 | Research projects | `data/projects.json` | `id`, `slug`, `title`, `summary`, `themeIds`, `status`, `scope` (`"lab-work"` or `"member-prior-work"`), `resources`, `peopleIds`, `publicationIds`, `publish: true`, `isExample: false` |
 | Publications | `data/publications.json` | `id`, `title`, `authors`, `venue`, `year`, `type` (`"preprint"`, `"conference"`, `"workshop"`, `"journal"`), `status`, `scope` (`"lab-work"` or `"member-prior-work"`), `links`, optional `bibtex`, `publish: true`, `isExample: false` |
 

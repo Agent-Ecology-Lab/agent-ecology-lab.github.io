@@ -6,7 +6,7 @@
     "initials": "GH",
     "preferredName": null,
     "role": "Founder",
-    "position": "Economic Statistics, Finance & Computer Science",
+    "position": "Economic Statistics (Bachelor) · Finance (Master) · Computer Science (Master)",
     "affiliation": "University of Sydney (USYD) · University of Science and Technology of China (USTC)",
     "affiliationShort": "University of Sydney · USTC",
     "affiliationPlural": true,
@@ -15,7 +15,7 @@
     "zh": {
       "displayName": "Guangyu Hou",
       "role": "创始人",
-      "position": "经济统计学、金融学与计算机科学",
+      "position": "经济统计学（学士）· 金融学（硕士）· 计算机科学（硕士）",
       "affiliation": "悉尼大学 · 中国科学技术大学",
       "affiliationShort": "悉尼大学 · 中国科学技术大学",
       "bio": "",
@@ -42,7 +42,7 @@
     "initials": "HL",
     "preferredName": null,
     "role": "Team Member",
-    "position": "Physics & Computer Science",
+    "position": "Physics (Bachelor) · Computer Science (Master)",
     "affiliation": "University of Sydney",
     "affiliationShort": "University of Sydney",
     "affiliationPlural": false,
@@ -51,7 +51,7 @@
     "zh": {
       "displayName": "Huaduo Li",
       "role": "团队成员",
-      "position": "物理学与计算机科学",
+      "position": "物理学（学士）· 计算机科学（硕士）",
       "affiliation": "悉尼大学",
       "affiliationShort": "悉尼大学",
       "bio": "",
@@ -78,7 +78,7 @@
     "initials": "YM",
     "preferredName": null,
     "role": "Team Member",
-    "position": "Data Science & Computer Science",
+    "position": "Data Science (Bachelor) · Computer Science (Master)",
     "affiliation": "University of Sydney",
     "affiliationShort": "University of Sydney",
     "affiliationPlural": false,
@@ -87,7 +87,7 @@
     "zh": {
       "displayName": "Yijian Mei",
       "role": "团队成员",
-      "position": "数据科学与计算机科学",
+      "position": "数据科学（学士）· 计算机科学（硕士）",
       "affiliation": "悉尼大学",
       "affiliationShort": "悉尼大学",
       "bio": "",
@@ -114,7 +114,7 @@
     "initials": "KG",
     "preferredName": null,
     "role": "Team Member",
-    "position": "Finance (Undergraduate) · Computer Science (MCS)",
+    "position": "Finance (Bachelor) · Computer Science (Master)",
     "affiliation": "University of Sydney",
     "affiliationShort": "University of Sydney",
     "affiliationPlural": false,
@@ -123,7 +123,7 @@
     "zh": {
       "displayName": "Khanh Chi Giang",
       "role": "团队成员",
-      "position": "金融学（本科）· 计算机科学（MCS）",
+      "position": "金融学（学士）· 计算机科学（硕士）",
       "affiliation": "悉尼大学",
       "affiliationShort": "悉尼大学",
       "bio": "",
@@ -150,7 +150,7 @@
     "initials": "JJ",
     "preferredName": null,
     "role": "Team Member",
-    "position": "Software Engineering & Electrical Engineering",
+    "position": "Software Engineering (Bachelor) · Electrical Engineering (Master)",
     "affiliation": "Nanyang Technological University (NTU Singapore)",
     "affiliationShort": "NTU Singapore",
     "affiliationPlural": false,
@@ -159,7 +159,7 @@
     "zh": {
       "displayName": "Jiaqi Jiang",
       "role": "团队成员",
-      "position": "软件工程与电气工程",
+      "position": "软件工程（学士）· 电气工程（硕士）",
       "affiliation": "南洋理工大学",
       "affiliationShort": "南洋理工大学",
       "bio": "",
@@ -177,6 +177,42 @@
     "isExample": false,
     "sourceNotes": [
       "User-provided team member profile (name, academic background, institution)."
+    ]
+  },
+  {
+    "id": "shuo-yang",
+    "group": "collaborator",
+    "name": "Shuo Yang",
+    "initials": "SY",
+    "preferredName": null,
+    "role": "Research Collaborator",
+    "position": "Research Guidance · Agent Planning & Loyalty",
+    "affiliation": "University of Melbourne, School of Computing and Information Systems (PhD Candidate)",
+    "affiliationShort": "University of Melbourne",
+    "affiliationPlural": false,
+    "bio": "",
+    "researchInterests": [],
+    "zh": {
+      "displayName": "Shuo Yang",
+      "role": "研究合作者",
+      "position": "团队科研指导 · 智能体规划与忠诚度",
+      "affiliation": "墨尔本大学计算机与信息系统学院（人工智能博士研究生）",
+      "affiliationShort": "墨尔本大学",
+      "bio": "",
+      "researchInterests": []
+    },
+    "links": {
+      "website": "https://cis.unimelb.edu.au/people/graduate-researchers/artificial-intelligence/shuo-yang",
+      "openreview": null,
+      "github": "https://github.com/SYang2000",
+      "scholar": null,
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided research collaborator record verified against University of Melbourne graduate researcher profile, GitHub (SYang2000), and co-authored AAAI 2027 Loyal Agents Workshop paper (hou2027task)."
     ]
   }
 ]

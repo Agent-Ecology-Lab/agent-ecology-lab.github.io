@@ -298,8 +298,12 @@ def main() -> None:
                 errors.append(f"{home_rel}: expected 6 inline hero robots")
             if len(re.findall(r'data-ael-edge="\d-\d"', htext)) != 15:
                 errors.append(f"{home_rel}: expected 15 unique hero connection edges")
-            if len(re.findall(r'data-ael-packet="[0-2]"', htext)) != 3:
-                errors.append(f"{home_rel}: expected 3 hero message packet slots")
+            if len(re.findall(r'data-ael-flow="(?:[0-9]|1[0-4])"', htext)) != 15:
+                errors.append(f"{home_rel}: expected 15 directional dashed flow overlays")
+            if len(re.findall(r'data-ael-packet="(?:[0-9]|1[0-4])"', htext)) != 15:
+                errors.append(f"{home_rel}: expected 15 hero signal packet slots")
+            if len(re.findall(r'data-ael-focus', htext)) != 6:
+                errors.append(f"{home_rel}: expected 6 machine-vision focus bracket groups")
             if htext.count("agent-network/agent-network.js") != 1 or htext.count("agent-network/agent-network.css") != 1:
                 errors.append(f"{home_rel}: expected agent-network CSS and JS loaded exactly once")
 
