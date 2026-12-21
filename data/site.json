@@ -3,11 +3,25 @@
   "name": "Agent Ecology Lab",
   "shortName": "AEL",
   "tagline": "How agents learn, interact, and evolve.",
-  "description": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
+  "description": "Agent Ecology Lab (AEL) is an independent AI agent research group studying agent planning, agent evaluation, agent behavior, multi-agent systems, and economic decision-making.",
   "locale": "en",
   "siteOrigin": "https://agent-ecology-lab.github.io",
   "basePath": "",
   "socialImage": "assets/brand/og-cover.png",
+  "seo": {
+    "titleSeparator": "|",
+    "googleSiteVerification": "6I9qTJrk0danA65jQ7JdfhWB-xtYv5FfjVCfflplC_Q",
+    "keywords": [
+      "Agent Ecology Lab",
+      "AI Agents",
+      "Agent Planning",
+      "Agent Evaluation",
+      "Multi-Agent Systems",
+      "Agent Behavior",
+      "Economic Decision-Making",
+      "Agent Ecology"
+    ]
+  },
   "copyrightYear": 2026,
   "githubUrl": "https://github.com/Agent-Ecology-Lab",
   "email": null,
@@ -99,18 +113,49 @@
       "githubLabel": "GitHub",
       "githubAria": "GitHub organization (opens in a new tab)",
       "opensNewTab": "opens in a new tab",
-      "siteDescription": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
-      "footerTagline": "Independent, interdisciplinary research group.",
+      "siteDescription": "Agent Ecology Lab (AEL) is an independent AI agent research group studying agent planning, agent evaluation, agent behavior, multi-agent systems, and economic decision-making.",
+      "footerTagline": "Independent, interdisciplinary AI agent research group.",
       "footerNote": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group. Institutional affiliations are listed individually.",
+      "seo": {
+        "brandLogoAlt": "Agent Ecology Lab six-node hexagonal mark",
+        "socialImageAlt": "Agent Ecology Lab — Independent AI Agent Research",
+        "pages": {
+          "home": {
+            "title": "Agent Ecology Lab | AI Agent Research",
+            "description": "Agent Ecology Lab is an independent research group studying AI agents, agent planning, agent evaluation, agent behavior, multi-agent systems, and economic decision-making."
+          },
+          "research": {
+            "title": "Research | Agent Ecology Lab",
+            "description": "Explore Agent Ecology Lab research directions across AI agents, agent planning, multi-agent systems, agent behavior, agent ecology, and economic decision-making."
+          },
+          "projects": {
+            "title": "Projects | Agent Ecology Lab",
+            "description": "Empirical AI agent research projects by Agent Ecology Lab on multi-agent economic games (GLEE), automated negotiation (ANAC), agentic search, and agent evaluation."
+          },
+          "people": {
+            "title": "People | Agent Ecology Lab",
+            "description": "Members and research collaborators of Agent Ecology Lab investigating AI agents, agent planning, agent behavior, multi-agent systems, and economic decision-making."
+          },
+          "publications": {
+            "title": "Publications | Agent Ecology Lab",
+            "description": "Peer-reviewed workshop papers and research outputs from Agent Ecology Lab on AI agent behavior, principal-agent loyalty, LLM negotiation, and agent evaluation."
+          },
+          "contact": {
+            "title": "Contact | Agent Ecology Lab",
+            "description": "Connect with Agent Ecology Lab for research collaboration on AI agents, agent planning, agent evaluation, multi-agent systems, and economic decision-making."
+          }
+        }
+      },
       "home": {
-        "eyebrow": "Independent, interdisciplinary research",
+        "eyebrow": "Agent Ecology Lab · AI Agent Research",
         "headlineLines": [
           "How agents learn,",
           "interact, and evolve."
         ],
-        "lead": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
+        "lead": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying AI agents, agent planning, agent evaluation, and economic decision-making across multi-agent systems.",
         "primaryCta": "Explore research",
         "projectsCta": "View projects",
+        "peopleCta": "Meet the team",
         "githubCta": "View GitHub",
         "githubCtaAria": "View GitHub organization (opens in a new tab)",
         "markFigureLabel": "Six-agent communication network illustration",
@@ -130,19 +175,22 @@
       },
       "research": {
         "title": "Research",
-        "lead": "How individual agent decisions become collective outcomes—across learning, multi-agent interaction, and economic systems.",
+        "lead": "How AI agents plan, interact, and shape collective outcomes—connecting agent behavior, multi-agent systems, and economic decision-making.",
         "jumpsAria": "Research directions",
         "questionsLabel": "Core question",
         "focusLabel": "Methods & focus",
         "featuredWorkLabel": "Related work",
         "relatedProjectsLabel": "All projects in this theme",
-        "endNote": "Research themes organize our questions and evolve alongside empirical evidence.",
+        "allProjectsCta": "All projects",
+        "allPublicationsCta": "Publications",
+        "peopleCta": "People & collaborators",
+        "endNote": "Research themes organize our questions across agent planning, empirical agent evaluation, and agent ecology, evolving alongside verified evidence.",
         "collabHeading": "Discuss a research question.",
         "collabCta": "Contact options"
       },
       "projects": {
         "title": "Projects",
-        "lead": "What we study and how we test it.",
+        "lead": "Empirical studies of AI agents, agent planning, multi-agent systems, and economic decision-making—tested with reproducible agent evaluation protocols.",
         "searchLabel": "Search projects",
         "searchToggle": "Search projects",
         "searchPlaceholder": "Search by title, question, or keyword",
@@ -165,6 +213,7 @@
         "backToProjects": "All projects",
         "onThisPage": "On this page",
         "onThisPageAria": "On this project page",
+        "themes": "Research directions",
         "overview": "Overview",
         "questions": "Research questions",
         "approach": "Approach",
@@ -178,22 +227,25 @@
       },
       "people": {
         "title": "People",
-        "lead": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying strategic decision-making, agent behavior, and collective intelligence in AI systems.",
+        "lead": "Researchers and collaborators at Agent Ecology Lab investigating AI agents, agent planning, agent behavior, multi-agent systems, and economic decision-making.",
         "discussCta": "Discuss a project",
         "contactOptionsCta": "Contact options",
         "jumpsAria": "Directory sections",
         "academicBackgroundLabel": "Academic background",
         "educationLabel": "Education",
-        "workLabel": "Current projects",
+        "workLabel": "Projects & publications",
         "profilesLabel": "Profiles",
         "moreWorkLabel": "More",
+        "exploreResearchCta": "Research directions",
+        "exploreProjectsCta": "Research projects",
+        "explorePublicationsCta": "Publications",
         "groups": {
           "member": {
             "heading": "Members",
             "jump": "Members",
             "colName": "Name & Education",
             "colBg": "Academic Background",
-            "colWork": "Current Project",
+            "colWork": "Projects & Papers",
             "colLinks": "Profiles"
           },
           "collaborator": {
@@ -228,7 +280,7 @@
       },
       "publications": {
         "title": "Publications",
-        "lead": "Verified research outputs with publication status and authorship order preserved.",
+        "lead": "Verified research outputs from Agent Ecology Lab on AI agents, agent behavior, principal-agent loyalty, and agent evaluation—with publication status and authorship order preserved.",
         "typeLegend": "Publication type",
         "types": [
           ["", "All types"],
@@ -258,7 +310,7 @@
       "contact": {
         "title": "Contact",
         "collabHeading": "Research collaboration",
-        "collabBody": "Tell us which project interests you, the question you want to investigate, and what you’d like to work on together. Relevant papers, repositories, or technical notes are welcome.",
+        "collabBody": "Tell us which project interests you, the question you want to investigate, and what you’d like to work on together around AI agents, multi-agent systems, agent evaluation, or economic decision-making. Relevant papers, repositories, or technical notes are welcome.",
         "projectContextPrefix": "Project context: ",
         "emailButton": "Email the lab",
         "githubButton": "Visit GitHub",
@@ -291,18 +343,49 @@
       "githubLabel": "GitHub",
       "githubAria": "访问 GitHub 组织主页（在新标签页打开）",
       "opensNewTab": "在新标签页打开",
-      "siteDescription": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，致力于研究人工智能系统中的策略决策、智能体行为与群体智能。",
-      "footerTagline": "独立跨学科研究团队。",
+      "siteDescription": "Agent Ecology Lab（AEL）是独立的跨学科 AI 智能体研究团队，聚焦智能体规划、智能体评测、智能体行为、多智能体系统与经济决策研究。",
+      "footerTagline": "独立跨学科 AI 智能体研究团队。",
       "footerNote": "Agent Ecology Lab（AEL）是独立的跨学科研究团队。成员与合作者个人所属学校或机构按个人身份单独列出，不代表机构隶属或官方背书。",
+      "seo": {
+        "brandLogoAlt": "Agent Ecology Lab 六节点六边形标志",
+        "socialImageAlt": "Agent Ecology Lab — 独立跨学科 AI 智能体研究",
+        "pages": {
+          "home": {
+            "title": "Agent Ecology Lab | AI 智能体研究",
+            "description": "Agent Ecology Lab 是独立的跨学科 AI 智能体研究团队，聚焦智能体规划、智能体评测、智能体行为、多智能体系统与经济决策研究。"
+          },
+          "research": {
+            "title": "研究方向 | Agent Ecology Lab",
+            "description": "了解 Agent Ecology Lab 在 AI 智能体、智能体规划、多智能体系统、智能体行为、智能体生态与经济决策领域的三大研究方向。"
+          },
+          "projects": {
+            "title": "项目 | Agent Ecology Lab",
+            "description": "Agent Ecology Lab 在多智能体经济博弈（GLEE）、自动谈判（ANAC）、智能体搜索轨迹检索与智能体评测等方向的实证研究项目。"
+          },
+          "people": {
+            "title": "成员 | Agent Ecology Lab",
+            "description": "Agent Ecology Lab 团队成员与研究合作者名录，共同围绕 AI 智能体、智能体规划、多智能体系统与经济决策开展跨学科研究。"
+          },
+          "publications": {
+            "title": "论文 | Agent Ecology Lab",
+            "description": "Agent Ecology Lab 已发表与录用的学术论文，涵盖 AI 智能体行为、委托代理忠诚度、多智能体谈判与执行收益解耦评测。"
+          },
+          "contact": {
+            "title": "联系 | Agent Ecology Lab",
+            "description": "与 Agent Ecology Lab 围绕 AI 智能体、智能体规划、多智能体系统、智能体评测与经济决策开展学术交流与研究合作。"
+          }
+        }
+      },
       "home": {
-        "eyebrow": "独立跨学科研究",
+        "eyebrow": "Agent Ecology Lab · 独立跨学科智能体研究",
         "headlineLines": [
           "理解智能体如何学习、",
           "交互与演化。"
         ],
-        "lead": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，致力于研究人工智能系统中的策略决策、智能体行为与群体智能。",
+        "lead": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，聚焦 AI 智能体、智能体规划、智能体评测，以及多智能体系统中的智能体行为与经济决策研究。",
         "primaryCta": "了解研究方向",
         "projectsCta": "查看项目",
+        "peopleCta": "团队成员",
         "githubCta": "访问 GitHub",
         "githubCtaAria": "访问 GitHub 组织主页（在新标签页打开）",
         "markFigureLabel": "六智能体全连接通信网络动态插图",
@@ -322,19 +405,22 @@
       },
       "research": {
         "title": "研究方向",
-        "lead": "个体智能体决策如何在反馈学习、多主体交互与经济系统中汇聚为集体结果。",
+        "lead": "AI 智能体如何在预算约束下规划、交互并汇聚为集体结果——连接智能体行为、多智能体系统与经济决策。",
         "jumpsAria": "研究方向导航",
         "questionsLabel": "核心问题",
         "focusLabel": "方法与焦点",
         "featuredWorkLabel": "相关项目与论文",
         "relatedProjectsLabel": "查看该主题全部项目",
-        "endNote": "研究主题用于组织我们关心的科学问题，并随实证证据推进而演进。",
+        "allProjectsCta": "查看全部项目",
+        "allPublicationsCta": "查看学术论文",
+        "peopleCta": "团队成员与合作者",
+        "endNote": "三大研究主题贯穿智能体规划、实证智能体评测与智能体生态，并随核验后的实证证据持续演进。",
         "collabHeading": "围绕具体研究问题展开讨论。",
         "collabCta": "联系方式"
       },
       "projects": {
         "title": "项目",
-        "lead": "我们研究的具体问题与检验方式。",
+        "lead": "围绕 AI 智能体、智能体规划、多智能体系统与经济决策开展的可复现智能体评测与实证研究。",
         "searchLabel": "搜索项目",
         "searchToggle": "搜索项目",
         "searchPlaceholder": "按标题、研究问题或关键词检索",
@@ -357,6 +443,7 @@
         "backToProjects": "全部项目",
         "onThisPage": "本页目录",
         "onThisPageAria": "项目页内目录",
+        "themes": "所属研究方向",
         "overview": "问题概览",
         "questions": "研究问题",
         "approach": "方法与设计",
@@ -370,22 +457,25 @@
       },
       "people": {
         "title": "成员",
-        "lead": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，致力于研究人工智能系统中的策略决策、智能体行为与群体智能。",
+        "lead": "Agent Ecology Lab 的团队成员与研究合作者，围绕 AI 智能体、智能体规划、智能体行为、多智能体系统与经济决策开展跨学科研究。",
         "discussCta": "讨论合作",
         "contactOptionsCta": "联系方式",
         "jumpsAria": "名录分组导航",
         "academicBackgroundLabel": "学术背景",
         "educationLabel": "教育经历",
-        "workLabel": "在研项目",
+        "workLabel": "在研项目与论文",
         "profilesLabel": "外部主页",
         "moreWorkLabel": "更多",
+        "exploreResearchCta": "了解研究方向",
+        "exploreProjectsCta": "浏览全部项目",
+        "explorePublicationsCta": "查看全部论文",
         "groups": {
           "member": {
             "heading": "团队成员",
             "jump": "团队成员",
             "colName": "姓名与院校",
             "colBg": "学术背景",
-            "colWork": "在研项目",
+            "colWork": "项目与论文",
             "colLinks": "外部主页"
           },
           "collaborator": {
@@ -420,7 +510,7 @@
       },
       "publications": {
         "title": "论文",
-        "lead": "已核实的研究成果，保留原始署名顺序并明确标注发表状态与归属。",
+        "lead": "Agent Ecology Lab 围绕 AI 智能体、智能体行为、委托代理忠诚度与智能体评测已核实的学术论文，保留原始署名顺序并明确标注发表状态与归属。",
         "typeLegend": "文献类型",
         "types": [
           ["", "全部类型"],
