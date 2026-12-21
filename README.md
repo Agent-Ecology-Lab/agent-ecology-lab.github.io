@@ -25,7 +25,7 @@ Then open `http://127.0.0.1:8765/` (English) or `http://127.0.0.1:8765/zh/` (Chi
 
 | Content Type | File to Edit | Required Fields |
 |---|---|---|
-| Contact email / site metadata | `data/site.json` | Set `email` and `links.email` to a verified address (or keep `null` for GitHub fallback) |
+| Contact email / site metadata / SEO & GSC | `data/site.json` | Set `email` and `links.email` to a verified address (or keep `null` for GitHub fallback); set `seo.googleSiteVerification` to your Google Search Console HTML verification token (or keep `null` before verification) |
 | Research themes | `data/research.json` | `id`, `title`, `shortDescription`, `description`, `questions`, `keywords`, `zh`, `publish: true`, `isExample: false` |
 | People / directory | `data/people.json` | `id`, `group` (`"member"`, `"collaborator"`, `"advisor"`, `"alumnus"`), `name`, `role`, `position`, `affiliation`, `zh`, `publish: true`, `isExample: false` |
 | Research projects | `data/projects.json` | `id`, `slug`, `title`, `summary`, `themeIds`, `status`, `scope` (`"lab-work"` or `"member-prior-work"`), `resources`, `peopleIds`, `publicationIds`, `publish: true`, `isExample: false` |

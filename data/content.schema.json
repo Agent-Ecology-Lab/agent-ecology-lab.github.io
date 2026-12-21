@@ -236,6 +236,40 @@
               ]
             }
           }
+        },
+        "seo": {
+          "type": "object",
+          "properties": {
+            "titleSeparator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "googleSiteVerification": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ]
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },

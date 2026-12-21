@@ -4,37 +4,39 @@
     "levelEyebrow": "01 · Individual Agents",
     "title": "Learning & Self-Improvement",
     "jumpLabel": "01 Learning",
-    "shortDescription": "Feedback, planning, and strategy revision.",
+    "shortDescription": "Agent planning, feedback, and strategy revision.",
     "leadQuestion": "When should an agent gather more evidence, revise a strategy, or distrust retrieved experience?",
-    "description": "We study how resource-bounded agents use feedback, retrieved trajectories, and verification checks across multi-step tasks without mistaking surface similarity for transferable progress.",
+    "description": "We study how resource-bounded AI agents combine agent planning, feedback, retrieved trajectories, and verification checks across multi-step tasks without mistaking surface similarity for transferable progress.",
     "questions": [
       "When does a retrieved past trajectory accelerate multi-step search versus inducing negative transfer under changed observations?"
     ],
     "keywords": [
+      "Agent planning",
       "Trajectory retrieval",
       "Selective memory gating",
-      "Planning under budgets",
       "Strategy revision"
     ],
     "featuredProjectSlugs": [
       "wsdm-agentic-search",
       "frontieror-optimization-agents"
     ],
-    "featuredPublicationIds": [],
+    "featuredPublicationIds": [
+      "hou2026strategy"
+    ],
     "zh": {
       "levelEyebrow": "01 · 个体智能体",
       "title": "学习与自我改进",
       "jumpLabel": "01 学习与改进",
-      "shortDescription": "反馈利用、长期规划与策略修订。",
+      "shortDescription": "智能体规划、反馈利用与策略修订。",
       "leadQuestion": "智能体在何时应当继续取证、修订策略，或拒绝表面相似的历史经验？",
-      "description": "我们研究受限预算下的智能体如何在多步交互中利用反馈、历史轨迹检索与门控校验改进决策，区分可迁移经验与误导性示范。",
+      "description": "我们研究受限预算下的 AI 智能体如何在多步交互中结合智能体规划、反馈信号、历史轨迹检索与门控校验改进决策，区分可迁移经验与误导性示范。",
       "questions": [
         "跨任务检索到的历史示范何时加速多步搜索，何时又因初始观测状态不同而导致负迁移？"
       ],
       "keywords": [
+        "智能体规划",
         "轨迹检索",
         "选择性记忆门控",
-        "受限预算规划",
         "策略修订"
       ]
     },
@@ -50,17 +52,17 @@
     "levelEyebrow": "02 · Interactions",
     "title": "Multi-Agent Systems",
     "jumpLabel": "02 Systems",
-    "shortDescription": "Cooperation, competition, and communication.",
+    "shortDescription": "Agent behavior, cooperation, and strategic communication.",
     "leadQuestion": "How do interacting LLM agents bargain, communicate, and adapt when counterparts also respond strategically?",
-    "description": "We analyze multi-round communication, strategic bargaining, and persuasion through controlled configuration comparisons and deterministic replay against responsive opponent families.",
+    "description": "We analyze agent behavior across multi-round communication, strategic bargaining, and persuasion among interacting AI agents through controlled configuration comparisons and deterministic replay against responsive opponent families.",
     "questions": [
       "Which strategy changes actually alter executed multi-round actions and improve outcomes against strategic counterparts?"
     ],
     "keywords": [
+      "Multi-agent systems",
+      "Agent behavior",
       "Sequential bargaining",
-      "Strategic communication",
-      "Opponent simulation",
-      "Execution auditing"
+      "Execution-auditing agent evaluation"
     ],
     "featuredProjectSlugs": [
       "glee-economic-games",
@@ -75,17 +77,17 @@
       "levelEyebrow": "02 · 多主体交互",
       "title": "多智能体系统",
       "jumpLabel": "02 多智能体系统",
-      "shortDescription": "合作、竞争与多主体通信。",
+      "shortDescription": "智能体行为、合作竞争与策略通信。",
       "leadQuestion": "当交互对手同样按策略演化时，智能体如何在多轮通信、议价与竞争中做出可靠决策？",
-      "description": "我们通过同身份受控配置对照与响应式对手离线回放，分析多轮语言博弈中的讨价还价、议价谈判与说服交互。",
+      "description": "我们通过同身份受控配置对照与响应式对手离线回放，分析多智能体系统在多轮语言博弈中的智能体行为、序贯议价与说服交互。",
       "questions": [
         "哪些策略与顾问改动真正改变了多轮博弈中的实际执行动作，并在策略性对手面前改善结果？"
       ],
       "keywords": [
+        "多智能体系统",
+        "智能体行为",
         "序贯议价",
-        "策略性通信",
-        "响应式对手模拟",
-        "执行审计"
+        "执行审计评测"
       ]
     },
     "order": 2,
@@ -100,17 +102,17 @@
     "levelEyebrow": "03 · Collective Systems",
     "title": "Agent Economies",
     "jumpLabel": "03 Economies",
-    "shortDescription": "Economic and financial simulations.",
+    "shortDescription": "Economic decision-making, agent evaluation, and agent ecology.",
     "leadQuestion": "How do individual agent decisions aggregate into surplus division, loyalty to principals, and evidence-grounded financial outcomes?",
-    "description": "We evaluate delegated agents by the utility and evidentiary provenance they deliver to human principals across simulated markets, bilateral negotiations, and structured financial workflows.",
+    "description": "We study agent ecology and economic decision-making through empirical agent evaluation—measuring the utility, surplus division, and evidentiary provenance delegated AI agents deliver to human principals across simulated markets, bilateral negotiations, and structured financial workflows.",
     "questions": [
       "How can task completion mask principal-agent loyalty failures or ungrounded financial judgments?"
     ],
     "keywords": [
+      "Economic decision-making",
+      "Agent evaluation",
       "Principal-agent loyalty",
-      "Surplus distribution",
-      "Evidence attribution",
-      "Financial workflows"
+      "Agent ecology"
     ],
     "featuredProjectSlugs": [
       "glee-economic-games",
@@ -124,17 +126,17 @@
       "levelEyebrow": "03 · 集体与经济系统",
       "title": "智能体经济",
       "jumpLabel": "03 智能体经济",
-      "shortDescription": "激励机制、忠诚度与经济金融模拟。",
+      "shortDescription": "经济决策、智能体评测与智能体生态。",
       "leadQuestion": "个体智能体的微观决策如何汇聚为剩余分配、委托代理忠诚度与金融判断质量？",
-      "description": "我们以委托人真实效用与证据可追溯性为基准，在双边经济博弈与结构化金融工作流中评估代理人的忠诚度与集体结果。",
+      "description": "我们结合实证智能体评测研究智能体生态与经济决策，以委托人真实效用与证据可追溯性为基准，在双边经济博弈与结构化金融工作流中评估 AI 智能体的忠诚度与集体结果。",
       "questions": [
         "任务表面完成如何掩盖委托代理剩余流失，或掩盖缺乏准入证据支撑的金融判断？"
       ],
       "keywords": [
+        "经济决策",
+        "智能体评测",
         "委托代理忠诚度",
-        "交易剩余分配",
-        "金融证据归因",
-        "经济与金融模拟"
+        "智能体生态"
       ]
     },
     "order": 3,

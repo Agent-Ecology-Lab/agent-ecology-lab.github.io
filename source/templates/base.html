@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>$page_title</title>
   <meta name="description" content="$description">
-  <meta name="robots" content="$robots">
+  <meta name="robots" content="$robots">$google_verification_meta
   <link rel="canonical" href="$canonical">
   $alternates
   <meta property="og:type" content="website">
@@ -14,11 +14,11 @@
   <meta property="og:title" content="$page_title">
   <meta property="og:description" content="$description">
   <meta property="og:url" content="$canonical">
-  <meta property="og:locale" content="$og_locale">
+  <meta property="og:locale" content="$og_locale">$og_locale_alternate_meta
   $social_image_meta
   <meta name="twitter:card" content="$twitter_card">
   <meta name="twitter:title" content="$page_title">
-  <meta name="twitter:description" content="$description">
+  <meta name="twitter:description" content="$description">$twitter_image_alt_meta
   <link rel="icon" type="image/svg+xml" href="$asset_base/brand/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="$asset_base/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="$asset_base/brand/favicon-16.png">
@@ -33,7 +33,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="$home_url" aria-label="$brand_home_aria"$home_current>
-        <img src="$asset_base/brand/mark-black.svg" width="44" height="44" alt="">
+        <img src="$asset_base/brand/mark-black.svg" width="44" height="44" alt="$brand_logo_alt">
         <span class="brand-name">$lab_name</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
@@ -54,7 +54,7 @@ $body
       <div class="footer-top">
         <div class="footer-brand-block">
           <a href="$home_url" aria-label="$brand_home_aria">
-            <img src="$asset_base/brand/mark-white.svg" width="48" height="48" alt="">
+            <img src="$asset_base/brand/mark-white.svg" width="48" height="48" alt="$brand_logo_alt">
           </a>
           <div>
             <div class="brand-name">$lab_name</div>

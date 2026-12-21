@@ -446,6 +446,16 @@ html[lang="zh-CN"] .hero h1 {
   display: block;
 }
 
+.hero h1 .eyebrow,
+html[lang="zh-CN"] .hero h1 .eyebrow {
+  margin-bottom: 12px;
+  font-size: var(--text-eyebrow, 0.75rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-eyebrow, 0.06em);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
 .hero .lead {
   max-width: 52ch;
 }
@@ -689,6 +699,10 @@ html[lang="zh-CN"] .hero h1 {
   padding-block: 22px;
   max-width: none;
   font-size: var(--text-meta, 0.875rem);
+}
+
+.end-note-links {
+  margin-top: 12px;
 }
 
 /* Projects & Publications Compact Filter Bar + Collapsible Search */

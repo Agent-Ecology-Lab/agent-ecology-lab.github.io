@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import shutil
 from string import Template
+import subprocess
 import sys
 from urllib.parse import quote, urlparse
 
@@ -65,6 +66,57 @@ def require_bool(record: dict, key: str, context: str) -> bool:
     if not isinstance(val, bool):
         raise ValueError(f"{context}.{key}: must be a strict JSON boolean")
     return val
+
+
+def parse_google_verification_tokens(raw_value: object) -> list[str]:
+    """Normalize optional Google Search Console HTML-tag verification tokens from site.json."""
+    if raw_value is None:
+        return []
+    values: list[object]
+    if isinstance(raw_value, str):
+        values = [raw_value] if raw_value.strip() else []
+    elif isinstance(raw_value, list):
+        values = raw_value
+    else:
+        raise ValueError("site.seo.googleSiteVerification must be null, a token string, or a list of token strings")
+
+    tokens: list[str] = []
+    placeholder_tokens = {"todo", "tbd", "placeholder", "your_token", "your-token", "replace_me"}
+    for item in values:
+        if not isinstance(item, str) or not item.strip():
+            raise ValueError("site.seo.googleSiteVerification entries must be non-empty strings")
+        candidate = item.strip()
+        if "<meta" in candidate.lower():
+            match = re.search(r'content\s*=\s*["\']([^"\']+)["\']', candidate, re.IGNORECASE)
+            if not match:
+                raise ValueError("Could not extract content=... from google-site-verification <meta> tag")
+            candidate = match.group(1).strip()
+        if candidate.lower() in placeholder_tokens or not re.fullmatch(r"[A-Za-z0-9_-]{8,256}", candidate):
+            raise ValueError(
+                f"Invalid site.seo.googleSiteVerification token {candidate!r}: expected real GSC verification code"
+            )
+        if candidate not in tokens:
+            tokens.append(candidate)
+    return tokens
+
+
+def detect_git_lastmod() -> str | None:
+    """Return deterministic YYYY-MM-DD commit date from git if available."""
+    try:
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%cs"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+        )
+        candidate = res.stdout.strip()
+        if res.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", candidate):
+            return candidate
+    except OSError:
+        pass
+    return None
 
 
 def index_directory(
@@ -125,6 +177,14 @@ def validate_data(
             raise ValueError(f"site.socialImage does not exist under source/assets: {site['socialImage']}")
         if img.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
             raise ValueError("site.socialImage must be PNG, JPEG, or WebP")
+
+    seo_cfg = site.get("seo") or {}
+    if not isinstance(seo_cfg, dict):
+        raise ValueError("site.seo must be an object when present")
+    parse_google_verification_tokens(seo_cfg.get("googleSiteVerification"))
+    en_home_seo = ((site.get("i18n") or {}).get("en") or {}).get("seo", {}).get("pages", {}).get("home", {})
+    if en_home_seo.get("title") != "Agent Ecology Lab | AI Agent Research":
+        raise ValueError("site.i18n.en.seo.pages.home.title must be 'Agent Ecology Lab | AI Agent Research'")
 
     if not isinstance(research, list) or len(research) < 1:
         raise ValueError("research.json must be a non-empty array")
@@ -532,6 +592,10 @@ class SiteBuilder:
             if proj:
                 plabel = str(self.loc(proj, "navLabel", lang) or self.loc(proj, "shortTitle", lang) or self.loc(proj, "title", lang))
                 action_items.append(self.text_link(self.project_path(lang, proj["slug"]), plabel, lang))
+        for theme_id in item.get("themeIds") or []:
+            if theme_id in self.theme_by_id:
+                tlabel = self.theme_title(theme_id, lang)
+                action_items.append(self.text_link(f'{self.page_path(lang, "research")}#{theme_id}', tlabel, lang))
 
         actions_html = f'<div class="publication-actions">{"".join(action_items)}</div>' if action_items else ""
 
@@ -551,10 +615,13 @@ class SiteBuilder:
 
     def render_home(self, lang: str) -> str:
         h = self.copy(lang)["home"]
-        headline = "".join(f"<span>{esc(line)}</span>" for line in h["headlineLines"])
+        headline_lines = " ".join(f"<span>{esc(line)}</span>" for line in h["headlineLines"])
+        headline = f'<span class="eyebrow">{esc(h["eyebrow"])}</span> {headline_lines}'
         hero_actions = [self.text_link(self.page_path(lang, "research"), h["primaryCta"], lang)]
         if self.projects:
             hero_actions.append(self.text_link(self.page_path(lang, "projects"), h["projectsCta"], lang))
+        if self.people and h.get("peopleCta"):
+            hero_actions.append(self.text_link(self.page_path(lang, "people"), h["peopleCta"], lang))
         hero_actions.append(self.text_link(self.site["githubUrl"], h["githubCta"], lang, css="text-link hero-github-link"))
 
         theme_cards = []
@@ -615,7 +682,6 @@ class SiteBuilder:
             f'    <section class="hero" aria-labelledby="home-heading">\n'
             f'      <div class="hero-grid">\n'
             f"        <div>\n"
-            f'          <p class="eyebrow">{esc(h["eyebrow"])}</p>\n'
             f'          <h1 id="home-heading">{headline}</h1>\n'
             f'          <p class="lead">{esc(h["lead"])}</p>\n'
             f'          <div class="link-row">{"".join(hero_actions)}</div>\n'
@@ -691,6 +757,15 @@ class SiteBuilder:
                 f"</div></section>"
             )
 
+        hub_links = []
+        if self.projects and r.get("allProjectsCta"):
+            hub_links.append(self.text_link(self.page_path(lang, "projects"), r["allProjectsCta"], lang))
+        if self.publications and r.get("allPublicationsCta"):
+            hub_links.append(self.text_link(self.page_path(lang, "publications"), r["allPublicationsCta"], lang))
+        if self.people and r.get("peopleCta"):
+            hub_links.append(self.text_link(self.page_path(lang, "people"), r["peopleCta"], lang))
+        hub_links_html = f'<div class="link-row end-note-links">{"".join(hub_links)}</div>' if hub_links else ""
+
         return (
             f'    <section class="page-heading">\n'
             f'      <h1>{esc(r["title"])}</h1>\n'
@@ -698,7 +773,7 @@ class SiteBuilder:
             f'      <ul class="section-jumps" aria-label="{esc(r["jumpsAria"])}">{jumps}</ul>\n'
             f"    </section>\n"
             f'    <div id="research-sections">{"".join(sections)}</div>\n'
-            f'    <p class="end-note">{esc(r["endNote"])}</p>\n'
+            f'    <div class="end-note"><p>{esc(r["endNote"])}</p>{hub_links_html}</div>\n'
             f'    <section class="collaboration-strip" aria-labelledby="research-collab-heading">\n'
             f'      <h2 id="research-collab-heading">{esc(r["collabHeading"])}</h2>\n'
             f'      {self.text_link(self.page_path(lang, "contact"), r["collabCta"], lang)}\n'
@@ -802,6 +877,18 @@ class SiteBuilder:
         add_section("questions", d["questions"], self.loc(proj, "researchQuestions", lang))
         add_section("approach", d["approach"], self.loc(proj, "approach", lang))
         add_section("limitations", d["limitations"], self.loc(proj, "limitations", lang))
+
+        linked_themes = [self.theme_by_id[tid] for tid in dict.fromkeys(proj.get("themeIds") or []) if tid in self.theme_by_id]
+        if linked_themes and d.get("themes"):
+            toc_items.append(f'<li><a href="#detail-themes">{esc(d["themes"])}</a></li>')
+            tlinks = "".join(
+                self.text_link(f'{self.page_path(lang, "research")}#{theme["id"]}', str(self.loc(theme, "title", lang)), lang)
+                for theme in linked_themes
+            )
+            body_sections.append(
+                f'<section class="detail-section" id="detail-themes"><h2>{esc(d["themes"])}</h2>'
+                f'<div class="link-row">{tlinks}</div></section>'
+            )
 
         resources = [r for r in (proj.get("resources") or []) if r.get("url")]
         if resources:
@@ -929,7 +1016,7 @@ class SiteBuilder:
         if person.get("avatarUrl"):
             portrait_html = (
                 f'<img class="person-avatar" src="{esc(person["avatarUrl"])}" '
-                f'width="48" height="48" alt="" aria-hidden="true">'
+                f'width="48" height="48" alt="{esc(display_name)} — {esc(self.site["name"])}">'
             )
         else:
             portrait_html = (
@@ -960,16 +1047,15 @@ class SiteBuilder:
         for proj in active_projects:
             plabel = str(self.loc(proj, "navLabel", lang) or self.loc(proj, "shortTitle", lang) or self.loc(proj, "title", lang))
             work_anchors.append(self.text_link(self.project_path(lang, proj["slug"]), plabel, lang))
-        if not work_anchors and gkey != "member":
-            for paper in rec_links["papers"]:
-                yr = str(paper.get("year") or "")
-                nav_lbl = self.loc(paper, "navLabel", lang)
-                if nav_lbl:
-                    plabel = str(nav_lbl)
-                else:
-                    venue_head = str(self.loc(paper, "venue", lang) or paper["title"]).split("·")[0].strip()
-                    plabel = f"{venue_head} ({yr})" if (yr and yr not in venue_head) else venue_head
-                work_anchors.append(self.text_link(f'{self.page_path(lang, "publications")}#{paper["id"]}', plabel, lang))
+        for paper in rec_links["papers"]:
+            yr = str(paper.get("year") or "")
+            nav_lbl = self.loc(paper, "navLabel", lang)
+            if nav_lbl:
+                plabel = str(nav_lbl)
+            else:
+                venue_head = str(self.loc(paper, "venue", lang) or paper["title"]).split("·")[0].strip()
+                plabel = f"{venue_head} ({yr})" if (yr and yr not in venue_head) else venue_head
+            work_anchors.append(self.text_link(f'{self.page_path(lang, "publications")}#{paper["id"]}', plabel, lang))
 
         work_html = ""
         if work_anchors:
@@ -1056,7 +1142,15 @@ class SiteBuilder:
                     f"</div></section>"
                 )
             note_html = f'\n    <p class="content-note directory-note">{esc(c["affiliationNote"])}</p>' if c.get("affiliationNote") else ""
-            body_html = f'<div id="people-list">{"".join(group_sections)}</div>{note_html}'
+            explore_links = []
+            if c.get("exploreResearchCta"):
+                explore_links.append(self.text_link(self.page_path(lang, "research"), c["exploreResearchCta"], lang))
+            if self.projects and c.get("exploreProjectsCta"):
+                explore_links.append(self.text_link(self.page_path(lang, "projects"), c["exploreProjectsCta"], lang))
+            if self.publications and c.get("explorePublicationsCta"):
+                explore_links.append(self.text_link(self.page_path(lang, "publications"), c["explorePublicationsCta"], lang))
+            explore_html = f'\n    <div class="link-row">{"".join(explore_links)}</div>' if explore_links else ""
+            body_html = f'<div id="people-list">{"".join(group_sections)}</div>{note_html}{explore_html}'
 
         lead_block = (
             f'      <div class="page-lead-row">\n'
@@ -1101,8 +1195,9 @@ class SiteBuilder:
         prior_pubs = [p for p in self.publications if p.get("scope") == "member-prior-work"]
         groups_html = ""
         if lab_pubs:
+            lab_item_heading = "h3" if prior_pubs else "h2"
             rows = "".join(
-                self.render_publication_row(item, lang, heading_tag="h3", compact=False, include_id=True)
+                self.render_publication_row(item, lang, heading_tag=lab_item_heading, compact=False, include_id=True)
                 for item in lab_pubs
             )
             heading = f'<h2 class="publication-group-heading">{esc(c["labWorkHeading"])}</h2>' if prior_pubs else ""
@@ -1232,6 +1327,325 @@ class SiteBuilder:
             f"    </section>"
         )
 
+    def build_person_schema(self, person: dict, lang: str) -> dict:
+        en_people_url = self.absolute(self.page_path("en", "people"))
+        local_people_url = self.absolute(self.page_path(lang, "people"))
+        org_id = f'{self.absolute(self.page_path("en", "home"))}#organization'
+        person_links = person.get("links") or {}
+        same_as = [url for url in person_links.values() if isinstance(url, str) and url.strip()]
+        primary_url = person_links.get("website") or f'{local_people_url}#{person["id"]}'
+
+        node: dict[str, object] = {
+            "@type": "Person",
+            "@id": f'{en_people_url}#{person["id"]}',
+            "name": person["name"],
+            "url": primary_url,
+            "jobTitle": str(self.loc(person, "role", lang) or person["role"]),
+        }
+        position = str(self.loc(person, "position", lang) or "").strip()
+        if position:
+            node["description"] = position
+        if person.get("group") == "member":
+            node["memberOf"] = {"@id": org_id}
+        aff_raw = str(self.loc(person, "affiliation", lang) or "").strip()
+        if aff_raw:
+            aff_items = [
+                {"@type": "EducationalOrganization", "name": seg.strip()}
+                for seg in aff_raw.split("·")
+                if seg.strip()
+            ]
+            if aff_items:
+                node["affiliation"] = aff_items[0] if len(aff_items) == 1 else aff_items
+        if person.get("avatarUrl"):
+            node["image"] = person["avatarUrl"]
+        if same_as:
+            node["sameAs"] = same_as
+        return node
+
+    def build_scholarly_article_schema(self, item: dict, lang: str) -> dict:
+        en_pubs_url = self.absolute(self.page_path("en", "publications"))
+        local_pubs_url = self.absolute(self.page_path(lang, "publications"))
+        en_people_url = self.absolute(self.page_path("en", "people"))
+        org_id = f'{self.absolute(self.page_path("en", "home"))}#organization'
+
+        authors_schema: list[dict[str, object]] = []
+        for author in item.get("authors") or []:
+            if isinstance(author, dict):
+                a_node: dict[str, object] = {"@type": "Person", "name": author["name"]}
+                apid = author.get("personId")
+                if apid and apid in self.person_by_id:
+                    person = self.person_by_id[apid]
+                    a_node["@id"] = f"{en_people_url}#{apid}"
+                    p_web = (person.get("links") or {}).get("website")
+                    a_node["url"] = p_web or f'{self.absolute(self.page_path(lang, "people"))}#{apid}'
+                authors_schema.append(a_node)
+            else:
+                authors_schema.append({"@type": "Person", "name": str(author)})
+
+        links_obj = item.get("links") or {}
+        primary_url = (
+            links_obj.get("paper")
+            or links_obj.get("doi")
+            or links_obj.get("openreview")
+            or f'{local_pubs_url}#{item["id"]}'
+        )
+        same_as = [
+            links_obj[k]
+            for k in ("paper", "openreview", "doi", "code")
+            if isinstance(links_obj.get(k), str) and links_obj[k].strip()
+        ]
+
+        title = str(self.loc(item, "title", lang))
+        article: dict[str, object] = {
+            "@type": "ScholarlyArticle",
+            "@id": f'{en_pubs_url}#{item["id"]}',
+            "headline": title,
+            "name": title,
+            "author": authors_schema,
+            "inLanguage": "en",
+            "url": primary_url,
+        }
+        if item.get("year"):
+            article["datePublished"] = str(item["year"])
+        venue = str(self.loc(item, "venue", lang) or "").strip()
+        if venue:
+            article["isPartOf"] = {"@type": "CreativeWork", "name": venue}
+        summary = str(self.loc(item, "summary", lang) or "").strip()
+        if summary:
+            article["abstract"] = summary
+            article["description"] = summary
+        if links_obj.get("pdf"):
+            article["encoding"] = {
+                "@type": "MediaObject",
+                "contentUrl": links_obj["pdf"],
+                "encodingFormat": "application/pdf",
+            }
+        if item.get("scope") == "lab-work":
+            article["sourceOrganization"] = {"@id": org_id}
+        theme_keywords = [self.theme_title(tid, lang) for tid in (item.get("themeIds") or []) if tid in self.theme_by_id]
+        if theme_keywords:
+            article["keywords"] = theme_keywords
+        if same_as:
+            article["sameAs"] = same_as
+        return article
+
+    def build_structured_data(
+        self,
+        lang: str,
+        page_id: str,
+        route_slug: str,
+        canonical: str,
+        page_title: str,
+        description: str,
+        is_404: bool = False,
+        project: dict | None = None,
+    ) -> dict:
+        c = self.copy(lang)
+        en_home_url = self.absolute(self.page_path("en", "home"))
+        local_home_url = self.absolute(self.page_path(lang, "home"))
+        en_people_url = self.absolute(self.page_path("en", "people"))
+        en_pubs_url = self.absolute(self.page_path("en", "publications"))
+        org_id = f"{en_home_url}#organization"
+        website_id = f"{en_home_url}#website"
+        logo_url = self.absolute(f"{self.base}/assets/brand/mark-black-1024.png")
+        og_image_url = (
+            self.absolute(f'{self.base}/{self.site["socialImage"].lstrip("/")}')
+            if self.site.get("socialImage")
+            else logo_url
+        )
+
+        org_node: dict[str, object] = {
+            "@type": ["Organization", "ResearchOrganization"],
+            "@id": org_id,
+            "name": self.site["name"],
+            "url": en_home_url,
+            "logo": {
+                "@type": "ImageObject",
+                "url": logo_url,
+                "width": 1024,
+                "height": 1024,
+            },
+            "sameAs": [self.site["githubUrl"]],
+            "description": c["siteDescription"],
+        }
+        if self.site.get("shortName"):
+            org_node["alternateName"] = self.site["shortName"]
+        if self.site.get("email"):
+            org_node["email"] = self.site["email"]
+
+        if is_404:
+            return {
+                "@context": "https://schema.org",
+                "@graph": [
+                    org_node,
+                    {
+                        "@type": "WebPage",
+                        "@id": canonical,
+                        "url": canonical,
+                        "name": page_title,
+                        "inLanguage": c["htmlLang"],
+                        "about": {"@id": org_id},
+                    },
+                ],
+            }
+
+        if page_id == "home":
+            org_node["image"] = og_image_url
+            seo_keywords = (self.site.get("seo") or {}).get("keywords") or []
+            if seo_keywords:
+                org_node["knowsAbout"] = seo_keywords
+            founders = [p for p in self.people if p.get("group") == "member" and p.get("role") == "Founder"]
+            if founders:
+                f_person = founders[0]
+                f_url = (f_person.get("links") or {}).get("website") or f'{self.absolute(self.page_path(lang, "people"))}#{f_person["id"]}'
+                org_node["founder"] = {
+                    "@type": "Person",
+                    "@id": f'{en_people_url}#{f_person["id"]}',
+                    "name": f_person["name"],
+                    "url": f_url,
+                }
+            members = [
+                {
+                    "@type": "Person",
+                    "@id": f'{en_people_url}#{m["id"]}',
+                    "name": m["name"],
+                }
+                for m in self.people
+                if m.get("group") == "member"
+            ]
+            if members:
+                org_node["member"] = members
+
+            website_node = {
+                "@type": "WebSite",
+                "@id": website_id,
+                "name": self.site["name"],
+                "alternateName": self.site.get("shortName") or "AEL",
+                "url": en_home_url,
+                "description": c["siteDescription"],
+                "inLanguage": ["en", "zh-CN"],
+                "publisher": {"@id": org_id},
+            }
+            webpage_node = {
+                "@type": "WebPage",
+                "@id": canonical,
+                "url": canonical,
+                "name": page_title,
+                "description": description,
+                "inLanguage": c["htmlLang"],
+                "isPartOf": {"@id": website_id},
+                "about": {"@id": org_id},
+            }
+            return {"@context": "https://schema.org", "@graph": [org_node, website_node, webpage_node]}
+
+        home_crumb_name = "首页" if lang == "zh" else "Home"
+        crumbs: list[dict[str, object]] = [
+            {"@type": "ListItem", "position": 1, "name": home_crumb_name, "item": local_home_url}
+        ]
+        if page_id == "project-detail" and project is not None:
+            crumbs.append(
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": c["projects"]["title"],
+                    "item": self.absolute(self.page_path(lang, "projects")),
+                }
+            )
+            crumbs.append(
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": str(self.loc(project, "shortTitle", lang) or self.loc(project, "title", lang)),
+                    "item": canonical,
+                }
+            )
+        else:
+            sec_title = c.get(page_id, {}).get("title") or self.site["name"]
+            crumbs.append({"@type": "ListItem", "position": 2, "name": sec_title, "item": canonical})
+
+        breadcrumb_node = {
+            "@type": "BreadcrumbList",
+            "@id": f"{canonical}#breadcrumb",
+            "itemListElement": crumbs,
+        }
+
+        page_schema_type = "ContactPage" if page_id == "contact" else ("WebPage" if page_id == "project-detail" else "CollectionPage")
+        webpage_node = {
+            "@type": page_schema_type,
+            "@id": canonical,
+            "url": canonical,
+            "name": page_title,
+            "description": description,
+            "inLanguage": c["htmlLang"],
+            "isPartOf": {"@id": website_id},
+            "about": {"@id": org_id},
+            "breadcrumb": {"@id": f"{canonical}#breadcrumb"},
+        }
+        graph: list[dict[str, object]] = [org_node, webpage_node, breadcrumb_node]
+
+        if page_id == "people":
+            person_nodes = [self.build_person_schema(p, lang) for p in self.people]
+            webpage_node["mainEntity"] = {
+                "@type": "ItemList",
+                "numberOfItems": len(person_nodes),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": idx, "item": {"@id": pnode["@id"]}}
+                    for idx, pnode in enumerate(person_nodes, 1)
+                ],
+            }
+            graph.extend(person_nodes)
+        elif page_id == "publications":
+            pub_nodes = [self.build_scholarly_article_schema(item, lang) for item in self.publications]
+            webpage_node["mainEntity"] = {
+                "@type": "ItemList",
+                "numberOfItems": len(pub_nodes),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": idx, "item": {"@id": anode["@id"]}}
+                    for idx, anode in enumerate(pub_nodes, 1)
+                ],
+            }
+            graph.extend(pub_nodes)
+        elif page_id == "project-detail" and project is not None:
+            en_proj_url = self.absolute(self.project_path("en", project["slug"]))
+            proj_node: dict[str, object] = {
+                "@type": "ResearchProject",
+                "@id": f"{en_proj_url}#project",
+                "name": str(self.loc(project, "title", lang)),
+                "description": str(self.loc(project, "summary", lang)),
+                "url": canonical,
+            }
+            if project.get("scope") == "lab-work":
+                proj_node["parentOrganization"] = {"@id": org_id}
+            linked_pids = [pid for pid in dict.fromkeys(project.get("peopleIds") or []) if pid in self.person_by_id]
+            proj_members = [
+                {"@type": "Person", "@id": f"{en_people_url}#{pid}", "name": self.person_by_id[pid]["name"]}
+                for pid in linked_pids
+                if self.person_by_id[pid].get("group") == "member"
+            ]
+            proj_contributors = [
+                {"@type": "Person", "@id": f"{en_people_url}#{pid}", "name": self.person_by_id[pid]["name"]}
+                for pid in linked_pids
+                if self.person_by_id[pid].get("group") != "member"
+            ]
+            if proj_members:
+                proj_node["member"] = proj_members
+            if proj_contributors:
+                proj_node["contributor"] = proj_contributors
+            linked_pubs = [
+                {"@type": "ScholarlyArticle", "@id": f"{en_pubs_url}#{pub_id}", "name": str(self.loc(self.pub_by_id[pub_id], "title", lang))}
+                for pub_id in (project.get("publicationIds") or [])
+                if pub_id in self.pub_by_id
+            ]
+            if linked_pubs:
+                proj_node["subjectOf"] = linked_pubs
+            theme_kws = [self.theme_title(tid, lang) for tid in (project.get("themeIds") or []) if tid in self.theme_by_id]
+            if theme_kws:
+                proj_node["keywords"] = theme_kws
+            webpage_node["mainEntity"] = {"@id": proj_node["@id"]}
+            graph.append(proj_node)
+
+        return {"@context": "https://schema.org", "@graph": graph}
+
     def wrap_page(
         self,
         lang: str,
@@ -1242,6 +1656,7 @@ class SiteBuilder:
         body_html: str,
         active_nav: str | None,
         is_404: bool = False,
+        project: dict | None = None,
     ) -> str:
         c = self.copy(lang)
         other = "zh" if lang == "en" else "en"
@@ -1264,39 +1679,55 @@ class SiteBuilder:
 
         if is_404:
             alternates = ""
+            og_locale_alternate_meta = ""
             language_url = f"{self.base}/404.html" if lang == "zh" else f"{self.base}/zh/404.html"
         else:
             alternates = "\n  ".join(
                 f'<link rel="alternate" hreflang="{esc(self.copy(l)["htmlLang"])}" href="{esc(self.absolute(self.page_path(l, route_slug)))}">'
                 for l in LANGUAGES
             ) + f'\n  <link rel="alternate" hreflang="x-default" href="{esc(self.absolute(self.page_path("en", route_slug)))}">'
+            og_locale_alternate_meta = f'\n  <meta property="og:locale:alternate" content="{esc(self.copy(other)["ogLocale"])}">'
             language_url = self.page_path(other, route_slug)
 
+        seo_copy = c.get("seo") or {}
+        brand_logo_alt = str(seo_copy.get("brandLogoAlt") or self.site["name"])
+        social_image_alt = str(seo_copy.get("socialImageAlt") or self.site["name"])
+
+        gsc_tokens = parse_google_verification_tokens((self.site.get("seo") or {}).get("googleSiteVerification"))
+        google_verification_meta = "".join(
+            f'\n  <meta name="google-site-verification" content="{esc(tok)}">'
+            for tok in gsc_tokens
+        )
+
         social_image_meta = ""
+        twitter_image_alt_meta = ""
         if self.site.get("socialImage"):
             image_url = self.absolute(f'{self.base}/{self.site["socialImage"].lstrip("/")}')
             social_image_meta = (
                 f'<meta property="og:image" content="{esc(image_url)}">'
+                f'<meta property="og:image:type" content="image/png">'
                 f'<meta property="og:image:width" content="1200">'
                 f'<meta property="og:image:height" content="630">'
-                f'<meta property="og:image:alt" content="{esc(self.site["name"])}">'
+                f'<meta property="og:image:alt" content="{esc(social_image_alt)}">'
                 f'<meta name="twitter:image" content="{esc(image_url)}">'
             )
+            twitter_image_alt_meta = f'\n  <meta name="twitter:image:alt" content="{esc(social_image_alt)}">'
 
         contact_email_link = ""
         if self.site.get("email"):
             mailto = "mailto:" + quote(self.site["email"], safe="@.+-")
             contact_email_link = f'<a href="{esc(mailto)}">{esc(self.site["email"])}</a>'
 
-        structured = {
-            "@context": "https://schema.org",
-            "@type": "ResearchOrganization",
-            "name": self.site["name"],
-            "url": self.absolute(self.page_path("en", "home")),
-            "logo": self.absolute(f"{self.base}/assets/brand/mark-black-1024.png"),
-            "sameAs": [self.site["githubUrl"]],
-            "description": c["siteDescription"],
-        }
+        structured = self.build_structured_data(
+            lang=lang,
+            page_id=page_id,
+            route_slug=route_slug,
+            canonical=canonical,
+            page_title=page_title,
+            description=description,
+            is_404=is_404,
+            project=project,
+        )
 
         asset_base_escaped = esc(f"{self.base}/assets")
         extra_head = ""
@@ -1314,12 +1745,16 @@ class SiteBuilder:
             page_title=esc(page_title),
             description=esc(description),
             robots="noindex,follow" if is_404 else "index,follow",
+            google_verification_meta=google_verification_meta,
             canonical=esc(canonical),
             alternates=alternates,
             lab_name=esc(self.site["name"]),
+            brand_logo_alt=esc(brand_logo_alt),
             og_locale=esc(c["ogLocale"]),
+            og_locale_alternate_meta=og_locale_alternate_meta,
             social_image_meta=social_image_meta,
             twitter_card="summary_large_image" if social_image_meta else "summary",
+            twitter_image_alt_meta=twitter_image_alt_meta,
             asset_base=asset_base_escaped,
             extra_head=extra_head,
             structured_data=json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c"),
@@ -1378,6 +1813,7 @@ def main() -> None:
     parser.add_argument("--output", default="dist", help="Generated output directory inside the repository")
     parser.add_argument("--site-url", help="Override siteOrigin, e.g. http://127.0.0.1:8765")
     parser.add_argument("--base-path", help="Override URL basePath prefix, e.g. /lab-preview")
+    parser.add_argument("--google-site-verification", help="Override Google Search Console HTML verification token")
     args = parser.parse_args()
 
     site = load_json(DATA_DIR / "site.json")
@@ -1395,6 +1831,8 @@ def main() -> None:
         site["siteOrigin"] = args.site_url
     if args.base_path is not None:
         site["basePath"] = args.base_path
+    if args.google_site_verification is not None:
+        site.setdefault("seo", {})["googleSiteVerification"] = args.google_site_verification
 
     validate_data(site, research, people, projects, publications)
     builder = SiteBuilder(site, research, people, projects, publications)
@@ -1405,9 +1843,14 @@ def main() -> None:
     prepare_output(output)
     output = output.resolve()
 
-    shutil.copytree(SOURCE_DIR / "assets", output / "assets")
+    shutil.copytree(
+        SOURCE_DIR / "assets",
+        output / "assets",
+        ignore=shutil.ignore_patterns("*.py", "__pycache__", ".DS_Store"),
+    )
 
-    sitemap_urls: list[str] = []
+    title_sep = str((site.get("seo") or {}).get("titleSeparator") or "|").strip() or "|"
+    sitemap_entries: list[tuple[str, str]] = []
     page_renderers = {
         "home": builder.render_home,
         "research": builder.render_research,
@@ -1419,15 +1862,17 @@ def main() -> None:
 
     for lang in LANGUAGES:
         c = builder.copy(lang)
+        seo_pages = (c.get("seo") or {}).get("pages") or {}
         for slug in MAIN_PAGES:
+            page_seo = seo_pages.get(slug) or {}
             if slug == "home":
-                title = site["name"]
-                desc = c["siteDescription"]
+                title = str(page_seo.get("title") or f'{site["name"]} {title_sep} AI Agent Research')
+                desc = str(page_seo.get("description") or c["siteDescription"])
                 active = None
             else:
                 sec = c[slug]
-                title = f'{sec["title"]} · {site["name"]}'
-                desc = sec.get("lead") or sec.get("collabBody") or c["siteDescription"]
+                title = str(page_seo.get("title") or f'{sec["title"]} {title_sep} {site["name"]}')
+                desc = str(page_seo.get("description") or sec.get("lead") or sec.get("collabBody") or c["siteDescription"])
                 active = slug
             html_out = builder.wrap_page(
                 lang=lang,
@@ -1442,33 +1887,40 @@ def main() -> None:
             dest = output / rel_dir / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(html_out, encoding="utf-8")
-            sitemap_urls.append(builder.absolute(builder.page_path(lang, slug)))
+            sitemap_entries.append((lang, slug))
 
         for proj in builder.projects:
             p_title = str(builder.loc(proj, "title", lang))
-            p_desc = str(builder.loc(proj, "summary", lang))
+            p_summary = str(builder.loc(proj, "summary", lang))
+            if site["name"] in p_summary:
+                p_desc = p_summary
+            elif lang == "zh":
+                p_desc = f'{site["name"]} 研究项目：{p_summary}'
+            else:
+                p_desc = f'{p_summary} Research project at {site["name"]}.'
             route_slug = f'projects/{proj["slug"]}'
             html_out = builder.wrap_page(
                 lang=lang,
                 page_id="project-detail",
                 route_slug=route_slug,
-                page_title=f'{p_title} · {site["name"]}',
+                page_title=f'{p_title} {title_sep} {site["name"]}',
                 description=p_desc,
                 body_html=builder.render_project_detail(proj, lang),
                 active_nav="projects",
+                project=proj,
             )
             rel_dir = ("zh/" if lang == "zh" else "") + f"{route_slug}/"
             dest = output / rel_dir / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(html_out, encoding="utf-8")
-            sitemap_urls.append(builder.absolute(builder.page_path(lang, route_slug)))
+            sitemap_entries.append((lang, route_slug))
 
     not_found_en = builder.wrap_page(
         lang="en",
         page_id="404",
         route_slug="404",
-        page_title=f'Page not found · {site["name"]}',
-        description=builder.copy("en")["siteDescription"],
+        page_title=f'Page not found {title_sep} {site["name"]}',
+        description=builder.copy("en")["notFound"]["lead"],
         body_html=builder.render_404("en"),
         active_nav=None,
         is_404=True,
@@ -1479,8 +1931,8 @@ def main() -> None:
         lang="zh",
         page_id="404",
         route_slug="zh/404",
-        page_title=f'未找到该页面 · {site["name"]}',
-        description=builder.copy("zh")["siteDescription"],
+        page_title=f'未找到该页面 {title_sep} {site["name"]}',
+        description=builder.copy("zh")["notFound"]["lead"],
         body_html=builder.render_404("zh"),
         active_nav=None,
         is_404=True,
@@ -1488,20 +1940,38 @@ def main() -> None:
     (output / "zh").mkdir(parents=True, exist_ok=True)
     (output / "zh" / "404.html").write_text(not_found_zh, encoding="utf-8")
 
+    lastmod = detect_git_lastmod()
+    lastmod_xml = f"\n    <lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""
+    url_blocks: list[str] = []
+    for _lang, route_slug in sitemap_entries:
+        loc_url = builder.absolute(builder.page_path(_lang, route_slug))
+        en_alt = builder.absolute(builder.page_path("en", route_slug))
+        zh_alt = builder.absolute(builder.page_path("zh", route_slug))
+        url_blocks.append(
+            "  <url>\n"
+            f"    <loc>{esc(loc_url)}</loc>{lastmod_xml}\n"
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{esc(en_alt)}"/>\n'
+            f'    <xhtml:link rel="alternate" hreflang="zh-CN" href="{esc(zh_alt)}"/>\n'
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{esc(en_alt)}"/>\n'
+            "  </url>"
+        )
+
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in sitemap_urls)
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(url_blocks)
         + "\n</urlset>\n"
     )
     (output / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+    sitemap_abs_url = builder.absolute(builder.base + "/sitemap.xml")
     (output / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {builder.absolute(builder.base + '/sitemap.xml')}\n",
+        f"User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {sitemap_abs_url}\n",
         encoding="utf-8",
     )
     (output / ".nojekyll").write_text("", encoding="utf-8")
 
-    print(f"Built {len(sitemap_urls)} indexable bilingual pages + 404.html + zh/404.html in {output}")
+    print(f"Built {len(sitemap_entries)} indexable bilingual pages + 404.html + zh/404.html in {output}")
     print(f"Canonical site: {builder.absolute(builder.base + '/')}")
 
 
