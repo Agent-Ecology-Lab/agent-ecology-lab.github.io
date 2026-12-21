@@ -174,8 +174,8 @@
     "shortTitle": "ANL · Automated Negotiation",
     "navLabel": "ANL",
     "leadQuestion": "How should an agent adapt concession timing and opponent modeling under unknown reservation values?",
-    "evidenceMeta": "ANAC Automated Negotiation League · Strategy & tournament evaluation in progress",
-    "summary": "How should an agent adapt concession timing and opponent modeling under unknown reservation values? Developing and auditing adaptive bilateral negotiation strategies in the ANAC Automated Negotiation League.",
+    "evidenceMeta": "ANAC 2027 Automated Negotiation League · Registered · Local runs active",
+    "summary": "How should an agent adapt concession timing and opponent modeling under unknown reservation values? Registered for ANAC 2027 ANL with local tournament evaluations actively running.",
     "themeIds": [
       "multi-agent-systems",
       "agent-economies",
@@ -185,34 +185,32 @@
     "scope": "lab-work",
     "scopeNote": null,
     "findings": [],
-    "overview": "Multi-issue bilateral automated negotiation under deadlines requires balancing value discovery against concession risk when an opponent’s preference weights and reservation utility are private. Built around the ANAC Automated Negotiation League (ANL) on NegMAS, this ongoing project investigates adaptive bidding, acceptance thresholds, and online opponent modeling across diverse tournament populations.",
+    "overview": "Multi-issue bilateral automated negotiation under deadlines requires balancing value discovery against concession risk when an opponent’s preference weights and reservation utility are private. We are registered for the ANAC 2027 Automated Negotiation League (ANL) and actively running local tournament evaluations.",
     "researchQuestions": [
       "How can a negotiating agent infer counterpart preference structure online without conceding reservation surplus prematurely?",
-      "When do time-dependent concession schedules outperform reactive tit-for-tat policies across heterogeneous tournament opponents?",
-      "Which acceptance guards prevent end-of-deadline collapses without sacrificing Pareto-improving trade discoveries?"
+      "When do adaptive concession schedules outperform reactive baselines across heterogeneous tournament opponents?"
     ],
-    "approach": "We evaluate modular bidding, opponent-utility estimation, and acceptance-threshold components inside reproducible NegMAS tournament suites against standardized baseline populations and held-out opponent families.",
+    "approach": "We develop and evaluate modular bidding, opponent-modeling, and acceptance strategies inside reproducible local NegMAS tournament suites.",
     "limitations": [
-      "In progress: tournament benchmarking and ablation studies are currently underway. Quantitative rankings and empirical findings will be published after evaluation concludes."
+      "Active competition track: registered and running locally; detailed strategy designs and quantitative results will be shared after official tournament evaluation."
     ],
     "zh": {
       "title": "多议题双边自动谈判智能体研究（ANAC ANL）",
       "shortTitle": "ANL · 自动谈判联赛",
       "navLabel": "ANL",
       "leadQuestion": "在对手偏好与保留效用未知时，谈判智能体应如何动态调整让步节奏与对手建模？",
-      "evidenceMeta": "ANAC 自动谈判联赛（ANL）· 策略研发与锦标赛评测进行中",
-      "summary": "在对手偏好与保留效用未知时，谈判智能体应如何动态调整让步节奏与对手建模？围绕 ANAC 自动谈判联赛开展多议题双边议价策略与对局评测研究。",
+      "evidenceMeta": "ANAC 2027 自动谈判联赛（ANL）· 已报名 · 本地实验运行中",
+      "summary": "在对手偏好与保留效用未知时，谈判智能体应如何动态调整让步节奏与对手建模？已报名参加 ANAC 2027 自动谈判联赛，本地对局与评测持续运行中。",
       "status": "进行中",
       "findings": [],
-      "overview": "在存在截止期限的多议题双边自动谈判中，对手的议题权重与保留效用均为私有信息，智能体需要在探索帕累托改进交易与防范过早让步之间取得平衡。该项目依托基于 NegMAS 的国际自动谈判竞赛自动谈判联赛（ANAC ANL），研究面向异质对手群体的在线偏好估计、报价生成与接受阈值控制。",
+      "overview": "在存在截止期限的多议题双边自动谈判中，对手的议题权重与保留效用均为私有信息，智能体需要在探索互利交易与控制让步风险之间取得平衡。我们已报名参加 ANAC 2027 自动谈判联赛（ANL），目前正在本地持续运行锦标赛实验与策略评测。",
       "researchQuestions": [
-        "谈判智能体如何在有限轮次内在线识别对手议题偏好结构，同时避免过早暴露自身保留底线？",
-        "面对异质锦标赛对手群体，时间依赖让步曲线与反应式对等让步策略在何种条件下各自占优？",
-        "如何设计临近截止轮次的接受与止损门控，兼顾成交率与单局剩余保留？"
+        "谈判智能体如何在有限轮次内在线估计对手议题偏好，同时避免过早暴露自身保留底线？",
+        "面对异质对手群体，自适应让步与接受策略在何种条件下更具稳健性？"
       ],
-      "approach": "在可复现的 NegMAS 本地锦标赛环境中解耦报价模块、对手效用估计模块与接受准则，针对标准基线池与留出对手家族开展配对消融评测。",
+      "approach": "基于 NegMAS 平台在本地构建可复现的多场景循环评测套件，对报价、对手建模与接受决策进行对照实验。",
       "limitations": [
-        "进行中课题：当前处于策略模块迭代与本地锦标赛消融评测阶段，具体定量指标将在完成完整核验后公开。"
+        "在研参赛项目：已完成报名并在本地持续运行实验，具体策略细节与正式定量结果将在赛事结束后公开。"
       ]
     },
     "resources": [
@@ -233,13 +231,132 @@
     "isExample": false
   },
   {
+    "id": "han-human-agent-negotiation",
+    "slug": "han-human-agent-negotiation",
+    "title": "Natural-Language Human-Agent Negotiation (ANAC HAN)",
+    "shortTitle": "HAN · Human-Agent Negotiation",
+    "navLabel": "HAN",
+    "leadQuestion": "How can a negotiating agent align free-text dialogue with structured multi-issue offers against human counterparts?",
+    "evidenceMeta": "ANAC 2027 Human-Agent Negotiation League · Registered · Local runs active",
+    "summary": "How can a negotiating agent align free-text dialogue with structured multi-issue offers against human counterparts? Registered for ANAC 2027 HAN with local evaluations actively running.",
+    "themeIds": [
+      "multi-agent-systems",
+      "agent-economies"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "findings": [],
+    "overview": "Negotiating directly with human counterparts over alternating offers and free-text conversation requires coordinating formal multi-issue proposals with coherent natural-language communication. We are registered for the ANAC 2027 Human-Agent Negotiation (HAN) League and actively running local evaluations.",
+    "researchQuestions": [
+      "How should preference cues from natural-language dialogue integrate with observed bidding behavior during human-agent negotiation?",
+      "How do concession and communication strategies balance objective utility outcomes with human counterpart evaluation?"
+    ],
+    "approach": "We evaluate coupled structured-bidding and natural-language negotiation agents across local multi-domain simulation benchmarks.",
+    "limitations": [
+      "Active competition track: registered and running locally; detailed agent designs and empirical results will be published after official competition evaluation."
+    ],
+    "zh": {
+      "title": "自然语言人机双边谈判智能体研究（ANAC HAN）",
+      "shortTitle": "HAN · 人机谈判联赛",
+      "navLabel": "HAN",
+      "leadQuestion": "面对真实人类对手，谈判智能体如何将自由文本对话与结构化多议题报价保持一致？",
+      "evidenceMeta": "ANAC 2027 人机谈判联赛（HAN）· 已报名 · 本地实验运行中",
+      "summary": "面对真实人类对手，谈判智能体如何将自由文本对话与结构化多议题报价保持一致？已报名参加 ANAC 2027 人机谈判联赛，本地评测持续运行中。",
+      "status": "进行中",
+      "findings": [],
+      "overview": "在同时包含结构化交替报价与自由文本交流的人机双边谈判中，智能体需要让自然语言沟通与多议题出价决策保持一致。我们已报名参加 ANAC 2027 人机谈判联赛（HAN），目前正在本地持续运行实验与多场景评测。",
+      "researchQuestions": [
+        "智能体如何将人类自由文本中的偏好线索与实际出价行为结合以改进谈判决策？",
+        "不同让步与沟通策略如何在客观收益表现与人类交互体验之间取得平衡？"
+      ],
+      "approach": "在本地多领域人机谈判仿真环境中对结构化报价与自然语言交互模块开展联合评测。",
+      "limitations": [
+        "在研参赛项目：已完成报名并在本地持续运行实验，具体策略细节与正式结果将在赛事结束后公开。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "ANAC Portal (HAN)",
+        "labelZh": "ANAC 竞赛平台（HAN）",
+        "url": "https://anac.cs.brown.edu/",
+        "version": null
+      }
+    ],
+    "peopleIds": [],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "hi-hybrid-intelligence",
+    "slug": "hi-hybrid-intelligence",
+    "title": "Human-AI Collaborative Negotiation Assistants (ANAC HI)",
+    "shortTitle": "HI · Hybrid Intelligence",
+    "navLabel": "HI",
+    "leadQuestion": "When does an AI negotiation assistant genuinely improve outcomes for a human partner?",
+    "evidenceMeta": "ANAC 2027 Hybrid Intelligence League · Registered · Local runs active",
+    "summary": "When does an AI negotiation assistant genuinely improve outcomes for a human partner? Registered for ANAC 2027 HI with local human-AI collaboration evaluations actively running.",
+    "themeIds": [
+      "multi-agent-systems",
+      "agent-economies",
+      "learning-self-improvement"
+    ],
+    "status": "active",
+    "scope": "lab-work",
+    "scopeNote": null,
+    "findings": [],
+    "overview": "In hybrid-intelligence negotiation, an AI assistant collaborates on the same side of the table as a human partner to evaluate trade-offs and recommend proposals against a third party. We are registered for the ANAC 2027 Hybrid Intelligence (HI) League and actively running local simulation and ablation experiments.",
+    "researchQuestions": [
+      "How can a collaborative negotiation assistant support human decision-making under complementary human-AI information?",
+      "Which recommendation designs foster reliable adoption and net team value over solo human negotiation?"
+    ],
+    "approach": "We test collaborative negotiation assistants across simulated human-partner profiles and paired local evaluation benchmarks.",
+    "limitations": [
+      "Active competition track: registered and running locally; system details and quantitative results will be released after official competition evaluation."
+    ],
+    "zh": {
+      "title": "人机协同谈判助手与混合智能研究（ANAC HI）",
+      "shortTitle": "HI · 混合智能协同联赛",
+      "navLabel": "HI",
+      "leadQuestion": "AI 谈判助手在何种条件下能切实提升人类搭档的协同谈判表现？",
+      "evidenceMeta": "ANAC 2027 混合智能联赛（HI）· 已报名 · 本地实验运行中",
+      "summary": "AI 谈判助手在何种条件下能切实提升人类搭档的协同谈判表现？已报名参加 ANAC 2027 混合智能联赛，本地仿真与评测持续运行中。",
+      "status": "进行中",
+      "findings": [],
+      "overview": "在混合智能（Hybrid Intelligence）协同谈判场景中，AI 助手作为同侧搭档辅助人类评估多议题权衡并制定报价方案，以人机团队综合结果计分。我们已报名参加 ANAC 2027 混合智能联赛（HI），目前正在本地持续运行协同仿真与对照评测。",
+      "researchQuestions": [
+        "在人机掌握互补信息的条件下，协同助手如何有效辅助人类搭档进行多议题权衡？",
+        "怎样的建议交互方式能够降低人机协同损耗并相对单人谈判创造净增量价值？"
+      ],
+      "approach": "针对多类模拟人类搭档画像在本地运行协同谈判仿真与配对对照评测。",
+      "limitations": [
+        "在研参赛项目：已完成报名并在本地持续运行实验，具体系统设计与正式赛果将在赛事结束后公开。"
+      ]
+    },
+    "resources": [
+      {
+        "type": "website",
+        "label": "ANAC Portal (HI)",
+        "labelZh": "ANAC 竞赛平台（HI）",
+        "url": "https://anac.cs.brown.edu/",
+        "version": null
+      }
+    ],
+    "peopleIds": [],
+    "publicationIds": [],
+    "publish": true,
+    "isExample": false
+  },
+  {
     "id": "scml-supply-chain-agents",
     "slug": "scml-supply-chain-agents",
     "title": "Concurrent Negotiation & Inventory Control in Supply Chain Markets (ANAC SCML)",
     "shortTitle": "SCML · Supply Chain Agents",
     "navLabel": "SCML",
     "leadQuestion": "How do concurrent contract commitments propagate inventory and default risk across a multi-agent supply chain?",
-    "evidenceMeta": "ANAC Supply Chain Management League · Coupled strategy simulation in progress",
+    "evidenceMeta": "ANAC 2027 Supply Chain Management League · Local simulations active",
     "summary": "How do concurrent contract commitments propagate inventory and default risk across a multi-agent supply chain? Studying coupled procurement-sales negotiation and production planning in ANAC SCML.",
     "themeIds": [
       "agent-economies",
@@ -249,34 +366,32 @@
     "scope": "lab-work",
     "scopeNote": null,
     "findings": [],
-    "overview": "Unlike isolated bilateral bargaining, factory agents in a multi-echelon supply chain negotiate multiple upstream procurement and downstream sales contracts simultaneously under finite production capacity, storage costs, and exogenous market shocks. Built around the ANAC Supply Chain Management League (SCML), this ongoing project studies how local negotiation commitments couple with inventory exposure and breach penalties.",
+    "overview": "Factory agents in a multi-echelon supply chain negotiate upstream procurement and downstream sales contracts concurrently under finite production capacity and exogenous market shocks. Built around the ANAC Supply Chain Management League (SCML), this active project runs local multi-step market simulations on coupled negotiation and inventory risk control.",
     "researchQuestions": [
-      "How should an autonomous factory manager coordinate concurrent buy-side and sell-side negotiations to bound inventory shortfall and over-commitment risk?",
-      "When do aggressive contract acceptance policies create cascading breach or bankruptcy exposure under shifting spot prices?",
-      "How can credit, capacity, and horizon-aware pricing guards stabilize long-run profitability across multi-step market simulations?"
+      "How should an autonomous factory manager coordinate concurrent buy-side and sell-side negotiations to bound shortfall and over-commitment risk?",
+      "How do capacity and exposure guards stabilize profitability under shifting market conditions?"
     ],
-    "approach": "We couple production-capacity accounting and exposure limits directly into concurrent NegMAS SCML negotiation threads, evaluating candidate policies across varying market-shock regimes and competitor populations.",
+    "approach": "We evaluate coupled negotiation and production-planning strategies across local NegMAS SCML tournament simulations.",
     "limitations": [
-      "In progress: coupled negotiation-inventory strategies and stress-test simulations are actively under development; verified benchmark results will be added upon completion."
+      "Active project: local simulations are actively running; quantitative benchmark findings will be added upon evaluation completion."
     ],
     "zh": {
       "title": "多级供应链并发谈判与库存风险控制（ANAC SCML）",
       "shortTitle": "SCML · 供应链管理联赛",
       "navLabel": "SCML",
       "leadQuestion": "并发采购与销售合约承诺如何在多智能体供应链中传导库存错配与违约风险？",
-      "evidenceMeta": "ANAC 供应链管理联赛（SCML）· 仿真建模与策略研发进行中",
+      "evidenceMeta": "ANAC 2027 供应链管理联赛（SCML）· 本地仿真实验运行中",
       "summary": "并发采购与销售合约承诺如何在多智能体供应链中传导库存错配与违约风险？围绕 ANAC SCML 研究生产产能约束下的双侧并发议价与敞口控制。",
       "status": "进行中",
       "findings": [],
-      "overview": "不同于孤立的双边议价，多级供应链市场中的工厂代理需要在有限产能、仓储成本与外部供需冲击下，同时与上游供应商和下游买方开展并发合约谈判。该项目围绕国际自动谈判竞赛供应链管理联赛（ANAC SCML），研究微观并发签约承诺如何与库存敞口、违约罚金及长期经营稳健性耦合。",
+      "overview": "多级供应链市场中的工厂智能体需要在有限产能与外部供需波动下，同时与上下游开展并发合约谈判。该项目围绕国际自动谈判竞赛供应链管理联赛（ANAC SCML），在本地持续运行多周期市场仿真与风险控制实验。",
       "researchQuestions": [
-        "自治工厂智能体应如何协同上游采购与下游销售两条并发谈判线程，以约束原料短缺与超额承诺风险？",
-        "在现货价格波动与需求冲击下，激进的成交策略何时会引发连锁违约或破产敞口？",
-        "引入产能余量与期限感知的报价护栏能否在多周期市场仿真中稳定长期净收益？"
+        "自治工厂智能体如何协同上下游并发谈判以控制原料短缺与超额承诺风险？",
+        "产能与库存敞口控制如何影响多周期市场环境下的长期收益稳健性？"
       ],
-      "approach": "在 NegMAS SCML 仿真框架中将产能核算、库存敞口上限与并发议价决策联合建模，在不同供需冲击与竞争对手构成下开展多局稳定性对照评测。",
+      "approach": "基于 NegMAS SCML 仿真环境在本地运行多场景并发议价与库存协同评测。",
       "limitations": [
-        "进行中课题：当前正在推进并发议价—库存联动策略构建与多场景仿真测试，经核验的实证结果将在评测完成后补充。"
+        "在研项目：本地仿真实验持续运行中，经核验的定量结果将在评测完成后补充。"
       ]
     },
     "resources": [
@@ -304,8 +419,8 @@
     "shortTitle": "FrontierOR · Optimization Agents",
     "navLabel": "FrontierOR",
     "leadQuestion": "Can iterative agentic coding loops exploit problem structure beyond one-shot solver formulations in large-scale optimization?",
-    "evidenceMeta": "FrontierOR Challenge · Iterative algorithm synthesis & verification in progress",
-    "summary": "Can iterative agentic coding loops exploit problem structure beyond one-shot solver formulations in large-scale optimization? Developing feedback-driven algorithm synthesis and verification workflows on FrontierOR.",
+    "evidenceMeta": "FrontierOR Challenge 2027 · Registered · Local runs active",
+    "summary": "Can iterative agentic coding loops exploit problem structure beyond one-shot solver formulations in large-scale optimization? Registered for FrontierOR with local synthesis and benchmark runs active.",
     "themeIds": [
       "learning-self-improvement"
     ],
@@ -313,34 +428,32 @@
     "scope": "lab-work",
     "scopeNote": null,
     "findings": [],
-    "overview": "On large-scale combinatorial and operations research problems, one-shot mathematical modeling often fails to scale even when the formulation is syntactically valid. Built around the FrontierOR benchmark and challenge (180 literature-grounded OR tasks), this ongoing project studies closed-loop agentic workflows that synthesize, profile, verify, and iteratively refine structure-aware heuristics and solver decompositions.",
+    "overview": "On large-scale operations research and combinatorial optimization tasks, one-shot mathematical modeling often struggles to scale across large problem instances. We are registered for the FrontierOR Challenge and actively running local agentic algorithm synthesis and sandbox evaluations.",
     "researchQuestions": [
-      "How should an optimization agent allocate test-time compute between mathematical reformulation, custom heuristic synthesis, and parameter search?",
-      "Which execution-feedback signals (feasibility violations, primal-dual gaps, runtime scaling on medium instances) guide reliable iterative code revision?",
-      "How can deterministic feasibility verifiers prevent reward hacking or invalid shortcuts during autonomous algorithm evolution?"
+      "How should an optimization agent allocate test-time compute across problem formulation, heuristic design, and iterative refinement?",
+      "Which execution-feedback signals best guide reliable autonomous algorithm improvement under strict feasibility constraints?"
     ],
-    "approach": "We build sandboxed test-time evolutionary and verification loops that pair candidate solver/heuristic generation with strict feasibility checkers, instance-scaling profiling, and structured failure attribution.",
+    "approach": "We run closed-loop agentic algorithm generation and verification workflows inside isolated local solver sandboxes.",
     "limitations": [
-      "In progress: sandboxed agentic synthesis loops and benchmark evaluations are currently in active development; quantitative objective-gap results will be reported after verification."
+      "Active competition track: registered and running locally; algorithm details and quantitative benchmark results will be published after official competition rounds conclude."
     ],
     "zh": {
       "title": "面向大规模运筹优化的智能体算法设计（FrontierOR）",
       "shortTitle": "FrontierOR · 运筹优化智能体",
       "navLabel": "FrontierOR",
       "leadQuestion": "迭代式智能体编码闭环能否突破单次求解器建模瓶颈，利用问题结构改进大规模组合优化？",
-      "evidenceMeta": "FrontierOR 挑战赛 · 算法合成与验证闭环研发进行中",
-      "summary": "迭代式智能体编码闭环能否突破单次求解器建模瓶颈，利用问题结构改进大规模组合优化？围绕 FrontierOR 开展基于执行反馈的求解算法与启发式迭代设计。",
+      "evidenceMeta": "FrontierOR 2027 挑战赛 · 已报名 · 本地实验运行中",
+      "summary": "迭代式智能体编码闭环能否突破单次求解器建模瓶颈，利用问题结构改进大规模组合优化？已报名参加 FrontierOR 挑战赛，本地算法合成与沙箱评测持续运行中。",
       "status": "进行中",
       "findings": [],
-      "overview": "在大规模运筹学与组合优化任务中，仅靠单次生成的通用数学规划建模往往难以在大实例上取得可行或高质量解。该项目围绕源于运筹学文献的 FrontierOR 基准与挑战赛，研究如何通过“生成—剖析—可行性校验—结构化修订”的智能体闭环，自主设计利用问题结构的分解策略与启发式算法。",
+      "overview": "在大规模运筹学与组合优化任务中，仅靠单次生成的通用数学规划建模往往难以在大规模算例上兼顾可行性与求解效率。我们已报名参加 FrontierOR 挑战赛，目前正在本地隔离沙箱中持续运行智能体算法合成与评测实验。",
       "researchQuestions": [
-        "在受限测试时算力预算下，优化智能体应如何在数学重建模、定制启发式构造与参数调优之间分配搜索资源？",
-        "哪些执行反馈信号（可行性违背、原始—对偶间隙、中等规模实例耗时增长率）最能有效引导下一轮代码修订？",
-        "如何通过确定性可行性验证器防止自主算法演化过程中的无效捷径或伪可行解？"
+        "在受限计算预算下，优化智能体应如何在问题建模、启发式构造与迭代改进之间分配资源？",
+        "哪些执行反馈信号最能有效引导自主算法在严格可行性约束下持续提升求解质量？"
       ],
-      "approach": "构建隔离沙箱下的测试时算法演化与验证工作流，将候选求解器/启发式代码生成与严格可行性检验、规模扩展剖析及失败归因结合。",
+      "approach": "在本地开源求解器隔离沙箱中运行基于执行反馈与可行性校验的智能体算法迭代评测。",
       "limitations": [
-        "进行中课题：当前处于测试时算法演化闭环搭建与基准实例评测阶段，经核验的目标间隙等定量结果将在评测完成后公开。"
+        "在研参赛项目：已完成报名并在本地持续运行实验，具体算法设计与正式评测结果将在赛程结束后公开。"
       ]
     },
     "resources": [

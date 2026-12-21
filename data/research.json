@@ -64,7 +64,9 @@
     ],
     "featuredProjectSlugs": [
       "glee-economic-games",
-      "anl-automated-negotiation"
+      "anl-automated-negotiation",
+      "han-human-agent-negotiation",
+      "hi-hybrid-intelligence"
     ],
     "featuredPublicationIds": [
       "hou2026strategy"

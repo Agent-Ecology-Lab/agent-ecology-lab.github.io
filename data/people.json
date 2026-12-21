@@ -150,7 +150,7 @@
     "initials": "JJ",
     "preferredName": null,
     "role": "Team Member",
-    "position": "Software Engineering (Bachelor) · Electrical Engineering (Master)",
+    "position": "Software Engineering (Bachelor) · Computer Control & Automation (Master)",
     "affiliation": "Nanyang Technological University (NTU Singapore)",
     "affiliationShort": "NTU Singapore",
     "affiliationPlural": false,
@@ -159,7 +159,7 @@
     "zh": {
       "displayName": "Jiaqi Jiang",
       "role": "团队成员",
-      "position": "软件工程（学士）· 电气工程（硕士）",
+      "position": "软件工程（学士）· 计算机控制与自动化（硕士）",
       "affiliation": "南洋理工大学",
       "affiliationShort": "南洋理工大学",
       "bio": "",
@@ -176,7 +176,7 @@
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-provided team member profile (name, academic background, institution)."
+      "User-provided team member profile (Software Engineering Bachelor; MSc in Computer Control & Automation at NTU Singapore)."
     ]
   },
   {
@@ -213,6 +213,42 @@
     "isExample": false,
     "sourceNotes": [
       "User-provided research collaborator record verified against University of Melbourne graduate researcher profile, GitHub (SYang2000), and co-authored AAAI 2027 Loyal Agents Workshop paper (hou2027task)."
+    ]
+  },
+  {
+    "id": "yunhui-liu",
+    "group": "collaborator",
+    "name": "Yunhui Liu",
+    "initials": "YL",
+    "preferredName": null,
+    "role": "Research Collaborator",
+    "position": "Tabular & Graph Foundation Models · Structured Agent Decision",
+    "affiliation": "Nanjing University, State Key Laboratory for Novel Software Technology & Software Institute (PhD Student)",
+    "affiliationShort": "Nanjing University",
+    "affiliationPlural": false,
+    "bio": "",
+    "researchInterests": [],
+    "zh": {
+      "displayName": "Yunhui Liu",
+      "role": "研究合作者",
+      "position": "表格与图基础模型 · 结构化智能体决策",
+      "affiliation": "南京大学计算机软件新技术全国重点实验室 / 软件学院（博士研究生）",
+      "affiliationShort": "南京大学",
+      "bio": "",
+      "researchInterests": []
+    },
+    "links": {
+      "website": "https://cloudy1225.github.io/",
+      "openreview": null,
+      "github": "https://github.com/Cloudy1225",
+      "scholar": "https://scholar.google.com/citations?user=-UGa1fsAAAAJ&hl=en",
+      "orcid": null
+    },
+    "avatarUrl": null,
+    "publish": true,
+    "isExample": false,
+    "sourceNotes": [
+      "User-provided research collaborator record verified against personal academic homepage (https://cloudy1225.github.io/), Google Scholar, and GitHub (Cloudy1225)."
     ]
   }
 ]
