@@ -56,9 +56,9 @@
   --serif: Fraunces, Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --pad: 4.65vw;
-  --max: 95rem;
-  --u: min(1vw, 16.76px);
+  --pad: 4.5vw;
+  --max: 76rem;
+  --u: min(0.76vw, 11.2px);
   --scroll-header-offset: 2rem;
 }
 
