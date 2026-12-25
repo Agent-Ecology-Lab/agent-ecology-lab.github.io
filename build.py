@@ -1719,76 +1719,6 @@ class SiteBuilder:
             f"</div></dialog>"
         )
 
-    def render_lab_assistant_index(self) -> str:
-        lines: list[str] = [
-            "# Agent Ecology Lab — Assistant Knowledge Index",
-            "",
-            "Purpose: authoritative factual reference for the Agent Ecology Lab (AEL) Contact Agent Assistant.",
-            f"- Official site (English): {self.absolute(self.page_path('en', 'home'))}",
-            f"- Official site (Chinese): {self.absolute(self.page_path('zh', 'home'))}",
-            f"- GitHub organization: {self.site['githubUrl']}",
-            f"- Tagline: {self.site['tagline']}",
-            f"- Overview: {self.site['description']}",
-            "- Governance note: Agent Ecology Lab (AEL) is an independent, student-initiated interdisciplinary research group. Members' and collaborators' university affiliations are listed strictly for individual academic context and do not imply institutional endorsement.",
-            "",
-        ]
-        fr = self.featured_research
-        if fr.get("publish") is True and fr.get("isExample") is False:
-            en_fr = fr["en"]
-            heading_txt = f"{en_fr.get('headingPrefix', '')}{en_fr['headingEmphasis']}{en_fr.get('headingSuffix', '')}"
-            lines.extend(
-                [
-                    "## Featured Research Spotlight",
-                    f"- Topic: {fr['topic']} ({heading_txt})",
-                    f"- Summary: {en_fr['summary']}",
-                    *[f"- Detail: {p}" for p in en_fr["mechanismParagraphs"]],
-                    f"- Paper: {en_fr['paperTitle']} — {en_fr['paperAuthors']} ({' · '.join(en_fr['paperVenueLines'])})",
-                    "",
-                ]
-            )
-        lines.append("## Three Research Scales (Micro / Meso / Macro)")
-        for theme in self.research:
-            lines.append(
-                f"- {theme.get('levelEyebrow', theme['id'])} — {theme['title']} ({self.loc(theme, 'title', 'zh')}): "
-                f"{theme['description']} Keywords: {', '.join(theme.get('keywords') or [])}."
-            )
-        lines.extend(["", "## Research Projects"])
-        for proj in self.projects:
-            p_url = self.absolute(self.project_path("en", proj["slug"]))
-            findings = " ".join((proj.get("findings") or [])[:2])
-            lines.append(
-                f"- {proj.get('shortTitle') or proj['title']} ({self.loc(proj, 'shortTitle', 'zh') or self.loc(proj, 'title', 'zh')}) "
-                f"[{proj['status']}, {proj['scope']}]: {proj['summary']} {findings} URL: {p_url}"
-            )
-        lines.extend(["", "## Publications"])
-        for pub in self.publications:
-            authors = ", ".join((a["name"] if isinstance(a, dict) else str(a)) for a in (pub.get("authors") or []))
-            links_obj = pub.get("links") or {}
-            link_bits = ", ".join(f"{k}: {v}" for k, v in links_obj.items() if v)
-            lines.append(
-                f"- {authors} ({pub.get('year', '')}). \"{pub['title']}\". {pub.get('venue', '')} [{pub.get('status', '')}]. "
-                f"{pub.get('summary', '')} {link_bits}".strip()
-            )
-        lines.extend(["", "## People & Collaborators"])
-        for person in self.people:
-            p_links = ", ".join(f"{k}: {v}" for k, v in (person.get("links") or {}).items() if v)
-            lines.append(
-                f"- {person['name']} ({self.loc(person, 'name', 'zh')}) — {person.get('group', 'member')}: "
-                f"{person.get('role', '')}; {person.get('position', '')}; {person.get('affiliation', '')}. "
-                f"{person.get('bio', '')} {p_links}".strip()
-            )
-        lines.extend(
-            [
-                "",
-                "## Research Collaboration & Contact Protocol",
-                "- Visitors can discuss AI agents, agent planning, principal-agent loyalty, automated negotiation, multi-agent evaluation, or agent economies.",
-                "- To contact the lab or propose a collaboration, visitors leave their reply email address (required) and their research question, project interest, or message (plus optional name/affiliation) in this chat.",
-                "- Once a visitor provides a valid email address and message, the assistant prepares an interactive Email Preview Card for the visitor to review and confirm delivery to the team.",
-                "",
-            ]
-        )
-        return "\n".join(lines)
-
     def render_logo(self, lang: str) -> str:
         c = self.copy(lang)["logo"]
         brand_base = f"{self.base}/assets/brand"
@@ -2547,9 +2477,6 @@ def main() -> None:
         encoding="utf-8",
     )
     (output / ".nojekyll").write_text("", encoding="utf-8")
-    ai_dir = output / "assets" / "ai"
-    ai_dir.mkdir(parents=True, exist_ok=True)
-    (ai_dir / "lab-assistant-index.md").write_text(builder.render_lab_assistant_index(), encoding="utf-8")
 
     print(f"Built {len(sitemap_entries)} indexable bilingual pages + 404.html + zh/404.html in {output}")
     print(f"Canonical site: {builder.absolute(builder.base + '/')}")

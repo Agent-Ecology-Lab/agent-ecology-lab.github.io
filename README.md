@@ -29,6 +29,7 @@ Then open `http://127.0.0.1:8765/` (English) or `http://127.0.0.1:8765/zh/` (Chi
 
 | Content Type | File to Edit | Required Fields |
 |---|---|---|
+| Contact Agent Assistant index | `source/assets/ai/lab-assistant-index.md` | Index-focused Markdown reference read directly by the Gemini-powered Contact Agent Assistant (`worker/src/lab-chat.js`); edits merged to `main` go live within ~5 minutes |
 | Contact email / site metadata / SEO & GSC | `data/site.json` | Set `agentAssistant.chatUrl` and `agentAssistant.contactUrl` for the Contact Agent Assistant dialog; optionally set `email` and `links.email`; set `seo.googleSiteVerification` to your Google Search Console HTML verification token |
 | Featured Research spotlight (`#research`) | `data/featured-research.json` + `source/templates/featured/*.svg` | Update `issueId`, `topic`, `projectSlug` (or `customUrl`), `publicationId`, `figureTemplate`, and bilingual `en` / `zh` copy & `figureLabels` (`publish: true`, `isExample: false`); optionally move previous issues into `archive` |
 | Frontier Lab News | `data/news.json` | `id` (`s0`..), `source`, `icon`, `datetime`, `dateLabel`, `featured`, `url`, `studyTitle`, `title`, `excerpt`, `paragraphs`, `labQuestion`, `relatedProjectSlug`, `relatedProjectLabel`, `zh`, `publish: true`, `isExample: false` |
