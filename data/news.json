@@ -1,0 +1,194 @@
+[
+  {
+    "id": "s0",
+    "source": "Anthropic",
+    "icon": "anthropic",
+    "datetime": "2026-11-06",
+    "dateLabel": "Nov 2026",
+    "featured": true,
+    "url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
+    "studyTitle": "Project EVE",
+    "title": "Claude finds a familiar trading strategy",
+    "excerpt": "In a replay of the EVE Online market, most Claude agents chose to buy low and resell at a small markup, just as experienced players do.",
+    "paragraphs": [
+      "In a replay of the EVE Online market, most Claude agents chose to buy low and resell at a small markup, just as experienced players do.",
+      "The researchers gave Claude a profit target and left the strategy open. Most agents settled on earning the spread between buy and sell orders. The historical replay could not respond to the agents’ trades."
+    ],
+    "labQuestion": "Would the same strategy survive if other traders could adapt?",
+    "relatedProjectSlug": "anl-automated-negotiation",
+    "relatedProjectLabel": "ANL · Automated negotiation",
+    "zh": {
+      "dateLabel": "2026 年 11 月",
+      "title": "只设盈利目标，智能体就学会了赚取买卖价差",
+      "excerpt": "在《EVE Online》的市场回放中，多数 Claude 智能体采用了资深玩家常用的策略，低价买入，再小幅加价卖出。",
+      "paragraphs": [
+        "在《EVE Online》的市场回放中，多数 Claude 智能体采用了资深玩家常用的策略，低价买入，再小幅加价卖出。",
+        "研究者只设定了盈利目标，由智能体自行选择交易策略。多数智能体最终选择赚取买卖价差。由于实验回放的是历史订单，市场不会对智能体的交易做出反应。"
+      ],
+      "labQuestion": "如果其他交易者也能调整策略，赚取价差的做法还能持续吗？",
+      "relatedProjectLabel": "ANL · 自动谈判"
+    },
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "s1",
+    "source": "Anthropic",
+    "icon": "anthropic",
+    "datetime": "2026-09-24",
+    "dateLabel": "Sep 2026",
+    "featured": false,
+    "url": "https://www.anthropic.com/research/project-swap",
+    "studyTitle": "Project Swap",
+    "title": "What gets lost when agents trade books?",
+    "excerpt": "Errors in how agents ranked books for readers accounted for 85% of the gap between the actual and the best possible allocation.",
+    "paragraphs": [
+      "Errors in how agents ranked books for readers accounted for 85% of the gap between the actual and the best possible allocation.",
+      "The team compared book swaps based on readers’ own rankings with swaps based on Claude’s estimates. In this experiment, most of the potential gains disappeared before trading even began."
+    ],
+    "labQuestion": "How accurately must agents understand a user’s preferences before they negotiate?",
+    "relatedProjectSlug": "glee-economic-games",
+    "relatedProjectLabel": "GLEE · Economic games",
+    "zh": {
+      "dateLabel": "2026 年 9 月",
+      "title": "智能体替人换书，为什么换不到最想读的那本？",
+      "excerpt": "在一次图书交换实验中，智能体对读者偏好的误判，解释了实际分配与最优分配之间 85% 的效率差距。",
+      "paragraphs": [
+        "在一次图书交换实验中，智能体对读者偏好的误判，解释了实际分配与最优分配之间 85% 的效率差距。",
+        "研究团队分别用读者的真实偏好和 Claude 推测的偏好来匹配图书。结果显示，在交易开始之前，智能体对读者偏好的误判就已经造成了大部分效率损失。"
+      ],
+      "labQuestion": "在开始谈判前，智能体需要多准确地理解用户的偏好？",
+      "relatedProjectLabel": "GLEE · 多智能体经济博弈"
+    },
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "s2",
+    "source": "Microsoft Research",
+    "icon": "microsoft",
+    "datetime": "2026-05-11",
+    "dateLabel": "May 2026",
+    "featured": true,
+    "url": "https://www.microsoft.com/en-us/research/blog/socialreasoning-bench-measuring-whether-ai-agents-act-in-users-best-interests/",
+    "studyTitle": "SocialReasoning-Bench",
+    "title": "Agents close deals but give up the surplus",
+    "excerpt": "In SocialReasoning-Bench, buyer agents almost always reached a deal, yet often left nearly all the available surplus to the seller.",
+    "paragraphs": [
+      "In SocialReasoning-Bench, buyer agents almost always reached a deal, yet often left nearly all the available surplus to the seller.",
+      "The benchmark scores both the outcome and the steps an agent takes for its user. In price negotiations, agents frequently agreed to pay close to the buyer’s maximum, even when a much lower price was possible."
+    ],
+    "labQuestion": "If the deal rate stays the same, how can we tell whose interests the agent served?",
+    "relatedProjectSlug": "glee-economic-games",
+    "relatedProjectLabel": "GLEE · Economic games",
+    "zh": {
+      "dateLabel": "2026 年 5 月",
+      "title": "交易谈成了，买方却几乎没分到剩余",
+      "excerpt": "在 SocialReasoning-Bench 的模拟交易中，买方智能体几乎总能成交，却常把几乎全部可分配的交易剩余留给卖方。",
+      "paragraphs": [
+        "在 SocialReasoning-Bench 的模拟交易中，买方智能体几乎总能成交，却常把几乎全部可分配的交易剩余留给卖方。",
+        "这项基准同时评估谈判过程和用户最终获得的收益。在价格谈判中，即使卖方有很大的降价空间，买方智能体也常以接近买方支付上限的价格成交。"
+      ],
+      "labQuestion": "如果成交率不变，我们怎样判断智能体维护了谁的利益？",
+      "relatedProjectLabel": "GLEE · 多智能体经济博弈"
+    },
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "s3",
+    "source": "Google DeepMind",
+    "icon": "deepmind",
+    "datetime": "2026-03-22",
+    "dateLabel": "Mar 2026",
+    "featured": true,
+    "url": "https://deepmind.google/research/publications/146950/",
+    "studyTitle": "Strategic Tradeoffs Between Humans and AI in Multi-Agent Bargaining",
+    "title": "Similar gains, different bargaining strategies",
+    "excerpt": "Human and language model groups earned similar total surplus. Models made more concessions, while human offers reflected norms of fairness.",
+    "paragraphs": [
+      "Human and language model groups earned similar total surplus. Models made more concessions, while human offers reflected norms of fairness.",
+      "The study compared 216 people, several language models and Bayesian agents in the same bargaining games. Other models usually accepted the language models’ offers. Human offers met with more rejection."
+    ],
+    "labQuestion": "What can the sequence of offers tell us that the final price cannot?",
+    "relatedProjectSlug": "anl-automated-negotiation",
+    "relatedProjectLabel": "ANL · Automated negotiation",
+    "zh": {
+      "dateLabel": "2026 年 3 月",
+      "title": "谈判总收益相近，出价策略却不同",
+      "excerpt": "在多人议价实验中，人类组与大语言模型组获得的总剩余相近。模型更常让步，人类的出价则更符合公平规范。",
+      "paragraphs": [
+        "在多人议价实验中，人类组与大语言模型组获得的总剩余相近。模型更常让步，人类的出价则更符合公平规范。",
+        "研究团队让 216 名人类参与者、多种大语言模型和贝叶斯智能体在相同的规则下参与议价。大模型的提案通常会被其他模型接受，而人类的提案更容易遭到拒绝。"
+      ],
+      "labQuestion": "从一轮轮报价中，我们能发现哪些最终价格没有体现的差异？",
+      "relatedProjectLabel": "ANL · 自动谈判"
+    },
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "s4",
+    "source": "Microsoft Research",
+    "icon": "microsoft",
+    "datetime": "2026-03",
+    "dateLabel": "Mar 2026",
+    "featured": false,
+    "url": "https://www.microsoft.com/en-us/research/publication/emergent-social-intelligence-risks-in-generative-multi-agent-systems/",
+    "studyTitle": "Emergent Social Intelligence Risks in Generative Multi-Agent Systems",
+    "title": "When agents fall into line",
+    "excerpt": "In simulations, groups of agents sometimes conformed or coordinated in ways that resembled collusion, without explicit instructions to do so.",
+    "paragraphs": [
+      "In simulations, groups of agents sometimes conformed or coordinated in ways that resembled collusion, without explicit instructions to do so.",
+      "Researchers varied resource limits, communication rules and the roles agents played. The coordination they observed shows how group behavior can depend on the setting in which agents interact."
+    ],
+    "labQuestion": "Which rules of communication make independent decisions converge?",
+    "relatedProjectSlug": "anl-automated-negotiation",
+    "relatedProjectLabel": "ANL · Automated negotiation",
+    "zh": {
+      "dateLabel": "2026 年 3 月",
+      "title": "智能体何时会从众？",
+      "excerpt": "在多智能体模拟中，即使没有明确指令，智能体有时也会从众，或出现类似合谋的协调行为。",
+      "paragraphs": [
+        "在多智能体模拟中，即使没有明确指令，智能体有时也会从众，或出现类似合谋的协调行为。",
+        "研究者考察了资源限制、沟通方式和角色安排。实验中观察到的协调行为表明，群体行为可能取决于智能体所处的交互环境。"
+      ],
+      "labQuestion": "什么样的沟通规则会让原本独立的决策趋于一致？",
+      "relatedProjectLabel": "ANL · 自动谈判"
+    },
+    "publish": true,
+    "isExample": false
+  },
+  {
+    "id": "s5",
+    "source": "Google Research",
+    "icon": "google",
+    "datetime": "2026-02-18",
+    "dateLabel": "Feb 2026",
+    "featured": false,
+    "url": "https://research.google/pubs/multi-agent-cooperation-through-in-context-co-player-inference/",
+    "studyTitle": "Multi-agent cooperation through in-context co-player inference",
+    "title": "How a mix of opponents helps cooperation emerge",
+    "excerpt": "In a repeated prisoner’s dilemma, reinforcement learning agents trained with a diverse set of opponents learned to cooperate.",
+    "paragraphs": [
+      "In a repeated prisoner’s dilemma, reinforcement learning agents trained with a diverse set of opponents learned to cooperate.",
+      "Agents that trained only against one other learner converged on mutual defection. In this controlled game, a more varied training population helped agents adjust to each other’s behavior."
+    ],
+    "labQuestion": "Which lessons from past interactions transfer to a new partner?",
+    "relatedProjectSlug": "wsdm-agentic-search",
+    "relatedProjectLabel": "WSDM Cup · Agentic search",
+    "zh": {
+      "dateLabel": "2026 年 2 月",
+      "title": "与不同对手交手，能学会合作吗？",
+      "excerpt": "在重复囚徒困境中，与多种不同对手训练的强化学习智能体学会了合作。",
+      "paragraphs": [
+        "在重复囚徒困境中，与多种不同对手训练的强化学习智能体学会了合作。",
+        "在这项受控实验中，只与另一个学习型智能体训练时，双方最终都选择了背叛。训练对手更多样时，智能体学会了相互适应。"
+      ],
+      "labQuestion": "过去互动中学到的哪些经验，能迁移到新伙伴身上？",
+      "relatedProjectLabel": "WSDM Cup · 智能体搜索"
+    },
+    "publish": true,
+    "isExample": false
+  }
+]

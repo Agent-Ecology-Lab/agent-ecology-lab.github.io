@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify generated static pages, bilingual alternates, metadata, pure B&W palette, SVG marks, and local links."""
+"""Verify generated static pages, bilingual alternates, SEO metadata, Warm Paper & Etched Teal theme, 3D octahedron brand marks, self-hosted fonts, and local links."""
 
 from __future__ import annotations
 
@@ -13,7 +13,14 @@ from urllib.parse import unquote, urljoin, urlparse
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
-ALLOWED_HEX = {"#000", "#000000", "#fff", "#ffffff"}
+REQUIRED_TEAL_TOKENS = {
+    "--paper": "#fafaf7",
+    "--ink": "#202826",
+    "--teal": "#00675b",
+    "--soft": "#174d41",
+    "--line": "#bfd3cd",
+    "--panel": "#eff6f2",
+}
 
 
 class Document(HTMLParser):
@@ -34,13 +41,14 @@ class Document(HTMLParser):
         self.title_parts: list[str] = []
         self.in_head = False
         self.svg_depth = 0
+        self.brand_link_depth = 0
         self.in_title = False
         self.structured_parts: list[str] = []
         self.in_structured = False
         self.visible_parts: list[str] = []
         self.in_script = False
         self.images_without_alt = 0
-        self.images_with_empty_alt = 0
+        self.content_images_with_empty_alt = 0
         self.feed(text)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -53,6 +61,10 @@ class Document(HTMLParser):
             self.in_head = True
         if tag == "svg":
             self.svg_depth += 1
+        if tag == "a" and "brand" in (data.get("class") or "").split():
+            self.brand_link_depth += 1
+        elif self.brand_link_depth > 0 and tag == "a":
+            self.brand_link_depth += 1
         if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             lvl = int(tag[1])
             if lvl == 1:
@@ -69,8 +81,8 @@ class Document(HTMLParser):
         if tag == "img":
             if "alt" not in data or data["alt"] is None:
                 self.images_without_alt += 1
-            elif not data["alt"].strip():
-                self.images_with_empty_alt += 1
+            elif not data["alt"].strip() and self.brand_link_depth == 0:
+                self.content_images_with_empty_alt += 1
         if tag == "meta":
             key = data.get("name") or data.get("property")
             if key:
@@ -91,6 +103,8 @@ class Document(HTMLParser):
             self.in_head = False
         if tag == "svg" and self.svg_depth > 0:
             self.svg_depth -= 1
+        if tag == "a" and self.brand_link_depth > 0:
+            self.brand_link_depth -= 1
         if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and self.current_heading_level == int(tag[1]):
             text = " ".join("".join(self.current_heading_parts).split())
             self.headings.append((self.current_heading_level, text))
@@ -113,53 +127,81 @@ class Document(HTMLParser):
             self.visible_parts.append(data)
 
 
-def check_brand_and_css(root: Path, errors: list[str]) -> None:
+def check_brand_fonts_and_css(root: Path, errors: list[str]) -> None:
     brand_dir = root / "assets/brand"
-    for mark_name in ("mark.svg", "mark-black.svg", "mark-white.svg"):
-        mark_path = brand_dir / mark_name
-        if not mark_path.is_file():
-            errors.append(f"Missing master brand SVG: assets/brand/{mark_name}")
+    svg_checks = [
+        ("AEL-Octahedron.svg", 6, 6),
+        ("mark.svg", 6, 6),
+        ("AEL-Oblique.svg", 6, 12),
+        ("favicon.svg", 6, 0),
+    ]
+    for fname, exp_circles, exp_paths in svg_checks:
+        fpath = brand_dir / fname
+        if not fpath.is_file():
+            errors.append(f"Missing required brand SVG: assets/brand/{fname}")
             continue
-        tree = ET.parse(mark_path)
+        raw_svg = fpath.read_text(encoding="utf-8")
+        if "#00675b" not in raw_svg.lower():
+            errors.append(f"assets/brand/{fname}: expected signature AEL Teal (#00675B)")
+        tree = ET.parse(fpath)
         circles = tree.findall(".//{*}circle")
         paths = tree.findall(".//{*}path")
-        if len(circles) != 6 or len(paths) != 6:
-            errors.append(f"assets/brand/{mark_name}: expected 6 circles and 6 curved paths, got {len(circles)} and {len(paths)}")
+        if len(circles) != exp_circles or len(paths) != exp_paths:
+            errors.append(
+                f"assets/brand/{fname}: expected {exp_circles} circles and {exp_paths} paths, got {len(circles)} and {len(paths)}"
+            )
 
-    for asset in ("favicon.svg", "favicon-16.svg", "favicon-32.svg", "favicon-16.png", "favicon-32.png", "apple-touch-icon-180.png", "og-cover.png"):
+    for asset in (
+        "AEL-Wordmark.svg",
+        "AEL-Octahedron.png",
+        "AEL-GitHub.png",
+        "favicon.ico",
+        "favicon-16.png",
+        "favicon-32.png",
+        "apple-touch-icon-180.png",
+        "og-cover.svg",
+        "og-cover.png",
+    ):
         if not (brand_dir / asset).is_file():
             errors.append(f"Missing required brand asset: assets/brand/{asset}")
 
-    net_css = root / "assets/agent-network/agent-network.css"
-    net_js = root / "assets/agent-network/agent-network.js"
-    if not net_css.is_file():
-        errors.append("Missing required hero motion stylesheet: assets/agent-network/agent-network.css")
-    if not net_js.is_file():
-        errors.append("Missing required hero motion script: assets/agent-network/agent-network.js")
+    # Ensure obsolete pure-B&W assets do not remain
+    for obsolete in ("mark-black.svg", "mark-white.svg", "wordmark-horizontal-black.svg"):
+        if (brand_dir / obsolete).exists():
+            errors.append(f"Obsolete B&W brand file still present: assets/brand/{obsolete}")
+
+    fonts_dir = root / "assets/fonts"
+    for font_asset in (
+        "inter-regular.woff",
+        "inter-bold.woff",
+        "fraunces-regular.woff",
+        "fraunces-italic.woff",
+        "OFL.txt",
+    ):
+        if not (fonts_dir / font_asset).is_file():
+            errors.append(f"Missing self-hosted font asset: assets/fonts/{font_asset}")
+
+    if not (root / "assets/ael-particles.js").is_file():
+        errors.append("Missing required hero particle script: assets/ael-particles.js")
+    if (root / "assets/home/glee-negotiation.webp").exists():
+        errors.append("Obsolete GLEE raster illustration still present: assets/home/glee-negotiation.webp")
+
+    tokens_path = root / "assets/design-tokens.css"
+    if not tokens_path.is_file():
+        errors.append("Missing design-tokens.css")
+    else:
+        tokens_txt = tokens_path.read_text(encoding="utf-8").lower()
+        for tok, hex_val in REQUIRED_TEAL_TOKENS.items():
+            if not re.search(rf"{re.escape(tok)}\s*:\s*{re.escape(hex_val)}\b", tokens_txt):
+                errors.append(f"design-tokens.css missing required Teal token {tok}: {hex_val}")
+        if '[data-surface="inverse"]' in tokens_txt:
+            errors.append("design-tokens.css contains obsolete B&W inverse surface rule")
 
     for css_path in sorted((root / "assets").rglob("*.css")):
         rel_css = css_path.relative_to(root).as_posix()
-        css_text = css_path.read_text(encoding="utf-8")
-        css_nc = re.sub(r"/\*.*?\*/", "", css_text, flags=re.DOTALL)
-        if rel_css == "assets/agent-network/agent-network.css":
-            # Scoped hero illustration component uses approved soft-gray connection/trail/control tokens;
-            # verify every selector remains strictly scoped under .ael-network.
-            for raw_line in css_nc.splitlines():
-                stripped = raw_line.strip()
-                if not stripped or stripped.startswith(("@", "}", "--")) or ("{" not in stripped and not stripped.endswith(",")):
-                    continue
-                selector_part = stripped.split("{", 1)[0].strip().rstrip(",")
-                if selector_part and not selector_part.startswith("@"):
-                    for sel in selector_part.split(","):
-                        s = sel.strip()
-                        if s and not s.startswith(".ael-network"):
-                            errors.append(f"{rel_css}: unscoped selector {s!r}")
-            continue
-        for match in re.findall(r"#[0-9A-Fa-f]{3,8}\b", css_nc):
-            if match.lower() not in ALLOWED_HEX:
-                errors.append(f"{rel_css}: non-black/white hex color {match}")
-        if re.search(r"\b(?:rgba?|hsla?)\s*\(", css_nc, re.IGNORECASE):
-            errors.append(f"{rel_css}: rgb/hsl color functions are disallowed in pure B&W theme")
+        css_txt = css_path.read_text(encoding="utf-8")
+        if re.search(r"@import\s+url\s*\(\s*['\"]?https?://", css_txt, re.IGNORECASE):
+            errors.append(f"{rel_css}: external CSS @import is forbidden")
 
 
 def main() -> None:
@@ -192,11 +234,23 @@ def main() -> None:
         for p in json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8"))
         if p.get("publish") is True and p.get("isExample") is False
     ]
+    published_news = [
+        n
+        for n in json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))
+        if n.get("publish") is True and n.get("isExample") is False
+    ]
+    featured_research = json.loads((ROOT / "data/featured-research.json").read_text(encoding="utf-8"))
+    featured_active = (
+        isinstance(featured_research, dict)
+        and featured_research.get("publish") is True
+        and featured_research.get("isExample") is False
+    )
     collaborator_ids = {p["id"] for p in published_people if p.get("group") != "member"}
 
-    check_brand_and_css(root, errors)
+    check_brand_fonts_and_css(root, errors)
 
-    pages = {path.resolve(): Document(path.read_text(encoding="utf-8")) for path in root.rglob("*.html")}
+    raw_pages = {path.resolve(): path.read_text(encoding="utf-8") for path in root.rglob("*.html")}
+    pages = {path: Document(txt) for path, txt in raw_pages.items()}
     home = pages.get((root / "index.html").resolve())
     if home is None:
         raise SystemExit("Verification failed: generated index.html is missing")
@@ -209,7 +263,7 @@ def main() -> None:
         decoded = unquote(url_path)
         if base and not (decoded == base or decoded.startswith(base + "/")):
             return None
-        relative = decoded[len(base):].lstrip("/")
+        relative = decoded[len(base) :].lstrip("/")
         result = (root / relative).resolve()
         if not result.is_relative_to(root):
             return None
@@ -224,12 +278,14 @@ def main() -> None:
         "people/index.html",
         "publications/index.html",
         "contact/index.html",
+        "logo/index.html",
         "zh/index.html",
         "zh/research/index.html",
         "zh/projects/index.html",
         "zh/people/index.html",
         "zh/publications/index.html",
         "zh/contact/index.html",
+        "zh/logo/index.html",
         "404.html",
         "zh/404.html",
     ]
@@ -242,6 +298,7 @@ def main() -> None:
     seen_descriptions: dict[str, str] = {}
     for path, doc in sorted(pages.items()):
         label = path.relative_to(root).as_posix()
+        raw_html = raw_pages[path]
         is_error_page = label in {"404.html", "zh/404.html"}
         if doc.h1s != 1 or doc.mains != 1:
             errors.append(f"{label}: expected 1 <h1> and 1 <main>, got h1={doc.h1s}, main={doc.mains}")
@@ -252,8 +309,9 @@ def main() -> None:
             if prev_lvl and lvl > prev_lvl + 1:
                 errors.append(f"{label}: skipped heading level h{prev_lvl} -> h{lvl} ({htxt!r})")
             prev_lvl = lvl
-        if label in {"index.html", "zh/index.html"} and doc.headings and "Agent Ecology Lab" not in doc.headings[0][1]:
-            errors.append(f"{label}: homepage <h1> must include 'Agent Ecology Lab'")
+
+        if '<span class="logoframe">' not in raw_html or "<canvas" not in raw_html:
+            errors.append(f"{label}: missing interactive masthead .logoframe canvas")
 
         expected_lang = "zh-CN" if label.startswith("zh/") else "en"
         if doc.lang != expected_lang:
@@ -263,16 +321,25 @@ def main() -> None:
             errors.append(f"{label}: empty <title>")
         elif "Agent Ecology Lab" not in page_title:
             errors.append(f"{label}: <title> must include official brand name 'Agent Ecology Lab'")
-        if label == "index.html" and page_title != "Agent Ecology Lab | AI Agent Research":
-            errors.append(f"index.html: expected <title> 'Agent Ecology Lab | AI Agent Research', got {page_title!r}")
+        if label == "index.html" and page_title != "Agent Ecology Lab | What emerges when AI agents share a world?":
+            errors.append(
+                f"index.html: expected <title> 'Agent Ecology Lab | What emerges when AI agents share a world?', got {page_title!r}"
+            )
+        if label == "zh/index.html" and page_title != "Agent Ecology Lab | 当 AI 智能体共享一个世界，会涌现出什么？":
+            errors.append(
+                f"zh/index.html: expected <title> 'Agent Ecology Lab | 当 AI 智能体共享一个世界，会涌现出什么？', got {page_title!r}"
+            )
         if page_title in seen_titles:
             errors.append(f"{label}: duplicate <title> shared with {seen_titles[page_title]}: {page_title!r}")
         seen_titles[page_title] = label
 
+        if doc.meta.get("theme-color", "").upper() != "#FAFAF7":
+            errors.append(f"{label}: expected meta theme-color=#FAFAF7, got {doc.meta.get('theme-color')!r}")
+
         if doc.images_without_alt:
             errors.append(f"{label}: {doc.images_without_alt} <img> missing alt attribute")
-        if doc.images_with_empty_alt:
-            errors.append(f"{label}: {doc.images_with_empty_alt} <img> has empty alt attribute")
+        if doc.content_images_with_empty_alt:
+            errors.append(f"{label}: {doc.content_images_with_empty_alt} content <img> has empty alt attribute")
         duplicates = [k for k, cnt in Counter(doc.ids).items() if cnt > 1]
         if duplicates:
             errors.append(f"{label}: duplicate element IDs: {duplicates}")
@@ -285,6 +352,7 @@ def main() -> None:
         required_meta = (
             "description",
             "viewport",
+            "theme-color",
             "og:type",
             "og:site_name",
             "og:title",
@@ -403,6 +471,9 @@ def main() -> None:
             if parsed.scheme and parsed.scheme not in {"http", "https"}:
                 errors.append(f"{label}: unsupported URL scheme {parsed.scheme}")
                 continue
+            if tag == "link" and parsed.netloc in {"fonts.googleapis.com", "fonts.gstatic.com"}:
+                errors.append(f"{label}: external font CDN link is forbidden ({link})")
+                continue
             absolute = urlparse(urljoin(doc.canonical or (origin + "/"), link))
             if absolute.netloc != home_url.netloc:
                 continue
@@ -418,7 +489,11 @@ def main() -> None:
         sitemap = ET.parse(root / "sitemap.xml")
         url_nodes = sitemap.findall("{*}url")
         sitemap_urls = {node.findtext("{*}loc") for node in url_nodes}
-        page_urls = {doc.canonical for p, doc in pages.items() if p.relative_to(root).as_posix() not in {"404.html", "zh/404.html"}}
+        page_urls = {
+            doc.canonical
+            for p, doc in pages.items()
+            if p.relative_to(root).as_posix() not in {"404.html", "zh/404.html"}
+        }
         if sitemap_urls != page_urls:
             errors.append(f"sitemap.xml mismatch: sitemap={len(sitemap_urls)} vs indexable={len(page_urls)}")
         for unode in url_nodes:
@@ -429,7 +504,10 @@ def main() -> None:
             }
             if xhtml_alts != {"en", "zh-CN", "x-default"}:
                 errors.append(f"sitemap.xml entry {unode.findtext('{*}loc')} missing xhtml:link hreflang alternates")
-        if any("localhost" in (u or "") or "127.0.0.1" in (u or "") for u in sitemap_urls) and home_url.hostname not in {"localhost", "127.0.0.1"}:
+        if any("localhost" in (u or "") or "127.0.0.1" in (u or "") for u in sitemap_urls) and home_url.hostname not in {
+            "localhost",
+            "127.0.0.1",
+        }:
             errors.append("sitemap.xml contains localhost URLs")
     except (ET.ParseError, OSError) as err:
         errors.append(f"sitemap.xml error: {err}")
@@ -446,24 +524,69 @@ def main() -> None:
     if not (root / ".nojekyll").is_file():
         errors.append(".nojekyll is missing")
 
+    # Verify new AEL-Teal homepage interactive sections & 3-scale hero
     for home_rel in ("index.html", "zh/index.html"):
         home_file = root / home_rel
         if home_file.is_file():
             htext = home_file.read_text(encoding="utf-8")
-            if len(re.findall(r'data-ael-robot="[0-5]"', htext)) != 6:
-                errors.append(f"{home_rel}: expected 6 inline hero robots")
-            if len(re.findall(r'data-ael-edge="\d-\d"', htext)) != 15:
-                errors.append(f"{home_rel}: expected 15 unique hero connection edges")
-            if len(re.findall(r'data-ael-flow="(?:[0-9]|1[0-4])"', htext)) != 15:
-                errors.append(f"{home_rel}: expected 15 directional dashed flow overlays")
-            if len(re.findall(r'data-ael-packet="(?:[0-9]|1[0-4])"', htext)) != 15:
-                errors.append(f"{home_rel}: expected 15 hero signal packet slots")
-            if len(re.findall(r'data-ael-focus', htext)) != 6:
-                errors.append(f"{home_rel}: expected 6 machine-vision focus bracket groups")
-            if htext.count("agent-network/agent-network.js") != 1 or htext.count("agent-network/agent-network.css") != 1:
-                errors.append(f"{home_rel}: expected agent-network CSS and JS loaded exactly once")
+            hdoc = pages[(root / home_rel).resolve()]
+            for view_key in ("single", "multiple", "system"):
+                if f'data-view="{view_key}"' not in htext or f'data-copy="{view_key}"' not in htext:
+                    errors.append(f"{home_rel}: missing 3-scale perspective {view_key!r}")
+            if len(re.findall(r'class="machine\b', htext)) != 6:
+                errors.append(f"{home_rel}: expected 6 inline .machine agents inside #ecology")
+            if 'class="globe"' not in htext:
+                errors.append(f"{home_rel}: missing emerging particle sphere canvas (.globe)")
+            if "ael-particles.js" not in htext:
+                errors.append(f"{home_rel}: missing hero particle ribbon script (ael-particles.js)")
+            for req_id in ("ecology", "news", "news-list", "more-news", "projects", "publications"):
+                if req_id not in hdoc.ids:
+                    errors.append(f"{home_rel}: missing required homepage element #{req_id}")
+            if featured_active:
+                for req_id in ("research", "research-heading"):
+                    if req_id not in hdoc.ids:
+                        errors.append(f"{home_rel}: missing Featured Research element #{req_id}")
+                for marker in (
+                    'class="ael-study"',
+                    'class="study-eyebrow"',
+                    'class="study-figure"',
+                    'details class="study-note"',
+                    'class="study-inside"',
+                ):
+                    if marker not in htext:
+                        errors.append(f"{home_rel}: missing Featured Research markup ({marker})")
+            if 'id="price"' in htext or "glee-negotiation.webp" in htext:
+                errors.append(f"{home_rel}: obsolete GLEE price-slider module still present")
+            for story in published_news:
+                if story["id"] not in hdoc.ids:
+                    errors.append(f"{home_rel}: missing news dialog #{story['id']}")
 
-    # Verify People directory anchors & non-empty group sections
+    # Verify /logo/ and /zh/logo/ interactive 3D octahedron studio
+    for logo_rel in ("logo/index.html", "zh/logo/index.html"):
+        logo_doc = pages.get((root / logo_rel).resolve())
+        if logo_doc:
+            for req_id in ("model", "face", "oblique", "animate", "export"):
+                if req_id not in logo_doc.ids:
+                    errors.append(f"{logo_rel}: missing required logo studio control #{req_id}")
+
+    # Verify /contact/ and /zh/contact/ Contact Agent Assistant interactive dialog
+    for contact_rel in ("contact/index.html", "zh/contact/index.html"):
+        contact_doc = pages.get((root / contact_rel).resolve())
+        if contact_doc:
+            for req_id in (
+                "open-agent-assistant",
+                "agent-assistant-dialog",
+                "agent-chat-log",
+                "agent-chat-form",
+                "agent-chat-input",
+                "agent-prepare-card",
+            ):
+                if req_id not in contact_doc.ids:
+                    errors.append(f"{contact_rel}: missing Contact Agent Assistant element #{req_id}")
+    if not (root / "assets/ai/lab-assistant-index.md").is_file():
+        errors.append("Missing generated assistant knowledge base: assets/ai/lab-assistant-index.md")
+
+    # Verify People & Publications anchors
     for ppl_rel in ("people/index.html", "zh/people/index.html"):
         ppl_doc = pages.get((root / ppl_rel).resolve())
         if ppl_doc:
@@ -486,11 +609,22 @@ def main() -> None:
         raise SystemExit(1)
 
     total_bytes = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
-    en_count = sum(1 for p in pages if p.relative_to(root).as_posix() not in {"404.html", "zh/404.html"} and not p.relative_to(root).as_posix().startswith("zh/"))
-    zh_count = sum(1 for p in pages if p.relative_to(root).as_posix() != "zh/404.html" and p.relative_to(root).as_posix().startswith("zh/"))
+    en_count = sum(
+        1
+        for p in pages
+        if p.relative_to(root).as_posix() not in {"404.html", "zh/404.html"}
+        and not p.relative_to(root).as_posix().startswith("zh/")
+    )
+    zh_count = sum(
+        1
+        for p in pages
+        if p.relative_to(root).as_posix() != "zh/404.html"
+        and p.relative_to(root).as_posix().startswith("zh/")
+    )
     print(
         f"PASS: {len(pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html + zh/404.html); "
-        "pure #000/#fff CSS, 6-node SVG geometry, optical favicons, canonical/hreflang, JSON-LD, local links & sitemap all valid."
+        "Warm Paper & Etched Teal (#FAFAF7/#00675B) tokens, self-hosted Inter & Fraunces fonts, 3D octahedron marks, "
+        "3-scale hero, news dialogs & Featured Research spotlight, canonical/hreflang, JSON-LD, local links & sitemap all valid."
     )
     print(f"Static output size: {total_bytes:,} bytes.")
 

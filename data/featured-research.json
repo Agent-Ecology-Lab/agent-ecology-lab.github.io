@@ -1,0 +1,78 @@
+{
+  "issueId": "2026-12-glee-ai-advice",
+  "publish": true,
+  "isExample": false,
+  "topic": "GLEE",
+  "projectSlug": "glee-economic-games",
+  "customUrl": null,
+  "publicationId": "hou2027task",
+  "figureTemplate": "templates/featured/glee-loyalty-dots.svg",
+  "en": {
+    "eyebrow": "Featured research",
+    "headingPrefix": "Who gained from ",
+    "headingEmphasis": "AI advice",
+    "headingSuffix": " at the bargaining table?",
+    "headingBreakBeforeEmphasis": false,
+    "summary": "In 10,881 randomized negotiations, agents with AI advice earned less for the people they represented. Their counterparts earned more. We found no statistically significant change in deal rates or total surplus.",
+    "figureAria": "Change in payoff as a share of private valuation. Principal, minus 1.93 percentage points. Counterpart, plus 1.70 percentage points.",
+    "figureLabels": {
+      "leftLabel": "Principal",
+      "leftValue": "−1.93",
+      "rightLabel": "Counterpart",
+      "rightValue": "+1.70"
+    },
+    "figcaptionLines": [
+      "Change in payoff as a share of private valuation",
+      "Percentage points · 0.01 per dot"
+    ],
+    "noteClosedLabel": "Inside the experiment",
+    "noteOpenLabel": "Hide details",
+    "mechanismHeading": "What changed in the offers?",
+    "mechanismParagraphs": [
+      "We randomly assigned the negotiating agent to work with or without a language model adviser. We measured each party’s payoff as a share of its private valuation.",
+      "The model made 32.1% of its offers at the principal’s reservation price, the least favorable price the principal would accept. Some counteroffers came in the final round, when the other party could no longer accept them."
+    ],
+    "paperHeading": "About the paper",
+    "paperTitle": "Task Success Can Mask Agent Loyalty Failures: Evidence from Surplus Redistribution in LLM Negotiation",
+    "paperAuthors": "Guangyu Hou, Shuo Yang, Khanh Chi Giang, Yijian Mei",
+    "paperVenueLines": [
+      "AAAI 2027 Workshop on Loyal Agents",
+      "Accepted for a contributed talk"
+    ],
+    "ctaLabel": "View the GLEE project"
+  },
+  "zh": {
+    "eyebrow": "研究特写",
+    "headingPrefix": "当一方有了 AI 顾问，",
+    "headingEmphasis": "谁从谈判中获益？",
+    "headingSuffix": "",
+    "headingBreakBeforeEmphasis": true,
+    "summary": "在 10,881 场随机对照谈判中，配备了 AI 顾问的智能体为委托人争取到的收益更少，谈判对手的收益反而更高。成交率和双方总剩余的变化均未达到统计显著水平。",
+    "figureAria": "启用大语言模型顾问后，按私人估值折算的委托人收益下降 1.93 个百分点，对手收益上升 1.70 个百分点。",
+    "figureLabels": {
+      "leftLabel": "委托人",
+      "leftValue": "−1.93",
+      "rightLabel": "谈判对手",
+      "rightValue": "+1.70"
+    },
+    "figcaptionLines": [
+      "收益占私人估值的比例变化，每个点代表 0.01 个百分点。"
+    ],
+    "noteClosedLabel": "查看实验细节",
+    "noteOpenLabel": "收起实验细节",
+    "mechanismHeading": "报价发生了什么变化？",
+    "mechanismParagraphs": [
+      "我们逐场随机决定是否启用大语言模型顾问，再比较两组中双方收益占各自私人估值的比例。",
+      "模型给出的报价中，32.1% 恰好落在委托人的保留价格，也就是委托人能接受的最差价格。还有一些还价直到最后一轮才提出，此时对方已经没有机会接受。"
+    ],
+    "paperHeading": "论文信息",
+    "paperTitle": "Task Success Can Mask Agent Loyalty Failures: Evidence from Surplus Redistribution in LLM Negotiation",
+    "paperAuthors": "Guangyu Hou, Shuo Yang, Khanh Chi Giang, Yijian Mei",
+    "paperVenueLines": [
+      "AAAI 2027 Workshop on Loyal Agents",
+      "已录用为口头报告"
+    ],
+    "ctaLabel": "查看 GLEE 项目"
+  },
+  "archive": []
+}

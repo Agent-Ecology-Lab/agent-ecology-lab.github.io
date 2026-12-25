@@ -3,7 +3,8 @@
 
 Reads structured JSON data from data/*.json, validates public publishing, directory groups,
 and example-isolation contracts, pre-renders semantic bilingual HTML (English root + /zh/
-Chinese counterpart), and emits dist/ ready for GitHub Pages.
+Chinese counterpart) in the Warm Paper & Etched Teal design system, and emits dist/ ready
+for GitHub Pages.
 """
 
 from __future__ import annotations
@@ -22,17 +23,87 @@ from urllib.parse import quote, urlparse
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 SOURCE_DIR = ROOT / "source"
-MAIN_PAGES = ("home", "research", "projects", "people", "publications", "contact")
+MAIN_PAGES = ("home", "research", "projects", "people", "publications", "contact", "logo")
 LANGUAGES = ("en", "zh")
 MARKER = ".ael-generated"
 PUBLIC_SCOPES = {"lab-work", "member-prior-work"}
 PUB_TYPES = {"preprint", "conference", "workshop", "journal"}
 PERSON_GROUPS = ("member", "collaborator", "advisor", "alumnus")
+NEWS_ICONS = {"anthropic", "microsoft", "deepmind", "google"}
 GROUP_ANCHORS = {
     "member": "members",
     "collaborator": "collaborators",
     "advisor": "advisors",
     "alumnus": "alumni",
+}
+
+BOOK_SVG = (
+    '<svg class="icon book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 6C9 4 6 3.5 2 4.6v14c3.4-1.1 7-.7 10 1.4 3-2.1 6.6-2.5 10-1.4v-14C18 3.5 15 4 12 6Zm0 0v14"/>'
+    "</svg>"
+)
+
+PERSPECTIVE_ICONS = {
+    "single": '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.4"/></svg>',
+    "multiple": (
+        '<svg viewBox="0 0 20 20" aria-hidden="true">'
+        '<path d="M10 4 3.5 15h13z" stroke="currentColor" stroke-width="1.2" fill="none"/>'
+        '<circle cx="10" cy="4" r="3"/><circle cx="3.5" cy="15" r="3"/><circle cx="16.5" cy="15" r="3"/>'
+        "</svg>"
+    ),
+    "system": (
+        '<svg viewBox="0 0 20 20" aria-hidden="true">'
+        '<path d="M10 2 17 6v8l-7 4-7-4V6Z" stroke="currentColor" stroke-width="1.4" fill="none"/>'
+        '<circle cx="10" cy="2.25" r="2.15" transform="rotate(0 10 10)"/>'
+        '<circle cx="10" cy="2.25" r="1.55" transform="rotate(60 10 10)"/>'
+        '<circle cx="10" cy="2.25" r="2.15" transform="rotate(120 10 10)"/>'
+        '<circle cx="10" cy="2.25" r="1.55" transform="rotate(180 10 10)"/>'
+        '<circle cx="10" cy="2.25" r="2.15" transform="rotate(240 10 10)"/>'
+        '<circle cx="10" cy="2.25" r="1.55" transform="rotate(300 10 10)"/>'
+        "</svg>"
+    ),
+}
+
+LAB_SOURCE_ICONS = {
+    "anthropic": (
+        '<svg class="icon anthropic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+        '<g fill="#1d1d1b" stroke="none">'
+        '<path fill-rule="evenodd" d="M0 20 6.3 4H10l6.4 16h-3.7l-1.3-3.4H4.95L3.65 20H0ZM6.05 13.6h4.2L8.16 8Z"/>'
+        '<path d="M13 4h3.7L23 20h-3.71Z"/>'
+        "</g></svg>"
+    ),
+    "microsoft": (
+        '<svg class="icon microsoft" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+        '<g stroke="none">'
+        '<path fill="#f35325" d="M1 1h10.4v10.4H1z"/>'
+        '<path fill="#81bc06" d="M12.6 1H23v10.4H12.6z"/>'
+        '<path fill="#05a6f0" d="M1 12.6h10.4V23H1z"/>'
+        '<path fill="#ffba08" d="M12.6 12.6H23V23H12.6z"/>'
+        "</g></svg>"
+    ),
+    "deepmind": (
+        '<svg class="icon deepmind" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+        '<g stroke="none">'
+        '<circle cx="12" cy="12" r="11.5" fill="#1d6be9"/>'
+        '<path fill="#4b9cfb" d="M1.5 16.6C-1 8.6 6.8 4.1 12.2 7a5.3 5.3 0 0 1 3.1 4.8c0 2.8-2.9 5.3-6.2 3.5-4.1-2.3-1.9-6.8 1.2-7.2C3.8 8 2.2 12.6 1.5 16.6Z"/>'
+        '<path d="M22.7 7.6C21.6 2.5 13.2-1.9 7 4.1 2.5 8.5 5.1 18.6 12.6 18.2c3.9-.2 6.8-3.4 6.4-7.3-.3-2.8-2.3-5.1-5.3-5.6 5.5 2.4 3.9 10.8-1.7 10.7a4.4 4.4 0 0 1-4.3-4.4C7.7 4.3 18 1 22.7 7.6" fill="#94c7ff"/>'
+        '<circle fill="white" cx="12" cy="12" r="3.7"/>'
+        "</g></svg>"
+    ),
+    "google": (
+        '<svg class="icon google" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+        '<g stroke="none">'
+        '<path fill="#4285F4" d="M23.5 12.25c0-.78-.07-1.53-.2-2.25H12v4.5h6.44a5.54 5.54 0 0 1-2.38 3.63v3h3.85c2.26-2.08 3.59-5.16 3.59-8.88Z"/>'
+        '<path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.92l-3.85-3c-3.86 2.47-9.23 1-10.85-3.74h-4v3.06A12 12 0 0 0 12 24Z"/>'
+        '<path fill="#FBBC05" d="M5.25 14.34a7.4 7.4 0 0 1 0-4.68V6.6H1.26a12 12 0 0 0 0 10.8Z"/>'
+        '<path fill="#EA4335" d="M12 4.7c1.77 0 3.37.61 4.62 1.8L20.1 3A11.58 11.58 0 0 0 12 0 12 12 0 0 0 1.26 6.6l4 3.06A7.1 7.1 0 0 1 12 4.7Z"/>'
+        "</g></svg>"
+    ),
 }
 
 
@@ -151,6 +222,8 @@ def validate_data(
     people: list[dict],
     projects: list[dict],
     publications: list[dict],
+    news: list[dict],
+    featured_research: dict,
 ) -> list[str]:
     warnings: list[str] = []
     if site.get("name") != "Agent Ecology Lab":
@@ -171,6 +244,12 @@ def validate_data(
     if site.get("links", {}).get("email") != site.get("email"):
         raise ValueError("site.links.email must match site.email")
 
+    assistant_cfg = site.get("agentAssistant")
+    if not isinstance(assistant_cfg, dict):
+        raise ValueError("site.agentAssistant must be a configured object")
+    require_web_url(assistant_cfg.get("chatUrl"), "site.agentAssistant.chatUrl")
+    require_web_url(assistant_cfg.get("contactUrl"), "site.agentAssistant.contactUrl")
+
     if site.get("socialImage"):
         img = (SOURCE_DIR / site["socialImage"]).resolve()
         if not img.is_relative_to((SOURCE_DIR / "assets").resolve()) or not img.is_file():
@@ -183,8 +262,10 @@ def validate_data(
         raise ValueError("site.seo must be an object when present")
     parse_google_verification_tokens(seo_cfg.get("googleSiteVerification"))
     en_home_seo = ((site.get("i18n") or {}).get("en") or {}).get("seo", {}).get("pages", {}).get("home", {})
-    if en_home_seo.get("title") != "Agent Ecology Lab | AI Agent Research":
-        raise ValueError("site.i18n.en.seo.pages.home.title must be 'Agent Ecology Lab | AI Agent Research'")
+    if en_home_seo.get("title") != "Agent Ecology Lab | What emerges when AI agents share a world?":
+        raise ValueError(
+            "site.i18n.en.seo.pages.home.title must be 'Agent Ecology Lab | What emerges when AI agents share a world?'"
+        )
 
     if not isinstance(research, list) or len(research) < 1:
         raise ValueError("research.json must be a non-empty array")
@@ -299,6 +380,93 @@ def validate_data(
             for res_idx, res in enumerate(proj.get("resources") or []):
                 require_web_url(res.get("url"), f"{ctx}.resources[{res_idx}].url")
 
+    news_ids: set[str] = set()
+    for idx, story in enumerate(news):
+        ctx = f"news[{idx}]"
+        pub = require_bool(story, "publish", ctx)
+        ex = require_bool(story, "isExample", ctx)
+        if ex:
+            raise ValueError(f"{ctx}: example news stories are forbidden in production data/news.json")
+        sid = story.get("id", "")
+        if not isinstance(sid, str) or not re.fullmatch(r"s[0-9]+", sid) or sid in news_ids:
+            raise ValueError(f"{ctx}.id: expected unique story id like 's0'")
+        news_ids.add(sid)
+        if pub:
+            require_bool(story, "featured", ctx)
+            if story.get("icon") not in NEWS_ICONS:
+                raise ValueError(f"{ctx}.icon: must be one of {sorted(NEWS_ICONS)}")
+            require_web_url(story.get("url"), f"{ctx}.url")
+            if story.get("relatedProjectSlug") not in project_slugs:
+                raise ValueError(f"{ctx}.relatedProjectSlug: unknown project slug {story.get('relatedProjectSlug')!r}")
+            for field in ("source", "datetime", "dateLabel", "studyTitle", "title", "excerpt", "labQuestion"):
+                if not isinstance(story.get(field), str) or not story[field].strip():
+                    raise ValueError(f"{ctx}.{field}: required non-empty string")
+
+    fr_pub = require_bool(featured_research, "publish", "featuredResearch")
+    fr_ex = require_bool(featured_research, "isExample", "featuredResearch")
+    if fr_ex:
+        raise ValueError("featuredResearch: example record is forbidden in production data/featured-research.json")
+    if "archive" in featured_research and not isinstance(featured_research["archive"], list):
+        raise ValueError("featuredResearch.archive: must be an array when present")
+    if fr_pub:
+        issue_id = featured_research.get("issueId", "")
+        if not isinstance(issue_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", issue_id):
+            raise ValueError("featuredResearch.issueId: invalid slug")
+        topic = featured_research.get("topic", "")
+        if not isinstance(topic, str) or not topic.strip():
+            raise ValueError("featuredResearch.topic: required non-empty string")
+        fig_rel = featured_research.get("figureTemplate", "")
+        if not isinstance(fig_rel, str) or not fig_rel.strip():
+            raise ValueError("featuredResearch.figureTemplate: required non-empty relative SVG template path")
+        fig_path = (SOURCE_DIR / fig_rel).resolve()
+        if not fig_path.is_relative_to(SOURCE_DIR.resolve()) or not fig_path.is_file() or fig_path.suffix.lower() != ".svg":
+            raise ValueError(f"featuredResearch.figureTemplate does not point to an SVG under source/: {fig_rel}")
+        fr_slug = featured_research.get("projectSlug")
+        fr_url = featured_research.get("customUrl")
+        if fr_url is not None:
+            require_web_url(fr_url, "featuredResearch.customUrl")
+        elif not isinstance(fr_slug, str) or fr_slug not in project_slugs:
+            raise ValueError(
+                f"featuredResearch.projectSlug must match a known project slug or customUrl must be set (got {fr_slug!r})"
+            )
+        fr_pub_id = featured_research.get("publicationId")
+        if fr_pub_id is not None and fr_pub_id not in pub_ids:
+            raise ValueError(f"featuredResearch.publicationId references unknown publication {fr_pub_id!r}")
+        for lk in LANGUAGES:
+            lctx = f"featuredResearch.{lk}"
+            lsec = featured_research.get(lk)
+            if not isinstance(lsec, dict):
+                raise ValueError(f"{lctx}: required language object")
+            require_bool(lsec, "headingBreakBeforeEmphasis", lctx)
+            for req_field in (
+                "eyebrow",
+                "headingEmphasis",
+                "summary",
+                "figureAria",
+                "noteClosedLabel",
+                "noteOpenLabel",
+                "mechanismHeading",
+                "paperHeading",
+                "paperTitle",
+                "paperAuthors",
+                "ctaLabel",
+            ):
+                if not isinstance(lsec.get(req_field), str) or not lsec[req_field].strip():
+                    raise ValueError(f"{lctx}.{req_field}: required non-empty string")
+            for opt_str in ("headingPrefix", "headingSuffix"):
+                if not isinstance(lsec.get(opt_str, ""), str):
+                    raise ValueError(f"{lctx}.{opt_str}: must be a string")
+            for list_field in ("figcaptionLines", "mechanismParagraphs", "paperVenueLines"):
+                arr = lsec.get(list_field)
+                if not isinstance(arr, list) or not arr or not all(isinstance(x, str) and x.strip() for x in arr):
+                    raise ValueError(f"{lctx}.{list_field}: required non-empty array of non-empty strings")
+            fig_labels = lsec.get("figureLabels")
+            if fig_labels is not None:
+                if not isinstance(fig_labels, dict) or not all(
+                    isinstance(k, str) and isinstance(v, str) for k, v in fig_labels.items()
+                ):
+                    raise ValueError(f"{lctx}.figureLabels: must be an object mapping placeholder names to strings")
+
     schema_path = DATA_DIR / "content.schema.json"
     if schema_path.is_file():
         try:
@@ -368,13 +536,16 @@ class SiteBuilder:
         people: list[dict],
         projects: list[dict],
         publications: list[dict],
+        news: list[dict],
+        featured_research: dict,
     ) -> None:
         self.site = site
+        self.featured_research = featured_research
         self.base = normalize_base(site.get("basePath", ""))
         self.origin = site["siteOrigin"].rstrip("/")
         self.template = Template((SOURCE_DIR / "templates/base.html").read_text(encoding="utf-8"))
-        self.hero_network_template = Template(
-            (SOURCE_DIR / "templates/agent-network.fragment.html").read_text(encoding="utf-8")
+        self.ecology_template = Template(
+            (SOURCE_DIR / "templates/home-ecology.fragment.html").read_text(encoding="utf-8")
         )
         self.research = sorted(
             [r for r in research if r.get("publish") is True and r.get("isExample") is False],
@@ -386,6 +557,7 @@ class SiteBuilder:
             [p for p in publications if p.get("publish") is True and p.get("isExample") is False],
             key=lambda item: (-(item.get("year") or 0), item.get("title", "")),
         )
+        self.news = [n for n in news if n.get("publish") is True and n.get("isExample") is False]
         self.theme_by_id = {t["id"]: t for t in self.research}
         self.person_by_id = {p["id"]: p for p in self.people}
         self.project_by_id = {p["id"]: p for p in self.projects}
@@ -432,7 +604,7 @@ class SiteBuilder:
     def button_link(self, href: str, label: str, lang: str, secondary: bool = False, aria_label: str | None = None) -> str:
         external = bool(re.match(r"^https?://", href, re.IGNORECASE))
         arrow = "↗" if external else "→"
-        cls = "button button-secondary" if secondary else "button"
+        cls = "secondary" if secondary else "primary"
         attrs = f'class="{cls}" href="{esc(href)}"'
         if external:
             opens = self.copy(lang)["opensNewTab"]
@@ -441,12 +613,6 @@ class SiteBuilder:
         elif aria_label:
             attrs += f' aria-label="{esc(aria_label)}"'
         return f'<a {attrs}><span>{esc(label)}</span><span aria-hidden="true">{arrow}</span></a>'
-
-    def render_tag_list(self, values: list[str]) -> str:
-        if not values:
-            return ""
-        items = "".join(f"<li>{esc(v)}</li>" for v in values)
-        return f'<ul class="tag-list">{items}</ul>'
 
     def render_empty_state(
         self,
@@ -546,6 +712,7 @@ class SiteBuilder:
         links_obj = item.get("links") or {}
         id_attr = f' id="{esc(item["id"])}"' if include_id else ""
         status_meta = f"{status} · {scope_badge}"
+        title_lang_attr = ' lang="en"' if lang == "zh" else ""
 
         if compact:
             pub_anchor = f'{self.page_path(lang, "publications")}#{item["id"]}'
@@ -557,7 +724,7 @@ class SiteBuilder:
                 f'<div class="publication-topline">'
                 + (f'<span class="publication-venue">{esc(venue)}</span>' if venue else "")
                 + f'<span class="publication-status">{esc(status_meta)}</span></div>'
-                f"<{heading_tag}>{title_html}</{heading_tag}>"
+                f"<{heading_tag}{title_lang_attr}>{title_html}</{heading_tag}>"
                 + (f'<p class="publication-authors">{authors_html}</p>' if authors_html else "")
                 + "</div></article>"
             )
@@ -590,7 +757,11 @@ class SiteBuilder:
         for proj_id in item.get("projectIds") or []:
             proj = self.project_by_id.get(proj_id)
             if proj:
-                plabel = str(self.loc(proj, "navLabel", lang) or self.loc(proj, "shortTitle", lang) or self.loc(proj, "title", lang))
+                plabel = str(
+                    self.loc(proj, "navLabel", lang)
+                    or self.loc(proj, "shortTitle", lang)
+                    or self.loc(proj, "title", lang)
+                )
                 action_items.append(self.text_link(self.project_path(lang, proj["slug"]), plabel, lang))
         for theme_id in item.get("themeIds") or []:
             if theme_id in self.theme_by_id:
@@ -606,101 +777,245 @@ class SiteBuilder:
             f'<div class="publication-topline">'
             + (f'<span class="publication-venue">{esc(venue)}</span>' if venue else "")
             + f'<span class="publication-status">{esc(status_meta)}</span></div>'
-            f"<{heading_tag}>{title_html}</{heading_tag}>"
+            f"<{heading_tag}{title_lang_attr}>{title_html}</{heading_tag}>"
             + (f'<p class="publication-authors">{authors_html}</p>' if authors_html else "")
             + (f'<p class="publication-scope">{esc(scope_note)}</p>' if scope_note else "")
             + actions_html
             + "</div></article>"
         )
 
+    def render_home_dialogs(self, lang: str) -> str:
+        n_copy = self.copy(lang)["home"]["news"]
+        dialogs: list[str] = []
+        for idx, story in enumerate(self.news):
+            sid = story["id"]
+            title_id = f"story-title-{idx}"
+            icon_svg = LAB_SOURCE_ICONS[story["icon"]]
+            date_lbl = str(self.loc(story, "dateLabel", lang))
+            stitle = str(self.loc(story, "title", lang))
+            paras = self.loc(story, "paragraphs", lang) or []
+            paras_html = "".join(f"<p>{esc(p)}</p>" for p in paras)
+            lab_q = str(self.loc(story, "labQuestion", lang))
+            rel_slug = story["relatedProjectSlug"]
+            rel_lbl = str(self.loc(story, "relatedProjectLabel", lang))
+            rel_href = self.project_path(lang, rel_slug)
+            dialogs.append(
+                f'\n  <dialog id="{esc(sid)}" aria-labelledby="{esc(title_id)}">'
+                f'<div class="sheet">'
+                f'<button class="close" type="button" aria-label="{esc(n_copy["closeLabel"])}" autofocus>'
+                f'<svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+                f'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg>'
+                f"</button>"
+                f'<div class="info"><span>{icon_svg}{esc(story["source"])}</span>'
+                f'<time datetime="{esc(story["datetime"])}">{esc(date_lbl)}</time></div>'
+                f'<h2 id="{esc(title_id)}">{esc(stitle)}</h2>'
+                f"{paras_html}"
+                f'<div class="related">'
+                f'<strong>{esc(n_copy["labQuestionHeading"])}</strong>'
+                f"<h3>{esc(lab_q)}</h3>"
+                f'<a class="text-link" href="{esc(rel_href)}">{esc(rel_lbl)}</a>'
+                f"</div>"
+                f'<a class="source" href="{esc(story["url"])}" target="_blank" rel="noopener noreferrer">'
+                f"{BOOK_SVG}"
+                f'<span><b>{esc(n_copy["readOriginalLabel"])}</b><small lang="en">{esc(story["studyTitle"])}</small></span>'
+                f"</a>"
+                f"</div></dialog>"
+            )
+        return "".join(dialogs)
+
+    def render_featured_research(self, lang: str) -> str:
+        fr = self.featured_research
+        if fr.get("publish") is not True or fr.get("isExample") is True:
+            return ""
+        loc_fr = fr[lang]
+        html_lang = self.copy(lang)["htmlLang"]
+        raw_svg = (SOURCE_DIR / fr["figureTemplate"]).read_text(encoding="utf-8").strip()
+        subs: dict[str, str] = {"figure_aria": esc(loc_fr["figureAria"])}
+        for key, val in (loc_fr.get("figureLabels") or {}).items():
+            escaped_val = esc(val)
+            subs[key] = escaped_val
+            subs[re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", key).lower()] = escaped_val
+        figure_svg = Template(raw_svg).safe_substitute(subs)
+        unreplaced = re.findall(r"\$[A-Za-z_][A-Za-z0-9_]*", figure_svg)
+        if unreplaced:
+            raise ValueError(f"Unreplaced SVG template placeholders in {fr['figureTemplate']} ({lang}): {unreplaced}")
+
+        br_html = "<br>" if loc_fr.get("headingBreakBeforeEmphasis") else ""
+        heading_html = (
+            f'{esc(loc_fr.get("headingPrefix", ""))}{br_html}'
+            f'<em>{esc(loc_fr["headingEmphasis"])}</em>'
+            f'{esc(loc_fr.get("headingSuffix", ""))}'
+        )
+        figcaption_html = "<br>".join(esc(line) for line in loc_fr["figcaptionLines"])
+        mech_paras_html = "\n".join(f"      <p>{esc(p)}</p>" for p in loc_fr["mechanismParagraphs"])
+        venue_html = "<br>".join(esc(line) for line in loc_fr["paperVenueLines"])
+        paper_lang = str(fr.get("paperLang") or "en")
+
+        if fr.get("customUrl"):
+            cta_href = str(fr["customUrl"])
+            cta_ext = ' target="_blank" rel="noopener noreferrer"'
+        else:
+            cta_href = self.project_path(lang, fr["projectSlug"])
+            cta_ext = ""
+
+        return (
+            f'  <section id="research" class="ael-study" lang="{esc(html_lang)}" aria-labelledby="research-heading">\n'
+            f'    <div class="study-page">\n'
+            f'      <div class="study-grid">\n'
+            f'        <div class="study-copy">\n'
+            f'          <div class="study-eyebrow"><span>{esc(loc_fr["eyebrow"])}</span><i aria-hidden="true"></i><span>{esc(fr["topic"])}</span></div>\n'
+            f'          <h2 id="research-heading">{heading_html}</h2>\n'
+            f'          <p>{esc(loc_fr["summary"])}</p>\n'
+            f"        </div>\n"
+            f'        <figure class="study-figure">\n'
+            f"          {figure_svg}\n"
+            f"          <figcaption>{figcaption_html}</figcaption>\n"
+            f"        </figure>\n"
+            f"      </div>\n"
+            f'      <details class="study-note">\n'
+            f'        <summary><span class="note-closed">{esc(loc_fr["noteClosedLabel"])}</span><span class="note-open">{esc(loc_fr["noteOpenLabel"])}</span>'
+            f'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h16M10 2v16"/></svg></summary>\n'
+            f'        <div class="study-inside">\n'
+            f"          <div>\n"
+            f'            <h3>{esc(loc_fr["mechanismHeading"])}</h3>\n'
+            f"{mech_paras_html}\n"
+            f"          </div>\n"
+            f"          <div>\n"
+            f'            <h3>{esc(loc_fr["paperHeading"])}</h3>\n'
+            f'            <p><cite lang="{esc(paper_lang)}">{esc(loc_fr["paperTitle"])}</cite></p>\n'
+            f'            <p class="study-byline" lang="{esc(paper_lang)}">{esc(loc_fr["paperAuthors"])}</p>\n'
+            f'            <p class="study-byline">{venue_html}</p>\n'
+            f'            <a href="{esc(cta_href)}"{cta_ext}>{esc(loc_fr["ctaLabel"])} '
+            f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>\n'
+            f"          </div>\n"
+            f"        </div>\n"
+            f"      </details>\n"
+            f"    </div>\n"
+            f"  </section>\n"
+        )
+
     def render_home(self, lang: str) -> str:
         h = self.copy(lang)["home"]
-        headline_lines = " ".join(f"<span>{esc(line)}</span>" for line in h["headlineLines"])
-        headline = f'<span class="eyebrow">{esc(h["eyebrow"])}</span> {headline_lines}'
-        hero_actions = [self.text_link(self.page_path(lang, "research"), h["primaryCta"], lang)]
-        if self.projects:
-            hero_actions.append(self.text_link(self.page_path(lang, "projects"), h["projectsCta"], lang))
-        if self.people and h.get("peopleCta"):
-            hero_actions.append(self.text_link(self.page_path(lang, "people"), h["peopleCta"], lang))
-        hero_actions.append(self.text_link(self.site["githubUrl"], h["githubCta"], lang, css="text-link hero-github-link"))
+        asset_base = f"{self.base}/assets"
 
-        theme_cards = []
-        for idx, theme in enumerate(self.research, 1):
-            num = f"{idx:02d}"
-            title = str(self.loc(theme, "title", lang))
-            short_desc = str(self.loc(theme, "shortDescription", lang))
-            href = f'{self.page_path(lang, "research")}#{theme["id"]}'
-            theme_cards.append(
-                f'<article class="theme-card">'
-                f'<span class="theme-number">{esc(num)}</span>'
-                f'<h3><a href="{esc(href)}">{esc(title)}</a></h3>'
-                f"<p>{esc(short_desc)}</p>"
+        perspective_btns: list[str] = []
+        caption_blocks: list[str] = []
+        for p_item in h["perspectives"]:
+            v = p_item["view"]
+            pressed = "true" if v == "system" else "false"
+            perspective_btns.append(
+                f'<button type="button" aria-controls="agents level-text" aria-pressed="{pressed}" '
+                f'data-view="{esc(v)}" data-description="{esc(p_item["description"])}" title="{esc(p_item["title"])}">'
+                f'{PERSPECTIVE_ICONS[v]}{esc(p_item["label"])}</button>'
+            )
+            caption_blocks.append(
+                f'<div data-copy="{esc(v)}"><strong>{esc(p_item["captionTitle"])}</strong>'
+                f'<span>{esc(p_item["captionTopics"])}</span></div>'
+            )
+
+        ecology_svg = self.ecology_template.substitute(ecology_aria=esc(h["ecologyDefaultAria"]))
+
+        news_cfg = h["news"]
+        story_cards: list[str] = []
+        for story in self.news:
+            cls = "story" if story.get("featured") else "story extra"
+            icon_svg = LAB_SOURCE_ICONS[story["icon"]]
+            date_lbl = str(self.loc(story, "dateLabel", lang))
+            stitle = str(self.loc(story, "title", lang))
+            excerpt = str(self.loc(story, "excerpt", lang))
+            story_cards.append(
+                f'<article class="{cls}">'
+                f'<div class="info"><span>{icon_svg}{esc(story["source"])}</span>'
+                f'<time datetime="{esc(story["datetime"])}">{esc(date_lbl)}</time></div>'
+                f'<h3><a href="{esc(story["url"])}" data-modal="{esc(story["id"])}" aria-haspopup="dialog">{esc(stitle)}</a></h3>'
+                f"<p>{esc(excerpt)}</p>"
                 f"</article>"
             )
 
-        selected_projects_html = ""
-        if self.projects:
-            rows = "".join(
-                self.render_project_row(p, lang, index=idx, heading_tag="h3", compact=True)
-                for idx, p in enumerate(self.projects[:3], 1)
-            )
-            selected_projects_html = (
-                f'<section class="section" aria-labelledby="selected-projects-heading">'
-                f'<div class="section-header-row">'
-                f'<h2 class="section-heading" id="selected-projects-heading">{esc(h["selectedProjectsHeading"])}</h2>'
-                f'{self.text_link(self.page_path(lang, "projects"), h["allProjectsCta"], lang)}'
-                f"</div>"
-                f'<div class="project-grid">{rows}</div>'
-                f"</section>"
+        featured_research_html = self.render_featured_research(lang)
+
+        sp = h["selectedProjects"]
+        proj_entries: list[str] = []
+        for p_item in sp["items"]:
+            href = self.project_path(lang, p_item["slug"])
+            proj_entries.append(
+                f'<a class="entry project" href="{esc(href)}">'
+                f'<span class="key">{esc(p_item["key"])}</span>'
+                f'<div><h3>{esc(p_item["title"])}</h3><p>{esc(p_item["question"])}</p></div>'
+                f"</a>"
             )
 
-        recent_pubs_html = ""
-        if self.publications:
-            rows = "".join(
-                self.render_publication_row(p, lang, heading_tag="h3", compact=True, include_id=False)
-                for p in self.publications[:3]
+        pub_sec = h["publicationsSection"]
+        pub_entries: list[str] = []
+        for pub_cfg in pub_sec["items"]:
+            pub = self.pub_by_id.get(pub_cfg["id"])
+            if not pub:
+                continue
+            href = pub_cfg.get("href") or f'{self.page_path(lang, "publications")}#{pub["id"]}'
+            external = bool(re.match(r"^https?://", href, re.IGNORECASE))
+            ext_attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
+            authors_plain = ", ".join(
+                (a["name"] if isinstance(a, dict) else str(a)) for a in (pub.get("authors") or [])
             )
-            recent_pubs_html = (
-                f'<section class="section" aria-labelledby="recent-publications-heading">'
-                f'<div class="section-header-row">'
-                f'<h2 class="section-heading" id="recent-publications-heading">{esc(h["recentPublicationsHeading"])}</h2>'
-                f'{self.text_link(self.page_path(lang, "publications"), h["allPublicationsCta"], lang)}'
-                f"</div>"
-                f'<div class="publication-list">{rows}</div>'
-                f"</section>"
+            pub_entries.append(
+                f'<a class="entry paper" href="{esc(href)}"{ext_attrs}>'
+                f'<div class="key">{esc(pub_cfg["venueKey"])}<small>{esc(pub_cfg["venueNote"])}</small></div>'
+                f'<div><h3 lang="en">{esc(pub["title"])}</h3><p>{esc(authors_plain)}</p></div>'
+                f"</a>"
             )
-
-        hero_network_html = self.hero_network_template.substitute(
-            svg_title=esc(h["networkSvgTitle"]),
-            svg_desc=esc(h["networkSvgDesc"]),
-            label_pause=esc(h["networkPauseLabel"]),
-            label_play=esc(h["networkPlayLabel"]),
-            label_reduced=esc(h["networkReducedLabel"]),
-        )
 
         return (
-            f'    <section class="hero" aria-labelledby="home-heading">\n'
-            f'      <div class="hero-grid">\n'
-            f"        <div>\n"
-            f'          <h1 id="home-heading">{headline}</h1>\n'
-            f'          <p class="lead">{esc(h["lead"])}</p>\n'
-            f'          <div class="link-row">{"".join(hero_actions)}</div>\n'
-            f"        </div>\n"
-            f'        <figure class="hero-mark" aria-label="{esc(h["markFigureLabel"])}">\n'
-            f"{hero_network_html}\n"
-            f"        </figure>\n"
+            f'  <section class="hero" data-level="system" aria-labelledby="question">\n'
+            f'    <div class="wrap intro">\n'
+            f'      <div class="perspectives" hidden role="group" aria-label="{esc(h["perspectivesAria"])}">'
+            f'{"".join(perspective_btns)}</div>\n'
+            f'      <h1 id="question">{esc(h["headlinePrefix"])}<br><em>{esc(h["headlineEmphasis"])}</em></h1>\n'
+            f'      <p class="purpose">{esc(h["purpose"])}</p>\n'
+            f'      <div class="actions">'
+            f'<a class="primary" href="{esc(self.page_path(lang, "research"))}">{esc(h["primaryCta"])}</a>'
+            f'<a class="secondary" href="{esc(self.page_path(lang, "publications"))}">{BOOK_SVG}{esc(h["publicationsCta"])}</a>'
+            f"</div>\n"
+            f"    </div>\n"
+            f'    <figure class="research-view">\n'
+            f'      <div class="lab-scene" id="agents">\n'
+            f"{ecology_svg}\n"
+            f'        <canvas class="globe" width="480" height="480" aria-hidden="true"></canvas>\n'
+            f'        <button class="motion" type="button" hidden aria-label="{esc(h["pauseAllAria"])}" '
+            f'data-pause="{esc(h["pauseAllAria"])}" data-play="{esc(h["playAllAria"])}">'
+            f'<svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M6 4h2.5v12H6zM11.5 4H14v12h-2.5z"/><path class="play" d="M6 3 16 10 6 17Z"/></svg>'
+            f"</button>\n"
             f"      </div>\n"
-            f"    </section>\n"
-            f'    <section class="section" aria-labelledby="directions-heading">\n'
-            f'      <h2 class="section-heading" id="directions-heading">{esc(h["directionsHeading"])}</h2>\n'
-            f'      <div class="theme-grid" id="home-research">{"".join(theme_cards)}</div>\n'
-            f"    </section>\n"
-            f"{selected_projects_html}"
-            f"{recent_pubs_html}"
-            f'    <section class="collaboration-strip" aria-labelledby="collaboration-heading">\n'
-            f'      <h2 id="collaboration-heading">{esc(h["collabHeading"])}</h2>\n'
-            f'      {self.text_link(self.page_path(lang, "contact"), h["collabCta"], lang)}\n'
-            f"    </section>"
+            f'      <figcaption id="level-text" data-ael-clear aria-live="polite" aria-atomic="true">{"".join(caption_blocks)}</figcaption>\n'
+            f"    </figure>\n"
+            f'    <script src="{esc(asset_base)}/ael-particles.js" defer></script>\n'
+            f"  </section>\n"
+            f'  <section id="news" class="wrap section" aria-labelledby="news-heading">\n'
+            f'    <div class="section-head">\n'
+            f'      <h2 id="news-heading">{esc(news_cfg["heading"])}</h2>\n'
+            f'      <button id="more-news" type="button" aria-expanded="false" aria-controls="news-list" hidden>'
+            f'<span>{esc(news_cfg["viewAll"])}</span><span>{esc(news_cfg["showHighlights"])}</span>'
+            f'<svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>'
+            f"</button>\n"
+            f"    </div>\n"
+            f'    <div id="news-list" class="stories">{"".join(story_cards)}</div>\n'
+            f"  </section>\n"
+            f"{featured_research_html}"
+            f'  <section class="section wrap register" id="projects" aria-labelledby="selected-projects-heading">\n'
+            f'    <div class="section-head">\n'
+            f'      <h2 id="selected-projects-heading">{esc(sp["heading"])}</h2>\n'
+            f'      <a class="text-link" href="{esc(self.page_path(lang, "projects"))}">{esc(sp["allProjectsCta"])}</a>\n'
+            f"    </div>\n"
+            f'    {"".join(proj_entries)}\n'
+            f'    <a class="under" href="{esc(self.page_path(lang, "research"))}">{esc(sp["allDirectionsCta"])}</a>\n'
+            f"  </section>\n"
+            f'  <section class="section wrap register" id="publications" aria-labelledby="home-publications-heading">\n'
+            f'    <div class="section-head">\n'
+            f'      <h2 id="home-publications-heading">{esc(pub_sec["heading"])}</h2>\n'
+            f'      <a class="text-link" href="{esc(self.page_path(lang, "publications"))}">{esc(pub_sec["allPublicationsCta"])}</a>\n'
+            f"    </div>\n"
+            f'    {"".join(pub_entries)}\n'
+            f"  </section>"
         )
 
     def render_research(self, lang: str) -> str:
@@ -722,11 +1037,7 @@ class SiteBuilder:
 
             eyebrow_html = f'<p class="eyebrow">{esc(level_eyebrow)}</p>' if level_eyebrow else ""
             q_html = f'<p class="research-core-question">{esc(lead_q)}</p>' if lead_q else ""
-            kw_html = (
-                f'<p class="research-focus">{esc(" · ".join(keywords))}</p>'
-                if keywords
-                else ""
-            )
+            kw_html = f'<p class="research-focus">{esc(" · ".join(keywords))}</p>' if keywords else ""
 
             work_links: list[str] = []
             for pslug in theme.get("featuredProjectSlugs") or []:
@@ -738,7 +1049,9 @@ class SiteBuilder:
                 pub = self.pub_by_id.get(pub_id)
                 if pub:
                     venue_short = str(self.loc(pub, "venue", lang) or pub["title"]).split("·")[0].strip()
-                    work_links.append(self.text_link(f'{self.page_path(lang, "publications")}#{pub["id"]}', venue_short, lang))
+                    work_links.append(
+                        self.text_link(f'{self.page_path(lang, "publications")}#{pub["id"]}', venue_short, lang)
+                    )
             linked_projects = [p for p in self.projects if tid in (p.get("themeIds") or [])]
             if len(linked_projects) > 1:
                 rel_href = f'{self.page_path(lang, "projects")}?theme={quote(tid)}'
@@ -765,9 +1078,11 @@ class SiteBuilder:
         if self.people and r.get("peopleCta"):
             hub_links.append(self.text_link(self.page_path(lang, "people"), r["peopleCta"], lang))
         hub_links_html = f'<div class="link-row end-note-links">{"".join(hub_links)}</div>' if hub_links else ""
+        kicker_html = f'      <div class="kicker">{esc(r["kicker"])}</div>\n' if r.get("kicker") else ""
 
         return (
             f'    <section class="page-heading">\n'
+            f"{kicker_html}"
             f'      <h1>{esc(r["title"])}</h1>\n'
             f'      <p class="lead">{esc(r["lead"])}</p>\n'
             f'      <ul class="section-jumps" aria-label="{esc(r["jumpsAria"])}">{jumps}</ul>\n'
@@ -820,8 +1135,10 @@ class SiteBuilder:
             if self.projects
             else ""
         )
+        kicker_html = f'      <div class="kicker">{esc(p["kicker"])}</div>\n' if p.get("kicker") else ""
         return (
             f'    <section class="page-heading">\n'
+            f"{kicker_html}"
             f'      <div class="page-title-row">\n'
             f'        <h1>{esc(p["title"])}</h1>\n'
             f"        {search_toggle_html}\n"
@@ -870,7 +1187,9 @@ class SiteBuilder:
             else:
                 paras = [para.strip() for para in str(value).split("\n\n") if para.strip()]
                 inner = "".join(f"<p>{esc(para)}</p>" for para in paras)
-            body_sections.append(f'<section class="detail-section" id="{esc(full_id)}"><h2>{esc(heading)}</h2>{inner}</section>')
+            body_sections.append(
+                f'<section class="detail-section" id="{esc(full_id)}"><h2>{esc(heading)}</h2>{inner}</section>'
+            )
 
         add_section("overview", d["overview"], self.loc(proj, "overview", lang))
         add_section("findings", d["findings"], self.loc(proj, "findings", lang))
@@ -878,11 +1197,15 @@ class SiteBuilder:
         add_section("approach", d["approach"], self.loc(proj, "approach", lang))
         add_section("limitations", d["limitations"], self.loc(proj, "limitations", lang))
 
-        linked_themes = [self.theme_by_id[tid] for tid in dict.fromkeys(proj.get("themeIds") or []) if tid in self.theme_by_id]
+        linked_themes = [
+            self.theme_by_id[tid] for tid in dict.fromkeys(proj.get("themeIds") or []) if tid in self.theme_by_id
+        ]
         if linked_themes and d.get("themes"):
             toc_items.append(f'<li><a href="#detail-themes">{esc(d["themes"])}</a></li>')
             tlinks = "".join(
-                self.text_link(f'{self.page_path(lang, "research")}#{theme["id"]}', str(self.loc(theme, "title", lang)), lang)
+                self.text_link(
+                    f'{self.page_path(lang, "research")}#{theme["id"]}', str(self.loc(theme, "title", lang)), lang
+                )
                 for theme in linked_themes
             )
             body_sections.append(
@@ -896,7 +1219,8 @@ class SiteBuilder:
             rlinks = "".join(
                 self.text_link(
                     res["url"],
-                    (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label")) or pretty_label(res.get("type", "Resource"), lang),
+                    (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label"))
+                    or pretty_label(res.get("type", "Resource"), lang),
                     lang,
                 )
                 for res in resources
@@ -906,7 +1230,9 @@ class SiteBuilder:
                 f'<div class="link-row">{rlinks}</div></section>'
             )
 
-        linked_people = [self.person_by_id[pid] for pid in dict.fromkeys(proj.get("peopleIds") or []) if pid in self.person_by_id]
+        linked_people = [
+            self.person_by_id[pid] for pid in dict.fromkeys(proj.get("peopleIds") or []) if pid in self.person_by_id
+        ]
         linked_members = [p for p in linked_people if p.get("group") in {"member", "alumnus"}]
         linked_collabs = [p for p in linked_people if p.get("group") in {"collaborator", "advisor"}]
         if linked_members:
@@ -946,7 +1272,8 @@ class SiteBuilder:
         hero_links = [
             self.button_link(
                 res["url"],
-                (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label")) or pretty_label(res.get("type", "Resource"), lang),
+                (res.get("labelZh") if lang == "zh" and res.get("labelZh") else res.get("label"))
+                or pretty_label(res.get("type", "Resource"), lang),
                 lang,
                 secondary=(i > 0),
             )
@@ -982,9 +1309,7 @@ class SiteBuilder:
         )
         raw_role = str(person.get("role") or "").strip()
         loc_role = str(self.loc(person, "role", lang) or "").strip()
-        show_role = raw_role == "Founder" or (
-            gkey == "member" and raw_role not in {"", "Team Member", "Member"}
-        )
+        show_role = raw_role == "Founder" or (gkey == "member" and raw_role not in {"", "Team Member", "Member"})
         role_html = f' <span class="person-role">{esc(loc_role)}</span>' if (show_role and loc_role) else ""
 
         aff_full = str(self.loc(person, "affiliation", lang) or "").strip()
@@ -1001,7 +1326,10 @@ class SiteBuilder:
                 f"</details>"
             )
         elif aff_short:
-            edu_html = f'<p class="directory-affiliation"><span class="visually-hidden">{esc(c["educationLabel"])}: </span>{esc(aff_short)}</p>'
+            edu_html = (
+                f'<p class="directory-affiliation"><span class="visually-hidden">{esc(c["educationLabel"])}: </span>'
+                f"{esc(aff_short)}</p>"
+            )
         else:
             edu_html = ""
 
@@ -1028,24 +1356,32 @@ class SiteBuilder:
         gmeta = c["groups"][gkey]
         position = str(self.loc(person, "position", lang) or "").strip()
         if position:
-            bg_parts = [
-                f'<span class="bg-segment">{esc(seg.strip())}</span>'
-                for seg in position.split("·")
-                if seg.strip()
-            ]
+            bg_parts = [f'<span class="bg-segment">{esc(seg.strip())}</span>' for seg in position.split("·") if seg.strip()]
             bg_body = " · ".join(bg_parts)
-            bg_html = f'<div class="directory-background"><span class="visually-hidden">{esc(gmeta["colBg"])}: </span>{bg_body}</div>'
+            bg_html = (
+                f'<div class="directory-background"><span class="visually-hidden">{esc(gmeta["colBg"])}: </span>'
+                f"{bg_body}</div>"
+            )
         else:
             bg_html = ""
 
         rec_links = self.directory_links.get(person["id"], {"projects": [], "papers": []})
         work_anchors: list[str] = []
-        active_projects = [
-            proj for proj in rec_links["projects"]
-            if str(proj.get("status") or "").lower() not in {"completed", "archived"}
-        ] if gkey == "member" else rec_links["projects"]
+        active_projects = (
+            [
+                proj
+                for proj in rec_links["projects"]
+                if str(proj.get("status") or "").lower() not in {"completed", "archived"}
+            ]
+            if gkey == "member"
+            else rec_links["projects"]
+        )
         for proj in active_projects:
-            plabel = str(self.loc(proj, "navLabel", lang) or self.loc(proj, "shortTitle", lang) or self.loc(proj, "title", lang))
+            plabel = str(
+                self.loc(proj, "navLabel", lang)
+                or self.loc(proj, "shortTitle", lang)
+                or self.loc(proj, "title", lang)
+            )
             work_anchors.append(self.text_link(self.project_path(lang, proj["slug"]), plabel, lang))
         for paper in rec_links["papers"]:
             yr = str(paper.get("year") or "")
@@ -1069,7 +1405,10 @@ class SiteBuilder:
                     f'<details class="work-more"><summary>+{len(work_anchors) - 3} {esc(c["moreWorkLabel"])}</summary>'
                     f'<div class="work-more-list">{extra_work}</div></details>'
                 )
-            work_html = f'<div class="directory-work"><span class="visually-hidden">{esc(gmeta["colWork"])}: </span>{inner_work}</div>'
+            work_html = (
+                f'<div class="directory-work"><span class="visually-hidden">{esc(gmeta["colWork"])}: </span>'
+                f"{inner_work}</div>"
+            )
 
         ext_links: list[str] = []
         link_order = ("website", "openreview", "scholar", "github", "orcid")
@@ -1080,14 +1419,16 @@ class SiteBuilder:
             if url:
                 ext_links.append(self.text_link(url, pretty_label(key, lang), lang))
         links_html = (
-            f'<div class="directory-links"><span class="visually-hidden">{esc(c["profilesLabel"])}: </span>{"".join(ext_links)}</div>'
+            f'<div class="directory-links"><span class="visually-hidden">{esc(c["profilesLabel"])}: </span>'
+            f'{"".join(ext_links)}</div>'
             if ext_links
             else ""
         )
 
+        name_lang = ' lang="en"' if lang == "zh" else ""
         return (
             f'<article class="directory-row" id="{esc(person["id"])}">'
-            f'<div class="directory-identity">{portrait_html}<div><h3>{esc(display_name)}{role_html}</h3>{edu_html}</div></div>'
+            f'<div class="directory-identity">{portrait_html}<div><h3{name_lang}>{esc(display_name)}{role_html}</h3>{edu_html}</div></div>'
             f"{bg_html}{work_html}{links_html}"
             f"</article>"
         )
@@ -1106,11 +1447,13 @@ class SiteBuilder:
                 jitems.append(
                     f'<li><a href="#{esc(anchor)}">{esc(gmeta["jump"])}&nbsp;<span class="directory-count">{len(rows):02d}</span></a></li>'
                 )
-            jumps_html = f'<ul class="section-jumps directory-jumps" aria-label="{esc(c["jumpsAria"])}">{"".join(jitems)}</ul>\n'
+            jumps_html = (
+                f'<ul class="section-jumps directory-jumps" aria-label="{esc(c["jumpsAria"])}">{"".join(jitems)}</ul>\n'
+            )
 
         if not self.directory_groups:
             body_html = (
-                f'<div id="people-list">'
+                '<div id="people-list">'
                 + self.render_empty_state(
                     c["emptyTitle"],
                     c["emptyBody"],
@@ -1141,14 +1484,20 @@ class SiteBuilder:
                     f"{rows_html}"
                     f"</div></section>"
                 )
-            note_html = f'\n    <p class="content-note directory-note">{esc(c["affiliationNote"])}</p>' if c.get("affiliationNote") else ""
+            note_html = (
+                f'\n    <p class="content-note directory-note">{esc(c["affiliationNote"])}</p>'
+                if c.get("affiliationNote")
+                else ""
+            )
             explore_links = []
             if c.get("exploreResearchCta"):
                 explore_links.append(self.text_link(self.page_path(lang, "research"), c["exploreResearchCta"], lang))
             if self.projects and c.get("exploreProjectsCta"):
                 explore_links.append(self.text_link(self.page_path(lang, "projects"), c["exploreProjectsCta"], lang))
             if self.publications and c.get("explorePublicationsCta"):
-                explore_links.append(self.text_link(self.page_path(lang, "publications"), c["explorePublicationsCta"], lang))
+                explore_links.append(
+                    self.text_link(self.page_path(lang, "publications"), c["explorePublicationsCta"], lang)
+                )
             explore_html = f'\n    <div class="link-row">{"".join(explore_links)}</div>' if explore_links else ""
             body_html = f'<div id="people-list">{"".join(group_sections)}</div>{note_html}{explore_html}'
 
@@ -1160,8 +1509,10 @@ class SiteBuilder:
             if jumps_html
             else f'      <p class="lead">{esc(c["lead"])}</p>\n'
         )
+        kicker_html = f'      <div class="kicker">{esc(c["kicker"])}</div>\n' if c.get("kicker") else ""
         return (
             f'    <section class="page-heading">\n'
+            f"{kicker_html}"
             f'      <div class="page-title-row">\n'
             f'        <h1>{esc(c["title"])}</h1>\n'
             f"        {header_cta}\n"
@@ -1233,8 +1584,10 @@ class SiteBuilder:
         )
 
         filter_attr = " hidden" if single_type else ""
+        kicker_html = f'      <div class="kicker">{esc(c["kicker"])}</div>\n' if c.get("kicker") else ""
         return (
             f'    <section class="page-heading">\n'
+            f"{kicker_html}"
             f'      <div class="page-title-row">\n'
             f'        <h1>{esc(c["title"])}</h1>\n'
             f'        <p id="publication-count" class="results-count" role="status" aria-live="polite">{len(self.publications)} {esc(count_word)}</p>\n'
@@ -1259,21 +1612,31 @@ class SiteBuilder:
         }
         project_map_json = json.dumps(project_map, ensure_ascii=False)
 
+        agent_btn = (
+            f'<button class="primary contact-agent-btn" id="open-agent-assistant" type="button" '
+            f'data-modal="agent-assistant-dialog" aria-haspopup="dialog" aria-label="{esc(c["assistantButtonAria"])}">'
+            f'<svg class="icon agent-mark-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+            f'<circle cx="12" cy="3.6" r="2.5"/><circle cx="19.3" cy="7.8" r="1.75"/>'
+            f'<circle cx="19.3" cy="16.2" r="2.5"/><circle cx="12" cy="20.4" r="1.75"/>'
+            f'<circle cx="4.7" cy="16.2" r="2.5"/><circle cx="4.7" cy="7.8" r="1.75"/></svg>'
+            f'<span>{esc(c["assistantButton"])}</span><span aria-hidden="true">→</span></button>'
+        )
+
         if self.site.get("email"):
             mailto = "mailto:" + quote(self.site["email"], safe="@.+-")
             primary_action = (
                 f'<div class="contact-actions">'
-                f'{self.button_link(mailto, c["emailButton"], lang)}'
-                f'{self.text_link(self.site["githubUrl"], c["githubButton"], lang)}'
+                f"{agent_btn}"
+                f'{self.button_link(mailto, c["emailButton"], lang, secondary=True)}'
                 f"</div>"
                 f'<p class="contact-email-addr"><a href="{esc(mailto)}">{esc(self.site["email"])}</a></p>'
             )
         else:
             primary_action = (
                 f'<div class="contact-actions">'
-                f'{self.button_link(self.site["githubUrl"], c["githubButton"], lang, aria_label=c["githubButtonAria"])}'
+                f"{agent_btn}"
                 f"</div>"
-                f'<p class="contact-scope-note">{esc(c["githubScopeNote"])}</p>'
+                f'<p class="contact-scope-note">{esc(c["assistantScopeNote"])}</p>'
             )
 
         explore_items: list[str] = []
@@ -1288,9 +1651,11 @@ class SiteBuilder:
                 f'<li><a href="{esc(self.page_path(lang, "research") + "#" + t["id"])}">'
                 f'<span>{esc(self.loc(t, "title", lang))}</span><span aria-hidden="true">→</span></a></li>'
             )
+        kicker_html = f'      <div class="kicker">{esc(c["kicker"])}</div>\n' if c.get("kicker") else ""
 
         return (
             f'    <section class="page-heading">\n'
+            f"{kicker_html}"
             f'      <h1>{esc(c["title"])}</h1>\n'
             f"    </section>\n"
             f'    <div class="contact-grid">\n'
@@ -1307,6 +1672,185 @@ class SiteBuilder:
             f'        <ul class="contact-themes">{"".join(explore_items)}</ul>\n'
             f"      </section>\n"
             f"    </div>"
+        )
+
+    def render_contact_dialog(self, lang: str) -> str:
+        c = self.copy(lang)["contact"]
+        d = c["assistantDialog"]
+        acfg = self.site["agentAssistant"]
+        ui_json = json.dumps(d, ensure_ascii=False)
+        chips_html = "".join(
+            f'<button class="agent-chip" type="button" data-prompt="{esc(chip)}">{esc(chip)}</button>'
+            for chip in d["chips"]
+        )
+        return (
+            f'\n  <dialog id="agent-assistant-dialog" class="agent-dialog" aria-labelledby="agent-dialog-title" '
+            f'data-chat-url="{esc(acfg["chatUrl"])}" data-contact-url="{esc(acfg["contactUrl"])}" '
+            f'data-ui="{esc(ui_json)}">'
+            f'<div class="agent-sheet">'
+            f'<div class="agent-head">'
+            f'<div class="agent-identity">'
+            f'<span class="agent-badge-mark" aria-hidden="true">'
+            f'<svg viewBox="0 0 24 24" fill="none">'
+            f'<path d="M12 3.6 19.3 7.8v8.4L12 20.4 4.7 16.2V7.8Z" stroke="#00675B" stroke-opacity="0.26" stroke-width="1.2"/>'
+            f'<g fill="#00675B"><circle cx="12" cy="3.6" r="2.5"/><circle cx="19.3" cy="7.8" r="1.75"/>'
+            f'<circle cx="19.3" cy="16.2" r="2.5"/><circle cx="12" cy="20.4" r="1.75"/>'
+            f'<circle cx="4.7" cy="16.2" r="2.5"/><circle cx="4.7" cy="7.8" r="1.75"/></g></svg></span>'
+            f'<div><h2 id="agent-dialog-title">{esc(d["title"])}</h2>'
+            f'<p class="agent-subtitle">{esc(d["subtitle"])}</p></div>'
+            f"</div>"
+            f'<button class="close agent-close" type="button" aria-label="{esc(d["closeLabel"])}">'
+            f'<svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg>'
+            f"</button>"
+            f"</div>"
+            f'<div class="agent-log" id="agent-chat-log" role="log" aria-live="polite">'
+            f'<div class="agent-msg agent-msg-assistant">{esc(d["welcome"])}</div>'
+            f'<div class="agent-chips" id="agent-starter-chips">{chips_html}</div>'
+            f"</div>"
+            f'<div class="agent-toolbar">'
+            f'<button class="agent-card-trigger" id="agent-prepare-card" type="button">{esc(d["prepareCardAction"])}</button>'
+            f"</div>"
+            f'<form class="agent-composer" id="agent-chat-form">'
+            f'<textarea id="agent-chat-input" rows="1" maxlength="1000" '
+            f'placeholder="{esc(d["inputPlaceholder"])}" aria-label="{esc(d["inputAria"])}"></textarea>'
+            f'<button class="primary agent-send-btn" id="agent-chat-send" type="submit">{esc(d["sendLabel"])}</button>'
+            f"</form>"
+            f"</div></dialog>"
+        )
+
+    def render_lab_assistant_index(self) -> str:
+        lines: list[str] = [
+            "# Agent Ecology Lab — Assistant Knowledge Index",
+            "",
+            "Purpose: authoritative factual reference for the Agent Ecology Lab (AEL) Contact Agent Assistant.",
+            f"- Official site (English): {self.absolute(self.page_path('en', 'home'))}",
+            f"- Official site (Chinese): {self.absolute(self.page_path('zh', 'home'))}",
+            f"- GitHub organization: {self.site['githubUrl']}",
+            f"- Tagline: {self.site['tagline']}",
+            f"- Overview: {self.site['description']}",
+            "- Governance note: Agent Ecology Lab (AEL) is an independent, student-initiated interdisciplinary research group. Members' and collaborators' university affiliations are listed strictly for individual academic context and do not imply institutional endorsement.",
+            "",
+        ]
+        fr = self.featured_research
+        if fr.get("publish") is True and fr.get("isExample") is False:
+            en_fr = fr["en"]
+            heading_txt = f"{en_fr.get('headingPrefix', '')}{en_fr['headingEmphasis']}{en_fr.get('headingSuffix', '')}"
+            lines.extend(
+                [
+                    "## Featured Research Spotlight",
+                    f"- Topic: {fr['topic']} ({heading_txt})",
+                    f"- Summary: {en_fr['summary']}",
+                    *[f"- Detail: {p}" for p in en_fr["mechanismParagraphs"]],
+                    f"- Paper: {en_fr['paperTitle']} — {en_fr['paperAuthors']} ({' · '.join(en_fr['paperVenueLines'])})",
+                    "",
+                ]
+            )
+        lines.append("## Three Research Scales (Micro / Meso / Macro)")
+        for theme in self.research:
+            lines.append(
+                f"- {theme.get('levelEyebrow', theme['id'])} — {theme['title']} ({self.loc(theme, 'title', 'zh')}): "
+                f"{theme['description']} Keywords: {', '.join(theme.get('keywords') or [])}."
+            )
+        lines.extend(["", "## Research Projects"])
+        for proj in self.projects:
+            p_url = self.absolute(self.project_path("en", proj["slug"]))
+            findings = " ".join((proj.get("findings") or [])[:2])
+            lines.append(
+                f"- {proj.get('shortTitle') or proj['title']} ({self.loc(proj, 'shortTitle', 'zh') or self.loc(proj, 'title', 'zh')}) "
+                f"[{proj['status']}, {proj['scope']}]: {proj['summary']} {findings} URL: {p_url}"
+            )
+        lines.extend(["", "## Publications"])
+        for pub in self.publications:
+            authors = ", ".join((a["name"] if isinstance(a, dict) else str(a)) for a in (pub.get("authors") or []))
+            links_obj = pub.get("links") or {}
+            link_bits = ", ".join(f"{k}: {v}" for k, v in links_obj.items() if v)
+            lines.append(
+                f"- {authors} ({pub.get('year', '')}). \"{pub['title']}\". {pub.get('venue', '')} [{pub.get('status', '')}]. "
+                f"{pub.get('summary', '')} {link_bits}".strip()
+            )
+        lines.extend(["", "## People & Collaborators"])
+        for person in self.people:
+            p_links = ", ".join(f"{k}: {v}" for k, v in (person.get("links") or {}).items() if v)
+            lines.append(
+                f"- {person['name']} ({self.loc(person, 'name', 'zh')}) — {person.get('group', 'member')}: "
+                f"{person.get('role', '')}; {person.get('position', '')}; {person.get('affiliation', '')}. "
+                f"{person.get('bio', '')} {p_links}".strip()
+            )
+        lines.extend(
+            [
+                "",
+                "## Research Collaboration & Contact Protocol",
+                "- Visitors can discuss AI agents, agent planning, principal-agent loyalty, automated negotiation, multi-agent evaluation, or agent economies.",
+                "- To contact the lab or propose a collaboration, visitors leave their reply email address (required) and their research question, project interest, or message (plus optional name/affiliation) in this chat.",
+                "- Once a visitor provides a valid email address and message, the assistant prepares an interactive Email Preview Card for the visitor to review and confirm delivery to the team.",
+                "",
+            ]
+        )
+        return "\n".join(lines)
+
+    def render_logo(self, lang: str) -> str:
+        c = self.copy(lang)["logo"]
+        brand_base = f"{self.base}/assets/brand"
+        downloads = (
+            [
+                ("AEL-Octahedron.svg", "正视图 SVG"),
+                ("AEL-Oblique.svg", "斜视图 SVG"),
+                ("AEL-Wordmark.svg", "横排字标 SVG"),
+                ("AEL-Octahedron.png", "正视图 PNG"),
+                ("AEL-GitHub.png", "GitHub 头像"),
+            ]
+            if lang == "zh"
+            else [
+                ("AEL-Octahedron.svg", "Octahedron SVG"),
+                ("AEL-Oblique.svg", "Oblique SVG"),
+                ("AEL-Wordmark.svg", "Wordmark SVG"),
+                ("AEL-Octahedron.png", "Octahedron PNG"),
+                ("AEL-GitHub.png", "GitHub Avatar"),
+            ]
+        )
+        dl_links = "".join(
+            f'<a class="text-link" href="{esc(brand_base + "/" + fname)}"><span>{esc(label)}</span></a>'
+            for fname, label in downloads
+        )
+        return (
+            f'    <section class="logo-studio">\n'
+            f'      <div class="logo-studio-head">\n'
+            f"        <div>\n"
+            f'          <div class="kicker">{esc(c["kicker"])}</div>\n'
+            f'          <h1>{esc(c["title"])}</h1>\n'
+            f'          <p>{esc(c["lead"])}</p>\n'
+            f"        </div>\n"
+            f'        <button class="logo-export-btn" id="export" type="button" aria-label="{esc(c["exportAria"])}">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
+            f'<span>{esc(c["exportLabel"])}</span></button>\n'
+            f"      </div>\n"
+            f'      <canvas id="model" tabindex="0" role="img" aria-label="{esc(c["canvasAria"])}"></canvas>\n'
+            f'      <p class="logo-hint"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M12 2v20m-3-17 3-3 3 3M9 19l3 3 3-3M2 12h20m-17 3-3-3 3-3m14 6 3-3-3-3"/></svg>{esc(c["hint"])}</p>\n'
+            f'      <div class="logo-buttons" role="group" aria-label="{esc(c["groupAria"])}">\n'
+            f'        <button id="face" type="button" aria-pressed="false">'
+            f'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">'
+            f'<circle cx="12" cy="4" r="3"/><circle cx="19" cy="8" r="1.8"/><circle cx="19" cy="16" r="3"/>'
+            f'<circle cx="12" cy="20" r="1.8"/><circle cx="5" cy="16" r="3"/><circle cx="5" cy="8" r="1.8"/></svg>'
+            f'{esc(c["faceLabel"])}</button>\n'
+            f'        <button id="oblique" type="button" aria-pressed="true">'
+            f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'<path d="M3 8 15 2l6 14-13 6L3 8l6 5 6-11m6 14L9 13l-1 9" stroke-width="1.3"/>'
+            f'<g fill="currentColor" stroke="none"><circle cx="3" cy="8" r="1.9"/><circle cx="9" cy="13" r="2.5"/>'
+            f'<circle cx="15" cy="2" r="1.9"/><circle cx="21" cy="16" r="1.9"/><circle cx="8" cy="22" r="1.9"/>'
+            f'<circle cx="15" cy="11" r="1.3"/></g></svg>{esc(c["obliqueLabel"])}</button>\n'
+            f'        <button id="animate" type="button" data-play="{esc(c["playLabel"])}" '
+            f'data-pause="{esc(c["pauseLabel"])}" data-resume="{esc(c["resumeLabel"])}">'
+            f'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path id="glyph" d="M6 3 21 12 6 21Z"/></svg>'
+            f'<span>{esc(c["playLabel"])}</span></button>\n'
+            f"      </div>\n"
+            f'      <div class="logo-downloads">\n'
+            f'        <span class="logo-spec">{esc(c["specText"])}</span>\n'
+            f'        <div class="logo-asset-links">{dl_links}</div>\n'
+            f"      </div>\n"
+            f"    </section>"
         )
 
     def render_404(self, lang: str = "en") -> str:
@@ -1422,7 +1966,9 @@ class SiteBuilder:
             }
         if item.get("scope") == "lab-work":
             article["sourceOrganization"] = {"@id": org_id}
-        theme_keywords = [self.theme_title(tid, lang) for tid in (item.get("themeIds") or []) if tid in self.theme_by_id]
+        theme_keywords = [
+            self.theme_title(tid, lang) for tid in (item.get("themeIds") or []) if tid in self.theme_by_id
+        ]
         if theme_keywords:
             article["keywords"] = theme_keywords
         if same_as:
@@ -1447,7 +1993,7 @@ class SiteBuilder:
         en_pubs_url = self.absolute(self.page_path("en", "publications"))
         org_id = f"{en_home_url}#organization"
         website_id = f"{en_home_url}#website"
-        logo_url = self.absolute(f"{self.base}/assets/brand/mark-black-1024.png")
+        logo_url = self.absolute(f"{self.base}/assets/brand/AEL-Octahedron.png")
         og_image_url = (
             self.absolute(f'{self.base}/{self.site["socialImage"].lstrip("/")}')
             if self.site.get("socialImage")
@@ -1462,8 +2008,8 @@ class SiteBuilder:
             "logo": {
                 "@type": "ImageObject",
                 "url": logo_url,
-                "width": 1024,
-                "height": 1024,
+                "width": 2048,
+                "height": 2048,
             },
             "sameAs": [self.site["githubUrl"]],
             "description": c["siteDescription"],
@@ -1569,7 +2115,11 @@ class SiteBuilder:
             "itemListElement": crumbs,
         }
 
-        page_schema_type = "ContactPage" if page_id == "contact" else ("WebPage" if page_id == "project-detail" else "CollectionPage")
+        page_schema_type = (
+            "ContactPage"
+            if page_id == "contact"
+            else ("WebPage" if page_id in {"project-detail", "logo"} else "CollectionPage")
+        )
         webpage_node = {
             "@type": page_schema_type,
             "@id": canonical,
@@ -1616,7 +2166,9 @@ class SiteBuilder:
             }
             if project.get("scope") == "lab-work":
                 proj_node["parentOrganization"] = {"@id": org_id}
-            linked_pids = [pid for pid in dict.fromkeys(project.get("peopleIds") or []) if pid in self.person_by_id]
+            linked_pids = [
+                pid for pid in dict.fromkeys(project.get("peopleIds") or []) if pid in self.person_by_id
+            ]
             proj_members = [
                 {"@type": "Person", "@id": f"{en_people_url}#{pid}", "name": self.person_by_id[pid]["name"]}
                 for pid in linked_pids
@@ -1632,13 +2184,19 @@ class SiteBuilder:
             if proj_contributors:
                 proj_node["contributor"] = proj_contributors
             linked_pubs = [
-                {"@type": "ScholarlyArticle", "@id": f"{en_pubs_url}#{pub_id}", "name": str(self.loc(self.pub_by_id[pub_id], "title", lang))}
+                {
+                    "@type": "ScholarlyArticle",
+                    "@id": f"{en_pubs_url}#{pub_id}",
+                    "name": str(self.loc(self.pub_by_id[pub_id], "title", lang)),
+                }
                 for pub_id in (project.get("publicationIds") or [])
                 if pub_id in self.pub_by_id
             ]
             if linked_pubs:
                 proj_node["subjectOf"] = linked_pubs
-            theme_kws = [self.theme_title(tid, lang) for tid in (project.get("themeIds") or []) if tid in self.theme_by_id]
+            theme_kws = [
+                self.theme_title(tid, lang) for tid in (project.get("themeIds") or []) if tid in self.theme_by_id
+            ]
             if theme_kws:
                 proj_node["keywords"] = theme_kws
             webpage_node["mainEntity"] = {"@id": proj_node["@id"]}
@@ -1671,9 +2229,14 @@ class SiteBuilder:
         nav_items = []
         footer_nav_items = []
         for item in self.site["navigation"]:
+            nid = item["id"]
             label = item["labelZh"] if lang == "zh" else item["label"]
-            href = self.page_path(lang, item["id"])
-            current = ' aria-current="page"' if (not is_404 and active_nav == item["id"]) else ""
+            if nid == "news":
+                href = "#news" if page_id == "home" else f'{self.page_path(lang, "home")}#news'
+                current = ""
+            else:
+                href = self.page_path(lang, nid)
+                current = ' aria-current="page"' if (not is_404 and active_nav == nid) else ""
             nav_items.append(f'<a href="{esc(href)}"{current}>{esc(label)}</a>')
             footer_nav_items.append(f'<a href="{esc(href)}">{esc(label)}</a>')
 
@@ -1682,21 +2245,22 @@ class SiteBuilder:
             og_locale_alternate_meta = ""
             language_url = f"{self.base}/404.html" if lang == "zh" else f"{self.base}/zh/404.html"
         else:
-            alternates = "\n  ".join(
-                f'<link rel="alternate" hreflang="{esc(self.copy(l)["htmlLang"])}" href="{esc(self.absolute(self.page_path(l, route_slug)))}">'
-                for l in LANGUAGES
-            ) + f'\n  <link rel="alternate" hreflang="x-default" href="{esc(self.absolute(self.page_path("en", route_slug)))}">'
+            alternates = (
+                "\n  ".join(
+                    f'<link rel="alternate" hreflang="{esc(self.copy(l)["htmlLang"])}" href="{esc(self.absolute(self.page_path(l, route_slug)))}">'
+                    for l in LANGUAGES
+                )
+                + f'\n  <link rel="alternate" hreflang="x-default" href="{esc(self.absolute(self.page_path("en", route_slug)))}">'
+            )
             og_locale_alternate_meta = f'\n  <meta property="og:locale:alternate" content="{esc(self.copy(other)["ogLocale"])}">'
             language_url = self.page_path(other, route_slug)
 
         seo_copy = c.get("seo") or {}
-        brand_logo_alt = str(seo_copy.get("brandLogoAlt") or self.site["name"])
         social_image_alt = str(seo_copy.get("socialImageAlt") or self.site["name"])
 
         gsc_tokens = parse_google_verification_tokens((self.site.get("seo") or {}).get("googleSiteVerification"))
         google_verification_meta = "".join(
-            f'\n  <meta name="google-site-verification" content="{esc(tok)}">'
-            for tok in gsc_tokens
+            f'\n  <meta name="google-site-verification" content="{esc(tok)}">' for tok in gsc_tokens
         )
 
         social_image_meta = ""
@@ -1716,7 +2280,7 @@ class SiteBuilder:
         contact_email_link = ""
         if self.site.get("email"):
             mailto = "mailto:" + quote(self.site["email"], safe="@.+-")
-            contact_email_link = f'<a href="{esc(mailto)}">{esc(self.site["email"])}</a>'
+            contact_email_link = f'\n          <a href="{esc(mailto)}">{esc(self.site["email"])}</a>'
 
         structured = self.build_structured_data(
             lang=lang,
@@ -1730,15 +2294,16 @@ class SiteBuilder:
         )
 
         asset_base_escaped = esc(f"{self.base}/assets")
-        extra_head = ""
+        main_class = "" if page_id == "home" else ' class="wrap"'
         if page_id == "home":
-            extra_head = (
-                f'\n  <link rel="stylesheet" href="{asset_base_escaped}/agent-network/agent-network.css">'
-                f'\n  <script defer src="{asset_base_escaped}/agent-network/agent-network.js"></script>'
-            )
+            dialogs_html = self.render_home_dialogs(lang)
+        elif page_id == "contact":
+            dialogs_html = self.render_contact_dialog(lang)
+        else:
+            dialogs_html = ""
 
-        # Deduplicate institutional disclaimer on /people/, where it sits directly below the directory
-        footer_note_text = "" if page_id == "people" else esc(c["footerNote"])
+        # Deduplicate institutional disclaimer on /people/ and keep homepage footer clean as in AEL-Home
+        footer_note_text = "" if page_id in {"home", "people", "logo"} else esc(c["footerNote"])
 
         return self.template.substitute(
             html_lang=esc(c["htmlLang"]),
@@ -1749,14 +2314,13 @@ class SiteBuilder:
             canonical=esc(canonical),
             alternates=alternates,
             lab_name=esc(self.site["name"]),
-            brand_logo_alt=esc(brand_logo_alt),
             og_locale=esc(c["ogLocale"]),
             og_locale_alternate_meta=og_locale_alternate_meta,
             social_image_meta=social_image_meta,
             twitter_card="summary_large_image" if social_image_meta else "summary",
             twitter_image_alt_meta=twitter_image_alt_meta,
             asset_base=asset_base_escaped,
-            extra_head=extra_head,
+            extra_head="",
             structured_data=json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c"),
             page_id=esc(page_id),
             skip_link=esc(c["skipLink"]),
@@ -1773,13 +2337,17 @@ class SiteBuilder:
             alternate_lang=esc(alternate_html_lang),
             switch_title=esc(c["switchTitle"]),
             switch_label=esc(c["switchLabel"]),
+            main_class=main_class,
             body=body_html,
             footer_tagline=esc(c["footerTagline"]),
             footer_nav_aria=esc(c["footerNavAria"]),
             footer_navigation="".join(footer_nav_items),
+            logo_url=esc(self.page_path(lang, "logo")),
+            logo_nav_label=esc(c["logoNavLabel"]),
             contact_email_link=contact_email_link,
             footer_note=footer_note_text,
             copyright_year=esc(self.site.get("copyrightYear", 2026)),
+            dialogs=dialogs_html,
         )
 
 
@@ -1821,11 +2389,15 @@ def main() -> None:
     people = load_json(DATA_DIR / "people.json")
     projects = load_json(DATA_DIR / "projects.json")
     publications = load_json(DATA_DIR / "publications.json")
+    news = load_json(DATA_DIR / "news.json")
+    featured_research = load_json(DATA_DIR / "featured-research.json")
 
     if not isinstance(site, dict):
         raise ValueError("data/site.json must be a JSON object")
-    if not all(isinstance(x, list) for x in (research, people, projects, publications)):
-        raise ValueError("research, people, projects, and publications JSON files must be arrays")
+    if not isinstance(featured_research, dict):
+        raise ValueError("data/featured-research.json must be a JSON object")
+    if not all(isinstance(x, list) for x in (research, people, projects, publications, news)):
+        raise ValueError("research, people, projects, publications, and news JSON files must be arrays")
 
     if args.site_url is not None:
         site["siteOrigin"] = args.site_url
@@ -1834,8 +2406,8 @@ def main() -> None:
     if args.google_site_verification is not None:
         site.setdefault("seo", {})["googleSiteVerification"] = args.google_site_verification
 
-    validate_data(site, research, people, projects, publications)
-    builder = SiteBuilder(site, research, people, projects, publications)
+    validate_data(site, research, people, projects, publications, news, featured_research)
+    builder = SiteBuilder(site, research, people, projects, publications, news, featured_research)
 
     output = Path(args.output)
     if not output.is_absolute():
@@ -1858,6 +2430,7 @@ def main() -> None:
         "people": builder.render_people,
         "publications": builder.render_publications,
         "contact": builder.render_contact,
+        "logo": builder.render_logo,
     }
 
     for lang in LANGUAGES:
@@ -1866,13 +2439,17 @@ def main() -> None:
         for slug in MAIN_PAGES:
             page_seo = seo_pages.get(slug) or {}
             if slug == "home":
-                title = str(page_seo.get("title") or f'{site["name"]} {title_sep} AI Agent Research')
+                title = str(
+                    page_seo.get("title") or f'{site["name"]} {title_sep} What emerges when AI agents share a world?'
+                )
                 desc = str(page_seo.get("description") or c["siteDescription"])
                 active = None
             else:
                 sec = c[slug]
                 title = str(page_seo.get("title") or f'{sec["title"]} {title_sep} {site["name"]}')
-                desc = str(page_seo.get("description") or sec.get("lead") or sec.get("collabBody") or c["siteDescription"])
+                desc = str(
+                    page_seo.get("description") or sec.get("lead") or sec.get("collabBody") or c["siteDescription"]
+                )
                 active = slug
             html_out = builder.wrap_page(
                 lang=lang,
@@ -1970,6 +2547,9 @@ def main() -> None:
         encoding="utf-8",
     )
     (output / ".nojekyll").write_text("", encoding="utf-8")
+    ai_dir = output / "assets" / "ai"
+    ai_dir.mkdir(parents=True, exist_ok=True)
+    (ai_dir / "lab-assistant-index.md").write_text(builder.render_lab_assistant_index(), encoding="utf-8")
 
     print(f"Built {len(sitemap_entries)} indexable bilingual pages + 404.html + zh/404.html in {output}")
     print(f"Canonical site: {builder.absolute(builder.base + '/')}")
