@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "name": "Agent Ecology Lab",
   "shortName": "AEL",
-  "tagline": "How agents learn, interact, and evolve.",
-  "description": "Agent Ecology Lab (AEL) is an independent AI agent research group studying agent planning, agent evaluation, agent behavior, multi-agent systems, and economic decision-making.",
+  "tagline": "What emerges when AI agents share a world?",
+  "description": "We study how AI agents make decisions, pursue goals, interact, and adapt in environments shaped by scarcity, uncertainty, and competing interests.",
   "locale": "en",
   "siteOrigin": "https://agent-ecology-lab.github.io",
   "basePath": "",
@@ -17,9 +17,10 @@
       "Agent Planning",
       "Agent Evaluation",
       "Multi-Agent Systems",
-      "Agent Behavior",
-      "Economic Decision-Making",
-      "Agent Ecology"
+      "Agent Loyalty",
+      "Automated Negotiation",
+      "Agent Economies",
+      "Economic Decision-Making"
     ]
   },
   "copyrightYear": 2026,
@@ -27,6 +28,10 @@
   "email": null,
   "domain": null,
   "websiteUrl": "https://agent-ecology-lab.github.io/",
+  "agentAssistant": {
+    "chatUrl": "https://bot-gary-contact.garyofhou.workers.dev/lab-chat",
+    "contactUrl": "https://bot-gary-contact.garyofhou.workers.dev/lab-contact"
+  },
   "links": {
     "github": "https://github.com/Agent-Ecology-Lab",
     "email": null,
@@ -41,7 +46,7 @@
   "sourceNotes": [
     "user-provided GitHub organization URL",
     "Team member names, academic backgrounds, institutions, personal websites, and OpenReview profiles are user-provided.",
-    "Projects (GLEE/IAB economic games, WSDM Cup 2027 Agentic Search asset, and ongoing FinNLP workstream) and two accepted top-conference workshop papers are imported from verified user repositories."
+    "Projects (GLEE/IAB economic games, ANAC automated negotiation tracks, WSDM Cup 2027 Agentic Search, FrontierOR, and FinNLP) and accepted top-conference workshop papers are imported from verified user repositories."
   ],
   "navigation": [
     {
@@ -57,16 +62,22 @@
       "path": "/projects/"
     },
     {
+      "id": "publications",
+      "label": "Publications",
+      "labelZh": "论文",
+      "path": "/publications/"
+    },
+    {
       "id": "people",
       "label": "People",
       "labelZh": "成员",
       "path": "/people/"
     },
     {
-      "id": "publications",
-      "label": "Publications",
-      "labelZh": "论文",
-      "path": "/publications/"
+      "id": "news",
+      "label": "News",
+      "labelZh": "动态",
+      "path": "/#news"
     },
     {
       "id": "contact",
@@ -104,29 +115,30 @@
       "htmlLang": "en",
       "ogLocale": "en_US",
       "switchLabel": "中文",
-      "switchTitle": "Read this page in Chinese",
-      "skipLink": "Skip to main content",
+      "switchTitle": "切换至中文",
+      "skipLink": "Skip to content",
       "brandHomeAria": "Agent Ecology Lab — Home",
       "navAria": "Main navigation",
       "footerNavAria": "Footer navigation",
       "menuLabel": "Menu",
       "githubLabel": "GitHub",
-      "githubAria": "GitHub organization (opens in a new tab)",
+      "githubAria": "Agent Ecology Lab on GitHub",
+      "logoNavLabel": "Six-dot mark",
       "opensNewTab": "opens in a new tab",
-      "siteDescription": "Agent Ecology Lab (AEL) is an independent AI agent research group studying agent planning, agent evaluation, agent behavior, multi-agent systems, and economic decision-making.",
-      "footerTagline": "Independent, interdisciplinary AI agent research group.",
+      "siteDescription": "We study how AI agents make decisions, pursue goals, interact, and adapt in environments shaped by scarcity, uncertainty, and competing interests.",
+      "footerTagline": "An independent research group studying individual agents, their interactions and the systems they form.",
       "footerNote": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group. Institutional affiliations are listed individually.",
       "seo": {
-        "brandLogoAlt": "Agent Ecology Lab six-node hexagonal mark",
-        "socialImageAlt": "Agent Ecology Lab — Independent AI Agent Research",
+        "brandLogoAlt": "Agent Ecology Lab six-dot regular octahedron mark",
+        "socialImageAlt": "Agent Ecology Lab — What emerges when AI agents share a world?",
         "pages": {
           "home": {
-            "title": "Agent Ecology Lab | AI Agent Research",
-            "description": "Agent Ecology Lab is an independent research group studying AI agents, agent planning, agent evaluation, agent behavior, multi-agent systems, and economic decision-making."
+            "title": "Agent Ecology Lab | What emerges when AI agents share a world?",
+            "description": "We study how AI agents make decisions, pursue goals, interact, and adapt in environments shaped by scarcity, uncertainty, and competing interests."
           },
           "research": {
             "title": "Research | Agent Ecology Lab",
-            "description": "Explore Agent Ecology Lab research directions across AI agents, agent planning, multi-agent systems, agent behavior, agent ecology, and economic decision-making."
+            "description": "Explore Agent Ecology Lab research across three scales: individual agent planning (Micro), multi-agent interaction and principal loyalty (Meso), and agent economies (Macro)."
           },
           "projects": {
             "title": "Projects | Agent Ecology Lab",
@@ -134,7 +146,7 @@
           },
           "people": {
             "title": "People | Agent Ecology Lab",
-            "description": "Members and research collaborators of Agent Ecology Lab investigating AI agents, agent planning, agent behavior, multi-agent systems, and economic decision-making."
+            "description": "Members and research collaborators of Agent Ecology Lab investigating AI agents, agent planning, principal-agent loyalty, multi-agent systems, and economic decision-making."
           },
           "publications": {
             "title": "Publications | Agent Ecology Lab",
@@ -142,55 +154,122 @@
           },
           "contact": {
             "title": "Contact | Agent Ecology Lab",
-            "description": "Connect with Agent Ecology Lab for research collaboration on AI agents, agent planning, agent evaluation, multi-agent systems, and economic decision-making."
+            "description": "Connect with Agent Ecology Lab for research collaboration on AI agents, agent planning, agent evaluation, multi-agent systems, and agent economies."
+          },
+          "logo": {
+            "title": "Six-Dot Mark | Agent Ecology Lab",
+            "description": "Interactive 3D regular-octahedron six-dot mark and vector identity assets of Agent Ecology Lab."
           }
         }
       },
       "home": {
-        "eyebrow": "Agent Ecology Lab · AI Agent Research",
-        "headlineLines": [
-          "How agents learn,",
-          "interact, and evolve."
+        "perspectivesAria": "Three levels of research",
+        "perspectives": [
+          {
+            "view": "single",
+            "label": "Micro",
+            "title": "An individual agent",
+            "description": "An individual agent weighs its options under a resource constraint.",
+            "captionTitle": "An individual agent",
+            "captionTopics": "Planning · Reasoning · Decision-making"
+          },
+          {
+            "view": "multiple",
+            "label": "Meso",
+            "title": "Relationships among agents and with their principals",
+            "description": "Three agents interact and exchange resources.",
+            "captionTitle": "Relationships among agents and with their principals",
+            "captionTopics": "Loyalty · Negotiation · Opponent Modeling"
+          },
+          {
+            "view": "system",
+            "label": "Macro",
+            "title": "Economies formed by agents",
+            "description": "Six agents exchange signals around a particle sphere, representing the system they form.",
+            "captionTitle": "Economies formed by agents",
+            "captionTopics": "Market · Competition · Welfare · Institutions"
+          }
         ],
-        "lead": "Agent Ecology Lab (AEL) is an independent, interdisciplinary research group studying AI agents, agent planning, agent evaluation, and economic decision-making across multi-agent systems.",
+        "headlinePrefix": "What emerges when ",
+        "headlineEmphasis": "AI agents share a world?",
+        "purpose": "We study how AI agents make decisions, pursue goals, interact, and adapt in environments shaped by scarcity, uncertainty, and competing interests.",
         "primaryCta": "Explore research",
-        "projectsCta": "View projects",
-        "peopleCta": "Meet the team",
-        "githubCta": "View GitHub",
-        "githubCtaAria": "View GitHub organization (opens in a new tab)",
-        "markFigureLabel": "Six-agent communication network illustration",
-        "markAlt": "Six equal nodes connected by a symmetric hexagonal loop",
-        "networkSvgTitle": "Six-agent communication network",
-        "networkSvgDesc": "Six line-drawn robots arranged in a symmetric hexagon exchange signals along directional dashed peer-to-peer paths, tracking incoming messages with visual focus brackets and chest processing pulses.",
-        "networkPauseLabel": "Pause animation",
-        "networkPlayLabel": "Play animation",
-        "networkReducedLabel": "Reduced motion",
-        "directionsHeading": "Research directions",
-        "selectedProjectsHeading": "Selected projects",
-        "allProjectsCta": "View all projects",
-        "recentPublicationsHeading": "Recent publications",
-        "allPublicationsCta": "All publications",
-        "collabHeading": "Start with a shared research question.",
-        "collabCta": "Contact options"
+        "publicationsCta": "Publications",
+        "ecologyDefaultAria": "Six agents exchange signals in a hexagon. Their signals converge into a sphere, representing the system they form.",
+        "pauseAllAria": "Pause all animations",
+        "playAllAria": "Play all animations",
+        "news": {
+          "heading": "Frontier Lab News",
+          "viewAll": "View all news",
+          "showHighlights": "Show highlights",
+          "closeLabel": "Close",
+          "labQuestionHeading": "A question for our lab",
+          "readOriginalLabel": "Read the original study"
+        },
+        "selectedProjects": {
+          "heading": "Selected Projects",
+          "allProjectsCta": "All projects",
+          "allDirectionsCta": "All research directions",
+          "items": [
+            {
+              "slug": "glee-economic-games",
+              "key": "Agent economies",
+              "title": "GLEE · Economic games",
+              "question": "Can an agent reach a deal while earning less for the person it represents?"
+            },
+            {
+              "slug": "anl-automated-negotiation",
+              "key": "Multi-agent systems",
+              "title": "ANL · Automated negotiation",
+              "question": "When should an agent make a concession if it doesn’t know the other side’s limits?"
+            },
+            {
+              "slug": "wsdm-agentic-search",
+              "key": "Learning and memory",
+              "title": "WSDM Cup · Agentic search",
+              "question": "When does a successful search from the past lead an agent astray on a new task?"
+            }
+          ]
+        },
+        "publicationsSection": {
+          "heading": "Publications",
+          "allPublicationsCta": "All publications",
+          "items": [
+            {
+              "id": "hou2027task",
+              "venueKey": "AAAI 2027",
+              "venueNote": "Workshop on Loyal Agents · Contributed talk accepted",
+              "href": null
+            },
+            {
+              "id": "hou2026strategy",
+              "venueKey": "NeurIPS 2026",
+              "venueNote": "IAB Workshop · GLEE competition track accepted",
+              "href": "https://gy-hou.github.io/assets/pdf/hou2026-glee-camera-ready.pdf"
+            }
+          ]
+        }
       },
       "research": {
+        "kicker": "Three Scales of Inquiry",
         "title": "Research",
-        "lead": "How AI agents plan, interact, and shape collective outcomes—connecting agent behavior, multi-agent systems, and economic decision-making.",
-        "jumpsAria": "Research directions",
+        "lead": "We examine AI agents across three connected scales: how an individual agent reasons under constraints, how interacting agents bargain and serve principals, and what economies emerge when agents share a market.",
+        "jumpsAria": "Research scales",
         "questionsLabel": "Core question",
         "focusLabel": "Methods & focus",
         "featuredWorkLabel": "Related work",
-        "relatedProjectsLabel": "All projects in this theme",
+        "relatedProjectsLabel": "All projects in this direction",
         "allProjectsCta": "All projects",
         "allPublicationsCta": "Publications",
         "peopleCta": "People & collaborators",
-        "endNote": "Research themes organize our questions across agent planning, empirical agent evaluation, and agent ecology, evolving alongside verified evidence.",
-        "collabHeading": "Discuss a research question.",
+        "endNote": "Our Micro, Meso, and Macro themes connect agent planning, strategic multi-agent evaluation, and economic institutions, evolving alongside verified empirical evidence.",
+        "collabHeading": "Start with a shared research question.",
         "collabCta": "Contact options"
       },
       "projects": {
+        "kicker": "Empirical Studies",
         "title": "Projects",
-        "lead": "Empirical studies of AI agents, agent planning, multi-agent systems, and economic decision-making—tested with reproducible agent evaluation protocols.",
+        "lead": "Empirical studies of AI agents, strategic negotiation, trajectory retrieval, and economic decision-making—tested with reproducible evaluation protocols.",
         "searchLabel": "Search projects",
         "searchToggle": "Search projects",
         "searchPlaceholder": "Search by title, question, or keyword",
@@ -226,8 +305,9 @@
         "contactCta": "Discuss this project"
       },
       "people": {
+        "kicker": "Research Directory",
         "title": "People",
-        "lead": "Researchers and collaborators at Agent Ecology Lab investigating AI agents, agent planning, agent behavior, multi-agent systems, and economic decision-making.",
+        "lead": "Researchers and collaborators at Agent Ecology Lab studying individual agents, strategic interactions, and the economic systems they form.",
         "discussCta": "Discuss a project",
         "contactOptionsCta": "Contact options",
         "jumpsAria": "Directory sections",
@@ -279,8 +359,9 @@
         "emptyBody": "Explore our research directions or reach out to start a conversation."
       },
       "publications": {
+        "kicker": "Peer-Reviewed Work",
         "title": "Publications",
-        "lead": "Verified research outputs from Agent Ecology Lab on AI agents, agent behavior, principal-agent loyalty, and agent evaluation—with publication status and authorship order preserved.",
+        "lead": "Verified research outputs from Agent Ecology Lab on AI agents, principal-agent loyalty, multi-round bargaining, and execution-auditing evaluation.",
         "typeLegend": "Publication type",
         "types": [
           ["", "All types"],
@@ -308,17 +389,71 @@
         "contentNote": "Only verified records are listed. Work completed before the Lab’s formation is labelled explicitly as prior work by members."
       },
       "contact": {
+        "kicker": "Academic Exchange",
         "title": "Contact",
         "collabHeading": "Research collaboration",
         "collabBody": "Tell us which project interests you, the question you want to investigate, and what you’d like to work on together around AI agents, multi-agent systems, agent evaluation, or economic decision-making. Relevant papers, repositories, or technical notes are welcome.",
         "projectContextPrefix": "Project context: ",
         "emailButton": "Email the lab",
+        "assistantButton": "Contact Agent Assistant",
+        "assistantButtonAria": "Open Contact Agent Assistant chat",
+        "assistantScopeNote": "Chat with our Agent Assistant about ongoing studies, papers, or collaboration ideas. Leave your reply email in the conversation and the assistant will organize an email preview card for one-click delivery to our team.",
         "githubButton": "Visit GitHub",
         "githubButtonAria": "Visit Agent Ecology Lab on GitHub (opens in a new tab)",
-        "githubScopeNote": "Visit the Agent Ecology Lab GitHub organization for public repositories, templates, and open discussions.",
         "technicalNote": "For technical questions or reproduction reports, use the issue tracker in the relevant repository. Please do not post unpublished manuscripts, private personal information, or restricted datasets in public issues.",
         "exploreHeading": "Projects & research themes",
-        "emailHeading": "Email"
+        "emailHeading": "Email",
+        "assistantDialog": {
+          "title": "Contact Agent Assistant",
+          "subtitle": "Agent Ecology Lab · Research & Collaboration",
+          "closeLabel": "Close assistant",
+          "welcome": "Hello! I’m the Agent Ecology Lab assistant. Ask me about our projects, papers, or research directions—or share your collaboration idea and reply email, and I’ll prepare an email preview card to send directly to our team.",
+          "chips": [
+            "I’d like to collaborate and leave my email",
+            "What projects is the lab working on?",
+            "Tell me about the GLEE agent loyalty study"
+          ],
+          "projectChipPrefix": "I’d like to discuss ",
+          "inputPlaceholder": "Ask a question, or share your idea & reply email…",
+          "inputAria": "Message to Agent Assistant",
+          "sendLabel": "Send",
+          "thinking": "Thinking…",
+          "prepareCardAction": "Prepare collaboration email card",
+          "cardBadge": "Email Preview · Confirm to Deliver",
+          "cardNameLabel": "Name or affiliation (optional)",
+          "cardNamePlaceholder": "Your name / institution",
+          "cardEmailLabel": "Your reply email",
+          "cardEmailPlaceholder": "you@university.edu",
+          "cardMessageLabel": "Collaboration note",
+          "cardMessagePlaceholder": "Which project or research question would you like to work on together?",
+          "cardSendLabel": "Confirm & Send",
+          "cardSending": "Sending…",
+          "cardSentLabel": "Delivered",
+          "cardAcceptedPrefix": "Delivered — our team will reply to ",
+          "cardInvalid": "Please enter a valid reply email address and collaboration message.",
+          "cardRateLimit": "Message limit reached. Please wait a minute and try again.",
+          "cardExpired": "This preview expired. Send a quick message in chat to refresh.",
+          "cardUnavailable": "Email delivery is temporarily unavailable. Please try again shortly.",
+          "cardUncertain": "Delivery could not be confirmed yet. Click Confirm & Send to retry safely.",
+          "chatNetworkError": "Network error. Please try again, or fill out the collaboration email card directly.",
+          "chatUnavailable": "Live AI Q&A is temporarily unavailable—you can still review and send the collaboration email card below."
+        }
+      },
+      "logo": {
+        "kicker": "Brand Geometry",
+        "title": "Six-Dot Mark",
+        "lead": "Six agents form the vertices of a regular octahedron. Viewed straight on, they appear as six distinct individuals; rotated slightly, their twelve connecting edges reveal the system they form.",
+        "exportLabel": "Export current view SVG",
+        "exportAria": "Download SVG of the current 3D angle",
+        "canvasAria": "Regular octahedron formed by six agents; drag or use arrow keys to rotate, press Home to reset to front view",
+        "hint": "Drag the figure or use arrow keys to rotate (hold Shift for fine control, Home to reset)",
+        "groupAria": "Mark perspective",
+        "faceLabel": "Front six dots",
+        "obliqueLabel": "Oblique edges",
+        "playLabel": "Play motion",
+        "pauseLabel": "Pause motion",
+        "resumeLabel": "Resume motion",
+        "specText": "Regular octahedron · 6 vertices · 12 edges · #00675B"
       },
       "notFound": {
         "code": "404 · PAGE NOT FOUND / 未找到页面",
@@ -334,29 +469,30 @@
       "htmlLang": "zh-CN",
       "ogLocale": "zh_CN",
       "switchLabel": "EN",
-      "switchTitle": "Read this page in English",
-      "skipLink": "跳转到主要内容",
+      "switchTitle": "Switch to English",
+      "skipLink": "跳到正文",
       "brandHomeAria": "Agent Ecology Lab — 首页",
       "navAria": "主导航",
       "footerNavAria": "页脚导航",
       "menuLabel": "菜单",
       "githubLabel": "GitHub",
-      "githubAria": "访问 GitHub 组织主页（在新标签页打开）",
+      "githubAria": "Agent Ecology Lab on GitHub",
+      "logoNavLabel": "六点标志",
       "opensNewTab": "在新标签页打开",
-      "siteDescription": "Agent Ecology Lab（AEL）是独立的跨学科 AI 智能体研究团队，聚焦智能体规划、智能体评测、智能体行为、多智能体系统与经济决策研究。",
-      "footerTagline": "独立跨学科 AI 智能体研究团队。",
+      "siteDescription": "在资源稀缺、充满不确定性且利益相互冲突的环境中，我们研究 AI 智能体如何做决策、追求目标、彼此互动并适应变化。",
+      "footerTagline": "我们是独立的跨学科研究团队，研究单个智能体的决策、多个智能体的互动，以及它们共同构成的系统。",
       "footerNote": "Agent Ecology Lab（AEL）是独立的跨学科研究团队。成员与合作者个人所属学校或机构按个人身份单独列出，不代表机构隶属或官方背书。",
       "seo": {
-        "brandLogoAlt": "Agent Ecology Lab 六节点六边形标志",
-        "socialImageAlt": "Agent Ecology Lab — 独立跨学科 AI 智能体研究",
+        "brandLogoAlt": "Agent Ecology Lab 六点正八面体标志",
+        "socialImageAlt": "Agent Ecology Lab — 当 AI 智能体共享一个世界，会涌现出什么？",
         "pages": {
           "home": {
-            "title": "Agent Ecology Lab | AI 智能体研究",
-            "description": "Agent Ecology Lab 是独立的跨学科 AI 智能体研究团队，聚焦智能体规划、智能体评测、智能体行为、多智能体系统与经济决策研究。"
+            "title": "Agent Ecology Lab | 当 AI 智能体共享一个世界，会涌现出什么？",
+            "description": "在资源稀缺、充满不确定性且利益相互冲突的环境中，我们研究 AI 智能体如何做决策、追求目标、彼此互动并适应变化。"
           },
           "research": {
             "title": "研究方向 | Agent Ecology Lab",
-            "description": "了解 Agent Ecology Lab 在 AI 智能体、智能体规划、多智能体系统、智能体行为、智能体生态与经济决策领域的三大研究方向。"
+            "description": "从微观单个智能体规划（Micro）、中观多智能体互动与委托代理忠诚度（Meso）到宏观智能体经济系统（Macro），了解 Agent Ecology Lab 的研究体系。"
           },
           "projects": {
             "title": "项目 | Agent Ecology Lab",
@@ -364,7 +500,7 @@
           },
           "people": {
             "title": "成员 | Agent Ecology Lab",
-            "description": "Agent Ecology Lab 团队成员与研究合作者名录，共同围绕 AI 智能体、智能体规划、多智能体系统与经济决策开展跨学科研究。"
+            "description": "Agent Ecology Lab 团队成员与研究合作者名录，共同围绕 AI 智能体决策、多智能体互动与经济系统开展跨学科研究。"
           },
           "publications": {
             "title": "论文 | Agent Ecology Lab",
@@ -372,55 +508,122 @@
           },
           "contact": {
             "title": "联系 | Agent Ecology Lab",
-            "description": "与 Agent Ecology Lab 围绕 AI 智能体、智能体规划、多智能体系统、智能体评测与经济决策开展学术交流与研究合作。"
+            "description": "与 Agent Ecology Lab 围绕 AI 智能体决策、多智能体互动、智能体评测与智能体经济系统开展学术交流与研究合作。"
+          },
+          "logo": {
+            "title": "六点标志 | Agent Ecology Lab",
+            "description": "Agent Ecology Lab 六点正八面体交互式动态标志与矢量品牌资产。"
           }
         }
       },
       "home": {
-        "eyebrow": "Agent Ecology Lab · 独立跨学科智能体研究",
-        "headlineLines": [
-          "理解智能体如何学习、",
-          "交互与演化。"
+        "perspectivesAria": "三个研究层次",
+        "perspectives": [
+          {
+            "view": "single",
+            "label": "Micro",
+            "title": "单个智能体",
+            "description": "单个智能体在资源约束下衡量不同方案。",
+            "captionTitle": "单个智能体",
+            "captionTopics": "规划 · 推理 · 决策"
+          },
+          {
+            "view": "multiple",
+            "label": "Meso",
+            "title": "智能体之间及其与委托人的关系",
+            "description": "三个智能体相互交流并交换资源。",
+            "captionTitle": "智能体之间及其与委托人的关系",
+            "captionTopics": "忠诚度 · 谈判 · 对手建模"
+          },
+          {
+            "view": "system",
+            "label": "Macro",
+            "title": "智能体构成的经济系统",
+            "description": "六个智能体围绕粒子球传递信号，呈现它们共同构成的系统。",
+            "captionTitle": "智能体构成的经济系统",
+            "captionTopics": "市场 · 竞争 · 福利 · 制度"
+          }
         ],
-        "lead": "Agent Ecology Lab（AEL）是一个独立的跨学科研究团队，聚焦 AI 智能体、智能体规划、智能体评测，以及多智能体系统中的智能体行为与经济决策研究。",
-        "primaryCta": "了解研究方向",
-        "projectsCta": "查看项目",
-        "peopleCta": "团队成员",
-        "githubCta": "访问 GitHub",
-        "githubCtaAria": "访问 GitHub 组织主页（在新标签页打开）",
-        "markFigureLabel": "六智能体全连接通信网络动态插图",
-        "markAlt": "由对称六边形闭环连接的六个等大圆点标志",
-        "networkSvgTitle": "六智能体全连接通信网络",
-        "networkSvgDesc": "六个对称排布的白底黑线机器人在 15 条点对点虚线流动路径上传递信号，接收方通过视线追踪、微型视觉聚焦框、胸前处理脉冲与轻微点头反馈状态。",
-        "networkPauseLabel": "暂停动画",
-        "networkPlayLabel": "播放动画",
-        "networkReducedLabel": "已减少动态",
-        "directionsHeading": "研究方向",
-        "selectedProjectsHeading": "代表项目",
-        "allProjectsCta": "查看全部项目",
-        "recentPublicationsHeading": "近期论文",
-        "allPublicationsCta": "查看全部论文",
-        "collabHeading": "从共同关心的研究问题开始。",
-        "collabCta": "联系方式"
+        "headlinePrefix": "当 AI 智能体共享一个世界，",
+        "headlineEmphasis": "会涌现出什么？",
+        "purpose": "在资源稀缺、充满不确定性且利益相互冲突的环境中，我们研究 AI 智能体如何做决策、追求目标、彼此互动并适应变化。",
+        "primaryCta": "探索研究",
+        "publicationsCta": "研究论文",
+        "ecologyDefaultAria": "六个智能体在六边形网络中传递信号，信号在中央汇成一个球体，代表它们共同构成的系统。",
+        "pauseAllAria": "暂停全部动画",
+        "playAllAria": "播放全部动画",
+        "news": {
+          "heading": "前沿实验室动态",
+          "viewAll": "全部动态",
+          "showHighlights": "精选动态",
+          "closeLabel": "关闭",
+          "labQuestionHeading": "我们关心的问题",
+          "readOriginalLabel": "阅读研究原文"
+        },
+        "selectedProjects": {
+          "heading": "代表项目",
+          "allProjectsCta": "全部项目",
+          "allDirectionsCta": "全部研究方向",
+          "items": [
+            {
+              "slug": "glee-economic-games",
+              "key": "智能体经济",
+              "title": "GLEE · 多智能体经济博弈",
+              "question": "智能体谈成了交易，委托人却赚得更少吗？"
+            },
+            {
+              "slug": "anl-automated-negotiation",
+              "key": "多智能体系统",
+              "title": "ANL · 自动谈判",
+              "question": "不知道对手的底价时，谈判智能体应该何时让步？"
+            },
+            {
+              "slug": "wsdm-agentic-search",
+              "key": "学习与记忆",
+              "title": "WSDM Cup · 智能体搜索",
+              "question": "曾经成功的搜索路径，何时会误导面对新任务的智能体？"
+            }
+          ]
+        },
+        "publicationsSection": {
+          "heading": "研究论文",
+          "allPublicationsCta": "全部论文",
+          "items": [
+            {
+              "id": "hou2027task",
+              "venueKey": "AAAI 2027",
+              "venueNote": "Loyal Agents 研讨会 · 口头报告已录用",
+              "href": null
+            },
+            {
+              "id": "hou2026strategy",
+              "venueKey": "NeurIPS 2026",
+              "venueNote": "IAB 研讨会 · GLEE 竞赛论文轨道已录用",
+              "href": "https://gy-hou.github.io/assets/pdf/hou2026-glee-camera-ready.pdf"
+            }
+          ]
+        }
       },
       "research": {
+        "kicker": "三个研究层次",
         "title": "研究方向",
-        "lead": "AI 智能体如何在预算约束下规划、交互并汇聚为集体结果——连接智能体行为、多智能体系统与经济决策。",
-        "jumpsAria": "研究方向导航",
+        "lead": "我们从三个相互衔接的尺度考察 AI 智能体：微观层面单个智能体在约束下的规划与推理，中观层面智能体之间及其与委托人的博弈与忠诚度，以及宏观层面智能体共同构成的竞争市场与经济制度。",
+        "jumpsAria": "研究层次导航",
         "questionsLabel": "核心问题",
         "focusLabel": "方法与焦点",
         "featuredWorkLabel": "相关项目与论文",
-        "relatedProjectsLabel": "查看该主题全部项目",
+        "relatedProjectsLabel": "查看该方向全部项目",
         "allProjectsCta": "查看全部项目",
         "allPublicationsCta": "查看学术论文",
         "peopleCta": "团队成员与合作者",
-        "endNote": "三大研究主题贯穿智能体规划、实证智能体评测与智能体生态，并随核验后的实证证据持续演进。",
-        "collabHeading": "围绕具体研究问题展开讨论。",
+        "endNote": "微观（Micro）、中观（Meso）与宏观（Macro）三个层次贯穿智能体规划、多智能体策略评测与经济制度设计，并随经核验的实证证据持续演进。",
+        "collabHeading": "围绕共同关心的研究问题展开交流。",
         "collabCta": "联系方式"
       },
       "projects": {
+        "kicker": "实证研究",
         "title": "项目",
-        "lead": "围绕 AI 智能体、智能体规划、多智能体系统与经济决策开展的可复现智能体评测与实证研究。",
+        "lead": "围绕 AI 智能体规划、多智能体议价博弈、历史轨迹检索与经济决策开展的可复现评测与实证研究。",
         "searchLabel": "搜索项目",
         "searchToggle": "搜索项目",
         "searchPlaceholder": "按标题、研究问题或关键词检索",
@@ -456,8 +659,9 @@
         "contactCta": "讨论该项目"
       },
       "people": {
+        "kicker": "研究团队名录",
         "title": "成员",
-        "lead": "Agent Ecology Lab 的团队成员与研究合作者，围绕 AI 智能体、智能体规划、智能体行为、多智能体系统与经济决策开展跨学科研究。",
+        "lead": "Agent Ecology Lab 的团队成员与研究合作者，共同研究单个智能体的决策、多个智能体的互动，以及它们构成的经济系统。",
         "discussCta": "讨论合作",
         "contactOptionsCta": "联系方式",
         "jumpsAria": "名录分组导航",
@@ -509,8 +713,9 @@
         "emptyBody": "欢迎先了解我们的研究方向，或通过联系页面发起交流。"
       },
       "publications": {
+        "kicker": "学术论文成果",
         "title": "论文",
-        "lead": "Agent Ecology Lab 围绕 AI 智能体、智能体行为、委托代理忠诚度与智能体评测已核实的学术论文，保留原始署名顺序并明确标注发表状态与归属。",
+        "lead": "Agent Ecology Lab 围绕 AI 智能体行为、委托代理忠诚度、多轮议价与执行审计评测已核实的学术论文，保留原始署名顺序并明确标注发表状态与归属。",
         "typeLegend": "文献类型",
         "types": [
           ["", "全部类型"],
@@ -538,17 +743,71 @@
         "contentNote": "本页仅收录经过核实且允许公开的文献记录。成员在实验室成立前完成的工作将明确标注为成员既往研究（Prior Work by Members）。"
       },
       "contact": {
+        "kicker": "学术交流与合作",
         "title": "联系",
         "collabHeading": "研究合作",
         "collabBody": "请告诉我们你关注的项目、希望研究的问题，以及想一起完成的工作；如有相关论文、代码仓库或技术笔记链接可一并附上。",
         "projectContextPrefix": "当前关联项目：",
         "emailButton": "发送合作邮件",
+        "assistantButton": "Contact Agent Assistant",
+        "assistantButtonAria": "打开实验室智能体助手（Contact Agent Assistant）",
+        "assistantScopeNote": "点击与实验室智能体助手对话，了解在研项目、论文细节或探讨研究合作。在对话中留下你的回复邮箱与合作想法，助手会自动整理出邮件预览卡片，确认后一键投递至团队邮箱。",
         "githubButton": "访问 GitHub",
         "githubButtonAria": "访问 Agent Ecology Lab 的 GitHub 组织主页（在新标签页打开）",
-        "githubScopeNote": "在公开研究邮箱启用前，可通过 Agent Ecology Lab 的 GitHub 组织主页查看已开放仓库、研究模板与公开动态。",
         "technicalNote": "针对已公开项目的技术问题或复现报告，请提交至对应仓库的 Issue。请勿在公开渠道张贴未发表论文、个人隐私信息或受限数据。",
         "exploreHeading": "公开项目与研究方向",
-        "emailHeading": "联系邮箱"
+        "emailHeading": "联系邮箱",
+        "assistantDialog": {
+          "title": "Contact Agent Assistant",
+          "subtitle": "Agent Ecology Lab · 研究咨询与合作对接",
+          "closeLabel": "关闭智能体助手",
+          "welcome": "你好！我是 Agent Ecology Lab 的智能体助手。你可以向我了解实验室的研究方向、在研项目与论文；如果想探讨研究合作或联系团队，只需在对话中告诉我你的想法与回复邮箱，我会为你整理出邮件预览卡片，确认后即可一键发送。",
+          "chips": [
+            "我想探讨研究合作并留下邮箱",
+            "实验室目前有哪些在研项目？",
+            "介绍一下 GLEE 智能体忠诚度研究发现"
+          ],
+          "projectChipPrefix": "我想交流该项目的研究合作：",
+          "inputPlaceholder": "输入研究问题，或留下合作想法与回复邮箱…",
+          "inputAria": "向智能体助手发送消息",
+          "sendLabel": "发送",
+          "thinking": "思考中…",
+          "prepareCardAction": "直接填写合作邮件卡片",
+          "cardBadge": "邮件预览 · 核对无误后点击发送",
+          "cardNameLabel": "姓名或机构（选填）",
+          "cardNamePlaceholder": "你的姓名或所在院校/机构",
+          "cardEmailLabel": "你的回复邮箱",
+          "cardEmailPlaceholder": "you@university.edu",
+          "cardMessageLabel": "合作与留言内容",
+          "cardMessagePlaceholder": "请简述你感兴趣的项目、研究问题或合作方向…",
+          "cardSendLabel": "确认发送",
+          "cardSending": "发送中…",
+          "cardSentLabel": "已投递",
+          "cardAcceptedPrefix": "邮件服务已受理投递，团队将回复至 ",
+          "cardInvalid": "请填写有效的回复邮箱地址与合作留言内容。",
+          "cardRateLimit": "发送过于频繁或已达当日上限，请稍等一分钟后再试。",
+          "cardExpired": "当前预览凭证已过期，请在对话中继续发送一条消息以刷新。",
+          "cardUnavailable": "邮件服务暂时不可用，请稍后重试。",
+          "cardUncertain": "暂未收到投递确认，可安全地再次点击「确认发送」重试（不会重复发信）。",
+          "chatNetworkError": "网络连接异常，请重试，或直接在下方填写合作邮件卡片发送。",
+          "chatUnavailable": "实时问答暂时不可用，你仍可直接在下方核对并发送合作邮件卡片。"
+        }
+      },
+      "logo": {
+        "kicker": "品牌几何标志",
+        "title": "六点标志",
+        "lead": "六个圆点各代表一个智能体，构成正八面体的六个顶点。正面第一眼能认出六个独立个体；稍微旋转，十二条棱便浮现出它们共同构成的整体。",
+        "exportLabel": "下载当前视角 SVG",
+        "exportAria": "下载当前角度的 SVG",
+        "canvasAria": "六个智能体组成的正八面体，可拖动或使用方向键旋转，按 Home 键回正",
+        "hint": "拖动图形或用方向键旋转（按住 Shift 微调，按 Home 回正）",
+        "groupAria": "标志视角",
+        "faceLabel": "正看六点",
+        "obliqueLabel": "斜看连线",
+        "playLabel": "播放动效",
+        "pauseLabel": "暂停动效",
+        "resumeLabel": "继续播放",
+        "specText": "正八面体 · 6 个顶点 · 12 条棱 · #00675B"
       },
       "notFound": {
         "code": "404 · 未找到页面 / PAGE NOT FOUND",

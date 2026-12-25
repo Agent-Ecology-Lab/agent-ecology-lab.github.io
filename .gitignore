@@ -8,3 +8,6 @@ __pycache__/
 Agent_Ecology_Lab_*
 .env
 .env.*
+.wrangler/
+worker/.wrangler/
+worker/.dev.vars

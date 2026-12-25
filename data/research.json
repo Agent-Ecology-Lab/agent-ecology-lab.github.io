@@ -1,20 +1,20 @@
 [
   {
     "id": "learning-self-improvement",
-    "levelEyebrow": "01 · Individual Agents",
+    "levelEyebrow": "01 · Micro · An Individual Agent",
     "title": "Learning & Self-Improvement",
-    "jumpLabel": "01 Learning",
-    "shortDescription": "Agent planning, feedback, and strategy revision.",
+    "jumpLabel": "01 Micro · Individual Agents",
+    "shortDescription": "Planning, reasoning, and decision-making under resource constraints.",
     "leadQuestion": "When should an agent gather more evidence, revise a strategy, or distrust retrieved experience?",
-    "description": "We study how resource-bounded AI agents combine agent planning, feedback, retrieved trajectories, and verification checks across multi-step tasks without mistaking surface similarity for transferable progress.",
+    "description": "At the Micro scale, we study how resource-bounded AI agents combine planning, reasoning, feedback, and retrieved trajectories across multi-step tasks without mistaking surface similarity for transferable progress.",
     "questions": [
       "When does a retrieved past trajectory accelerate multi-step search versus inducing negative transfer under changed observations?"
     ],
     "keywords": [
-      "Agent planning",
-      "Trajectory retrieval",
-      "Selective memory gating",
-      "Strategy revision"
+      "Planning",
+      "Reasoning",
+      "Decision-making",
+      "Selective memory gating"
     ],
     "featuredProjectSlugs": [
       "wsdm-agentic-search",
@@ -24,45 +24,45 @@
       "hou2026strategy"
     ],
     "zh": {
-      "levelEyebrow": "01 · 个体智能体",
+      "levelEyebrow": "01 · Micro · 单个智能体",
       "title": "学习与自我改进",
-      "jumpLabel": "01 学习与改进",
-      "shortDescription": "智能体规划、反馈利用与策略修订。",
+      "jumpLabel": "01 Micro · 单个智能体",
+      "shortDescription": "规划、推理与资源约束下的决策。",
       "leadQuestion": "智能体在何时应当继续取证、修订策略，或拒绝表面相似的历史经验？",
-      "description": "我们研究受限预算下的 AI 智能体如何在多步交互中结合智能体规划、反馈信号、历史轨迹检索与门控校验改进决策，区分可迁移经验与误导性示范。",
+      "description": "在微观（Micro）层次，我们研究受限预算下的单个 AI 智能体如何在多步交互中结合规划、推理、反馈信号与历史轨迹门控改进决策，区分可迁移经验与误导性示范。",
       "questions": [
         "跨任务检索到的历史示范何时加速多步搜索，何时又因初始观测状态不同而导致负迁移？"
       ],
       "keywords": [
-        "智能体规划",
-        "轨迹检索",
-        "选择性记忆门控",
-        "策略修订"
+        "规划",
+        "推理",
+        "决策",
+        "选择性记忆门控"
       ]
     },
     "order": 1,
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-confirmed research direction; consolidated single-layer format per AEL_Implementation.md."
+      "Aligned with Micro scale (An individual agent: Planning · Reasoning · Decision-making) in AEL-Teal."
     ]
   },
   {
     "id": "multi-agent-systems",
-    "levelEyebrow": "02 · Interactions",
+    "levelEyebrow": "02 · Meso · Agents & Principals",
     "title": "Multi-Agent Systems",
-    "jumpLabel": "02 Systems",
-    "shortDescription": "Agent behavior, cooperation, and strategic communication.",
-    "leadQuestion": "How do interacting LLM agents bargain, communicate, and adapt when counterparts also respond strategically?",
-    "description": "We analyze agent behavior across multi-round communication, strategic bargaining, and persuasion among interacting AI agents through controlled configuration comparisons and deterministic replay against responsive opponent families.",
+    "jumpLabel": "02 Meso · Agents & Principals",
+    "shortDescription": "Loyalty, negotiation, and opponent modeling across interacting agents.",
+    "leadQuestion": "How do interacting agents bargain, model counterparts, and remain loyal to their principals?",
+    "description": "At the Meso scale, we analyze relationships among agents and with the principals they represent—auditing loyalty, concession timing, opponent modeling, and persuasion through controlled comparisons and deterministic replay.",
     "questions": [
       "Which strategy changes actually alter executed multi-round actions and improve outcomes against strategic counterparts?"
     ],
     "keywords": [
-      "Multi-agent systems",
-      "Agent behavior",
-      "Sequential bargaining",
-      "Execution-auditing agent evaluation"
+      "Loyalty",
+      "Negotiation",
+      "Opponent modeling",
+      "Execution-auditing evaluation"
     ],
     "featuredProjectSlugs": [
       "glee-economic-games",
@@ -71,22 +71,23 @@
       "hi-hybrid-intelligence"
     ],
     "featuredPublicationIds": [
+      "hou2027task",
       "hou2026strategy"
     ],
     "zh": {
-      "levelEyebrow": "02 · 多主体交互",
+      "levelEyebrow": "02 · Meso · 智能体与委托关系",
       "title": "多智能体系统",
-      "jumpLabel": "02 多智能体系统",
-      "shortDescription": "智能体行为、合作竞争与策略通信。",
-      "leadQuestion": "当交互对手同样按策略演化时，智能体如何在多轮通信、议价与竞争中做出可靠决策？",
-      "description": "我们通过同身份受控配置对照与响应式对手离线回放，分析多智能体系统在多轮语言博弈中的智能体行为、序贯议价与说服交互。",
+      "jumpLabel": "02 Meso · 智能体互动",
+      "shortDescription": "忠诚度、谈判与对手建模。",
+      "leadQuestion": "当交互对手同样按策略调整时，智能体如何在多轮谈判中建模对手并维护委托人利益？",
+      "description": "在中观（Meso）层次，我们关注智能体之间及其与委托人的关系，通过同身份受控配置对照与响应式对手离线回放，审计多轮谈判中的忠诚度、让步节奏、对手建模与说服交互。",
       "questions": [
         "哪些策略与顾问改动真正改变了多轮博弈中的实际执行动作，并在策略性对手面前改善结果？"
       ],
       "keywords": [
-        "多智能体系统",
-        "智能体行为",
-        "序贯议价",
+        "忠诚度",
+        "谈判",
+        "对手建模",
         "执行审计评测"
       ]
     },
@@ -94,25 +95,25 @@
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-confirmed research direction; consolidated single-layer format per AEL_Implementation.md."
+      "Aligned with Meso scale (Relationships among agents and with their principals: Loyalty · Negotiation · Opponent Modeling) in AEL-Teal."
     ]
   },
   {
     "id": "agent-economies",
-    "levelEyebrow": "03 · Collective Systems",
+    "levelEyebrow": "03 · Macro · Collective Systems",
     "title": "Agent Economies",
-    "jumpLabel": "03 Economies",
-    "shortDescription": "Economic decision-making, agent evaluation, and agent ecology.",
-    "leadQuestion": "How do individual agent decisions aggregate into surplus division, loyalty to principals, and evidence-grounded financial outcomes?",
-    "description": "We study agent ecology and economic decision-making through empirical agent evaluation—measuring the utility, surplus division, and evidentiary provenance delegated AI agents deliver to human principals across simulated markets, bilateral negotiations, and structured financial workflows.",
+    "jumpLabel": "03 Macro · Agent Economies",
+    "shortDescription": "Markets, competition, welfare, and institutions formed by agents.",
+    "leadQuestion": "How do individual agent decisions aggregate into market competition, surplus division, welfare, and institutional outcomes?",
+    "description": "At the Macro scale, we study the economic systems formed by interacting AI agents—measuring surplus division, competition, supply-chain risk propagation, welfare, and evidentiary provenance across simulated markets and financial workflows.",
     "questions": [
       "How can task completion mask principal-agent loyalty failures or ungrounded financial judgments?"
     ],
     "keywords": [
-      "Economic decision-making",
-      "Agent evaluation",
-      "Principal-agent loyalty",
-      "Agent ecology"
+      "Market",
+      "Competition",
+      "Welfare",
+      "Institutions"
     ],
     "featuredProjectSlugs": [
       "glee-economic-games",
@@ -123,27 +124,27 @@
       "hou2027task"
     ],
     "zh": {
-      "levelEyebrow": "03 · 集体与经济系统",
+      "levelEyebrow": "03 · Macro · 集体经济系统",
       "title": "智能体经济",
-      "jumpLabel": "03 智能体经济",
-      "shortDescription": "经济决策、智能体评测与智能体生态。",
-      "leadQuestion": "个体智能体的微观决策如何汇聚为剩余分配、委托代理忠诚度与金融判断质量？",
-      "description": "我们结合实证智能体评测研究智能体生态与经济决策，以委托人真实效用与证据可追溯性为基准，在双边经济博弈与结构化金融工作流中评估 AI 智能体的忠诚度与集体结果。",
+      "jumpLabel": "03 Macro · 智能体经济",
+      "shortDescription": "市场、竞争、福利与制度。",
+      "leadQuestion": "个体智能体的微观决策如何汇聚为市场竞争、剩余分配、社会福利与制度结果？",
+      "description": "在宏观（Macro）层次，我们研究智能体共同构成的经济系统，以委托人真实效用、市场福利与证据可追溯性为基准，在双边经济博弈、多级供应链市场与结构化金融工作流中评估集体结果与制度规则。",
       "questions": [
         "任务表面完成如何掩盖委托代理剩余流失，或掩盖缺乏准入证据支撑的金融判断？"
       ],
       "keywords": [
-        "经济决策",
-        "智能体评测",
-        "委托代理忠诚度",
-        "智能体生态"
+        "市场",
+        "竞争",
+        "福利",
+        "制度"
       ]
     },
     "order": 3,
     "publish": true,
     "isExample": false,
     "sourceNotes": [
-      "User-confirmed research direction; consolidated single-layer format per AEL_Implementation.md."
+      "Aligned with Macro scale (Economies formed by agents: Market · Competition · Welfare · Institutions) in AEL-Teal."
     ]
   }
 ]
