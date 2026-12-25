@@ -16,7 +16,7 @@
   const game=id=>(labels.get(id)||labels.get("general"))[+en];
   root.innerHTML=`
     <style>
-      :host{color:var(--ael-ink);font:400 14px/1.5 var(--ael-sans);letter-spacing:normal}
+      :host{color:var(--ael-ink);font:400 13px/1.55 var(--ael-sans);letter-spacing:normal}
       :host([hidden]),[hidden]{display:none!important}
       *{box-sizing:border-box}
       a,button{background:none;color:var(--ael-green);border:0;text-decoration:none;cursor:pointer;font:inherit;padding:0}
@@ -26,16 +26,16 @@
       svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
       header,#all,#write,.meta,.controls{display:flex;align-items:center;gap:7px}
       header{min-height:40px}
-      #all{margin-right:auto;white-space:nowrap;font:400 18px/1.1 var(--ael-serif);letter-spacing:-.025em;color:var(--ael-ink)}
-      #all .talk{color:var(--ael-green);width:20px;height:20px}
+      #all{margin-right:auto;white-space:nowrap;font:400 16px/1.2 var(--ael-serif);letter-spacing:-.025em;color:var(--ael-ink)}
+      #all .talk{color:var(--ael-green);width:17px;height:17px}
       #all .arrow{width:12px;height:12px;color:var(--ael-green)}
-      #toggle{display:grid;place-items:center;min-width:27px;height:30px;border-radius:5px;color:#4c6862}
+      #toggle{display:grid;place-items:center;min-width:27px;height:30px;border-radius:3px;color:#4c6862}
       #toggle:hover{background:#e5f0e9}
       #toggle[aria-expanded="false"] svg{transform:rotate(180deg)}
-      #write{font-size:13px;gap:5px;white-space:nowrap;min-height:34px}
+      #write{font-size:12.5px;gap:5px;white-space:nowrap;min-height:34px}
       #write svg{width:14px;height:14px}
       #posts{display:grid;min-width:0}
-      article{min-width:0;padding:13px 0;border-top:1px solid #cfddd6;overflow:hidden}
+      article{min-width:0;padding:11px 0;border-top:1px solid #cfddd6;overflow:hidden}
       .meta{font-size:12px;color:#586b65;min-width:0}
       bdi{color:var(--ael-green);max-width:54%;font-weight:500}
       bdi,.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -44,20 +44,20 @@
       .snippet{margin-top:5px;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;unicode-bidi:plaintext}
       #empty{color:#566b65;line-height:1.65}
       form{padding:12px 0 2px;min-width:0}
-      input,textarea{width:100%;border:1px solid #aec8c0;border-radius:5px;background:white;padding:8px 10px;color:var(--ael-ink);font:inherit;display:block;min-width:0}
+      input,textarea{width:100%;border:1px solid #aec8c0;border-radius:3px;background:white;padding:8px 10px;color:var(--ael-ink);font:inherit;display:block;min-width:0}
       textarea{resize:vertical;min-height:78px;max-height:40vh;margin:9px 0}
       input:focus-visible,textarea:focus-visible{outline:1px solid var(--ael-green);outline-offset:0}
       label{display:block;font-size:13px;color:var(--ael-green)}
       .controls{justify-content:flex-end;margin-top:10px;gap:14px;font-size:13px}
-      #submit{background:var(--ael-green);border-radius:5px;padding:7px 17px;color:#fff}
+      #submit{background:var(--ael-green);border-radius:3px;padding:7px 17px;color:#fff}
       #submit:enabled:hover{background:#004f48;text-decoration:none}
       #privacy{color:#52645f;font-size:12px;margin-top:8px}
       #status:not(:empty){color:var(--ael-green);font-size:13px;margin:7px 0}
       #status[data-error=true]{color:#994119}
       @media(min-width:1240px){
-        :host(:not([folded])) aside{border-top:2px solid var(--ael-green);border-bottom:1px solid #becfca;background:#f0f5f0;padding:4px 15px 5px}
+        :host(:not([folded])) aside{border-top:1px solid var(--ael-green);border-bottom:1px solid #becfca;background:#f4f7f3;padding:4px 15px 5px}
         :host(:not([folded])) header{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0;padding-top:3px}
-        :host(:not([folded])) #write{grid-area:2/1/3/3;justify-content:center;border:1px solid #8bb2a6;border-radius:5px;background:var(--ael-paper);margin:9px 0 10px}
+        :host(:not([folded])) #write{grid-area:2/1/3/3;justify-content:center;border:1px solid #8bb2a6;border-radius:3px;background:var(--ael-paper);margin:9px 0 10px}
         :host(:not([folded])) #write:hover{background:#e1eee6;text-decoration:none}
         :host(:not([folded])) #empty{padding:6px 0 11px;font-size:13px}
         :host(:not([folded])) form{border-top:1px solid #cfddd6;margin:8px 0}
@@ -68,7 +68,7 @@
       @media(max-width:1239px){
         aside{border-bottom:1px solid #c1d3cb;padding:7px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:19px;align-items:center}
         header{display:contents}
-        #all{grid-area:1/1/2/2;font-size:16px}
+        #all{grid-area:1/1/2/2;font-size:15px}
         #posts,#empty{grid-area:1/2/2/3}
         #write{grid-area:1/3/2/4;margin-right:38px;justify-self:end}
         #toggle{grid-area:1/3/2/4;justify-self:end}

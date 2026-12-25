@@ -7,7 +7,7 @@ const word = pair => pair[+en];
 const money = n => "$"+n.toLocaleString("en-US");
 const game = id => games.find(g=>g.id===id);
 const text = {
-  games:["游戏","Games"],review:["练习记录","Practice log"],guide:["参赛指南","Compete"],lab:["实验室主页","Lab home"],
+  games:["游戏","Games"],review:["练习记录","Practice log"],guide:["参赛指南","Compete"],lab:["实验室","Lab"],
   lang:["EN","中文"],projects:["研究项目","Research"],
   headline:["一万美元，怎么分？","Split the $10,000 prize."],
   subtitle:["拖动滑杆，决定你和对方各拿多少。若对方拒绝，下一轮你的份额就打九折。","Move the slider to split the prize. If your opponent rejects your offer, your share loses 10% of its value next round."],
