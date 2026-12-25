@@ -53,46 +53,86 @@
       window.dispatchEvent(new CustomEvent("ael:feedback-context",{
         detail:{enabled:gamePage,topic:topic||"general",language:lang}
       }));
+      const labHome="https://agent-ecology-lab.github.io/"+(lang==="zh"?"zh/":"");
       const item=(key,route,zh,en)=>'<a id="'+key+'" href="'+url(route)+'"'+(current===key?' aria-current="page"':'')+'>'+t(zh,en)+'</a>';
       shadow.innerHTML=`
       <style>
-        :host{display:block;position:relative;color:var(--ael-ink);background:var(--ael-paper);font:400 16px/1.5 var(--ael-sans);-webkit-font-smoothing:antialiased}
-        :host:after{content:"";position:absolute;bottom:0;left:50%;width:var(--ael-game-span,min(90vw,1300px));height:1px;transform:translateX(-50%);background:var(--ael-rule)}
-        header,.brand,nav{display:flex;align-items:center}
-        header{width:var(--ael-game-span,min(86%,1240px));margin:auto;min-height:clamp(65px,5.25vw,78px);gap:clamp(16px,1.9vw,28px)}
-        .brand{gap:10px;margin-right:auto;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.045em;white-space:nowrap}
-        .brand img{transition:transform .55s ease}
-        .brand:hover img{transform:rotate(120deg)}
-        .brand i{color:var(--ael-green);font:italic 400 1em/1.1 var(--ael-serif);letter-spacing:-.048em;padding-left:20px;margin-left:8px;border-left:1px solid var(--ael-rule)}
-        nav{gap:clamp(20px,2vw,36px);white-space:nowrap}
-        a,button{background:none;color:inherit;text-decoration:none;cursor:pointer;font:inherit;letter-spacing:-.012em;border:0;padding:0}
-        nav a,button{position:relative;padding:12px 0}
-        a:focus-visible,button:focus-visible{outline:2px solid var(--ael-green);outline-offset:3px}
+        :host{display:block;color:var(--ael-ink);background:var(--ael-paper);font:400 13.5px/1.5 var(--ael-sans);-webkit-font-smoothing:antialiased}
+        header,.brand,nav,.identity,.tools{display:flex;align-items:center}
+        header{width:var(--ael-game-span,var(--ael-content));margin:auto;min-height:60px;gap:clamp(17px,1.85vw,28px);border-bottom:1px solid #b3c9c3}
+        a,button{background:none;color:inherit;text-decoration:none;cursor:pointer;font:inherit;border:0;padding:0;white-space:nowrap}
+        a:focus-visible,button:focus-visible{outline:2px solid var(--ael-green);outline-offset:2px}
+        .brand{margin-right:auto;font-size:17px}
+        .identity{gap:8px;letter-spacing:-.034em;min-height:42px}
+        .identity img{transition:transform .55s ease}
+        .identity:hover img{transform:rotate(120deg)}
+        #workshop{padding:10px 0;display:flex;align-items:center;color:var(--ael-green)}
+        #workshop:before,#lang:before{content:"";height:1em;width:1px;background:#b4ccc5}
+        #workshop:before{margin:0 15px}
+        .brand i{font:italic 400 1.03em/1.2 var(--ael-serif);letter-spacing:-.025em}
+        nav{gap:clamp(17px,1.85vw,28px);align-self:stretch}
+        nav a,.tools a,#lang{display:flex;align-items:center;position:relative;min-height:38px;letter-spacing:.005em}
+        nav a{height:100%}
         [aria-current],a:hover,button:hover{color:var(--ael-green)}
-        [aria-current]:after{content:"";position:absolute;bottom:1px;left:0;width:100%;height:2px;background:var(--ael-green)}
-        #lang{padding-left:clamp(16px,1.9vw,28px)}
-        #lang:before{content:"";position:absolute;width:1px;height:15px;left:0;top:calc(50% - 7px);background:var(--ael-rule)}
-        @media(max-width:1230px){header{width:90%;gap:15px}nav{font-size:14px;gap:18px}.brand{font-size:18px}.brand i{padding-left:13px;margin-left:3px}}
-        @media(max-width:1010px){header{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:8px}.brand{min-height:43px}nav{grid-row:2;grid-column:1/-1;gap:clamp(18px,4vw,36px);overflow:auto;scrollbar-width:none}#lang{grid-column:2;grid-row:1;font-size:14px;padding:8px 0}#lang:before{display:none}nav a{padding:9px 0 11px}.brand img{width:28px;height:28px}}
-        @media(max-width:550px){nav{justify-content:space-between;gap:10px;font-size:14px}.brand{font-size:17px;gap:7px}.brand i{font-size:17px}.brand img{width:25px;height:25px}:host(:lang(en)) nav{font-size:13px}}
-        @media(max-width:550px){#lab{display:none}}
-        @media(max-width:435px){nav{gap:8px;justify-content:space-between}.brand{font-size:16px}.brand i{font-size:16px;padding-left:10px}}
-        @media(max-width:355px){.brand i{font-size:14px;padding-left:7px;margin-left:0}.brand{font-size:14px;gap:6px}nav{font-size:13px}}
-        @media(max-width:410px){:host(:lang(en)) nav{font-size:12px;gap:6px}}
-        @media(max-width:365px){:host(:lang(en)) nav{font-size:11px;gap:4px;letter-spacing:-.02em}}
-        @media(prefers-reduced-motion:reduce){.brand img{transition:none}}
+        [aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--ael-green)}
+        #lang:before{margin:0 clamp(14px,1.45vw,22px)}
+        #lang{font-size:13px}
+        @media(max-width:1040px){
+          header{gap:17px;min-height:56px}
+          .brand{font-size:16px}
+          .identity img{width:25px;height:25px}
+          #workshop:before{margin:0 11px}
+          nav,.tools{font-size:13px}
+        }
+        @media(max-width:880px){
+          header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;padding-top:4px}
+          nav{grid-column:1/-1;grid-row:2;gap:clamp(14px,5vw,39px)}
+          nav a{padding:0;min-height:37px}
+          .tools{grid-column:2;grid-row:1}
+          #lang:before{margin:0 12px}
+        }
+        @media(max-width:540px){
+          .brand{font-size:15px}
+          .identity{gap:6px}
+          .identity img{width:23px;height:23px}
+          #workshop:before{margin:0 10px}
+          nav{justify-content:space-between;gap:4px}
+          .tools,#lang{font-size:12.5px}
+          #lang:before{margin:0 10px}
+        }
+        @media(max-width:389px){
+          .brand{font-size:14px}
+          .identity img{width:21px;height:21px}
+          #lang:before,#workshop:before{margin:0 8px}
+          nav{font-size:12px}
+        }
+        @media(max-width:359px){
+          .brand{font-size:13.5px}
+          .identity{gap:4px}
+          .identity img{width:20px;height:20px}
+          #workshop:before,#lang:before{margin:0 6px}
+          .tools,#lang{font-size:12px}
+          nav{overflow-x:auto;scrollbar-width:none;gap:7px}
+          nav a[aria-current]:after{bottom:0}
+        }
+        @media(prefers-reduced-motion:reduce){.identity img{transition:none}}
       </style>
       <header>
-        <a class="brand" href="${url("/")}"><img src="${url("/mark.svg")}" width="34" height="34" alt="">Agent Ecology Lab<i>Workshop</i></a>
+        <div class="brand">
+          <a class="identity" href="${labHome}" rel="noreferrer"><img src="${url("/mark.svg")}" width="27" height="27" alt="">Agent Ecology Lab</a>
+          <a id="workshop" href="${url("/")}"><i>Workshop</i></a>
+        </div>
         <nav aria-label="${t("游戏平台","Workshop")}">
           ${item("games","/","游戏","Games")}
           ${item("rankings","/rankings/","排行榜","Rankings")}
           ${item("me","/me/","我的对局","My games")}
           ${item("feedback","/feedback/"+(topic?"?topic="+topic:""),"留言板","Feedback")}
           ${item("guide","/?guide=1","参赛指南","Compete")}
-          <a id="lab" href="https://agent-ecology-lab.github.io/${lang==="zh"?"zh/":""}" target="_blank" rel="noopener noreferrer">${t("实验室主页","Lab home")}</a>
         </nav>
-        <button id="lang" type="button" aria-label="${t("Switch to English","切换至中文")}">${t("EN","中文")}</button>
+        <div class="tools">
+          <a id="lab" href="${labHome}" rel="noreferrer">${t("实验室","Lab")}</a>
+          <button id="lang" type="button" aria-label="${t("Switch to English","切换至中文")}">${t("EN","中文")}</button>
+        </div>
       </header>`;
       shadow.getElementById("lang").onclick=()=>{
         writeLanguage(lang==="en"?"zh":"en");

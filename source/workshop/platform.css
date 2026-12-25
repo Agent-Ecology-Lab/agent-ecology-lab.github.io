@@ -1,3 +1,5 @@
+@import url("./workshop-glee.css");
+@import url("./workshop-scml.css");
 @font-face{font-family:AELInter;src:url("fonts/Inter_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:AELFraunces;src:url("fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:AELFraunces;font-style:italic;src:url("fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-display:swap}
@@ -5,16 +7,17 @@ html.ael-unified{
   --ael-sans:AELInter,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   --ael-serif:AELFraunces,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
   --ael-ink:#182321;--ael-paper:#fbfbf8;--ael-green:#00675b;--ael-rule:#96b7b1;
+  --ael-content:min(86vw,1120px);
   background:var(--ael-paper)
 }
 html.ael-unified body>.mast{display:none!important}
 ael-navigation{display:block}
+@media(max-width:1120px){
+  html.ael-unified{--ael-content:90vw}
+}
 
 /* Give the preview its own column. No fixed overlay on the game surface. */
-.ael-with-mini ael-mini-board{display:block;width:min(86%,1240px);margin:0 auto;min-width:0}
-@media(max-width:1120px){
-  .ael-with-mini ael-mini-board{width:90%}
-}
+.ael-with-mini ael-mini-board{display:block;width:var(--ael-content);margin:0 auto;min-width:0}
 @media(min-width:1240px){
   html.ael-with-mini:not(.ael-mini-folded){
     --ael-game-span:min(92vw,1520px);
@@ -31,7 +34,6 @@ ael-navigation{display:block}
     & > #root .page{width:100%;max-width:none}
     & > #root .glee-setup{column-gap:clamp(24px,3vw,48px)}
     & > #root .glee-intro{padding-right:22px}
-    & > #root .glee-intro h1{font-size:clamp(36px,3.42vw,54px)}
     & > .factory-rail{grid-area:2/2/3/3;min-width:0}
     & > #app{grid-area:3/2/4/3;min-width:0}
     & > .factory-rail nav,& > #app{width:100%;margin:0}
