@@ -35,6 +35,7 @@ class Document(HTMLParser):
         self.current_heading_parts: list[str] = []
         self.mains = 0
         self.canonical = ""
+        self.playground = ""
         self.alternates: dict[str, str] = {}
         self.meta: dict[str, str] = {}
         self.meta_list: list[tuple[str, str]] = []
@@ -57,6 +58,7 @@ class Document(HTMLParser):
             self.ids.append(data["id"] or "")
         if tag == "html":
             self.lang = data.get("lang") or ""
+            self.playground = data.get("data-playground") or ""
         if tag == "head":
             self.in_head = True
         if tag == "svg":
@@ -251,6 +253,27 @@ def main() -> None:
 
     raw_pages = {path.resolve(): path.read_text(encoding="utf-8") for path in root.rglob("*.html")}
     pages = {path: Document(txt) for path, txt in raw_pages.items()}
+    # The non-indexed handoff page has no site navigation, language alternates or sitemap entry.
+    redirect_path = root / "playground/index.html"
+    redirect = pages.pop(redirect_path, None)
+    navigation = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))["navigation"]
+    configured = next((item["url"] for item in navigation if item["id"] == "playground"), "")
+    if configured and not redirect:
+        errors.append("Missing /playground/ redirect")
+    if redirect:
+        target = redirect.playground
+        local_preview = root.is_relative_to(ROOT / ".preview") and urlparse(target).hostname in {
+            "localhost", "127.0.0.1", "::1"
+        }
+        if not target or (target != configured and not local_preview):
+            errors.append("Playground redirect does not match the configured destination")
+        if redirect.meta.get("referrer") != "no-referrer" or redirect.meta.get("robots") != "noindex,follow":
+            errors.append("Playground redirect must suppress referrers and indexing")
+        if redirect.links != [("a", target + "?lang=en"), ("a", target + "?lang=zh")]:
+            errors.append("Playground redirect needs direct English and Chinese fallback links")
+        if "location.replace(" not in raw_pages[redirect_path]:
+            errors.append("Playground redirect must replace the history entry")
+
     home = pages.get((root / "index.html").resolve())
     if home is None:
         raise SystemExit("Verification failed: generated index.html is missing")
@@ -314,6 +337,10 @@ def main() -> None:
             errors.append(f"{label}: missing interactive masthead .logoframe canvas")
 
         expected_lang = "zh-CN" if label.startswith("zh/") else "en"
+        if redirect:
+            lang = "zh" if label.startswith("zh/") else "en"
+            if doc.links.count(("a", f"{base}/playground/?lang={lang}")) != 2:
+                errors.append(f"{label}: expected localized Playground links in header and footer")
         if doc.lang != expected_lang:
             errors.append(f"{label}: expected html lang={expected_lang}, got {doc.lang}")
         page_title = "".join(doc.title_parts).strip()
@@ -621,8 +648,9 @@ def main() -> None:
         if p.relative_to(root).as_posix() != "zh/404.html"
         and p.relative_to(root).as_posix().startswith("zh/")
     )
+    extra = " + /playground/ redirect" if redirect else ""
     print(
-        f"PASS: {len(pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html + zh/404.html); "
+        f"PASS: {len(raw_pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html + zh/404.html{extra}); "
         "Warm Paper & Etched Teal (#FAFAF7/#00675B) tokens, self-hosted Inter & Fraunces fonts, 3D octahedron marks, "
         "3-scale hero, news dialogs & Featured Research spotlight, canonical/hreflang, JSON-LD, local links & sitemap all valid."
     )

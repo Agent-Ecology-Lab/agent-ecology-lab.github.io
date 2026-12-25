@@ -80,6 +80,12 @@
       "path": "/#news"
     },
     {
+      "id": "playground",
+      "label": "Playground",
+      "labelZh": "游戏厅",
+      "url": "https://67.216.201.89/"
+    },
+    {
       "id": "contact",
       "label": "Contact",
       "labelZh": "联系",

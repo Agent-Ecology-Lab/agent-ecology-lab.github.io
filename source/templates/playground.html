@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-playground="${target}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,follow">
+  <title>Playground | Agent Ecology Lab</title>
+  <script>
+    const target = new URL(document.documentElement.dataset.playground);
+    const lang = new URLSearchParams(location.search).get("lang");
+    if (lang === "en" || lang === "zh") target.searchParams.set("lang", lang);
+    location.replace(target.href);
+  </script>
+  <style>
+    body { margin: 12vh auto; padding: 0 1.5rem; max-width: 34rem; background: #fafaf7; color: #202826; font: 1.1rem/1.6 system-ui, sans-serif; }
+    h1 { font-size: 1.6rem; }
+    a { color: #00675b; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Agent Ecology Lab Playground</h1>
+    <p><a href="${target}?lang=en" rel="noreferrer">Open Playground in English</a></p>
+    <p lang="zh-CN"><a href="${target}?lang=zh" rel="noreferrer">进入中文游戏厅</a></p>
+  </main>
+</body>
+</html>
