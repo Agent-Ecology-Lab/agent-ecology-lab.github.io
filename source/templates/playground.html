@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-playground="${target}">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,follow">
-  <title>Playground | Agent Ecology Lab</title>
+  <title>Agent Workshop | Agent Ecology Lab</title>
   <script>
-    const target = new URL(document.documentElement.dataset.playground);
+    const target = new URL("../workshop/", location.href);
     const lang = new URLSearchParams(location.search).get("lang");
     if (lang === "en" || lang === "zh") target.searchParams.set("lang", lang);
     location.replace(target.href);
@@ -20,9 +20,9 @@
 </head>
 <body>
   <main>
-    <h1>Agent Ecology Lab Playground</h1>
-    <p><a href="${target}?lang=en" rel="noreferrer">Open Playground in English</a></p>
-    <p lang="zh-CN"><a href="${target}?lang=zh" rel="noreferrer">进入中文游戏厅</a></p>
+    <h1>Agent Workshop · 智能体工坊</h1>
+    <p><a href="../workshop/?lang=en" rel="noreferrer">Open Agent Workshop in English</a></p>
+    <p lang="zh-CN"><a href="../workshop/?lang=zh" rel="noreferrer">进入智能体工坊（中文）</a></p>
   </main>
 </body>
 </html>

@@ -9,7 +9,7 @@ Official website of **Agent Ecology Lab (AEL)** — an independent research grou
 - **Warm Paper & Etched Teal editorial system (`#FAFAF7` / `#00675B` / `#202826`)** with self-hosted `Inter` and `Fraunces` WOFF typography (`source/assets/fonts/`, SIL Open Font License 1.1).
 - **Six-dot regular-octahedron brand identity** (`source/assets/brand/AEL-Octahedron.svg`, `AEL-Oblique.svg`, `AEL-Wordmark.svg`, `AEL-Octahedron.png`, `AEL-GitHub.png`, adaptive `favicon.svg` + `favicon.ico`, and `og-cover.png`). The masthead lockup renders a live Canvas 2D projection that rotates smoothly from the front six-dot hexagon (`850 ms`) to the oblique 12-edge octahedron on hover or keyboard focus and returns in `900 ms`, plus an interactive 3D explorer and SVG exporter at `/logo/` (`/zh/logo/`).
 - **Three-scale interactive homepage**: switches seamlessly across **Micro** (an individual agent planning under constraints), **Meso** (relationships among agents and their principals: loyalty, negotiation, opponent modeling), and **Macro** (economies formed by agents around an emerging 3D particle sphere), paired with ambient edge particle ribbons (`source/assets/ael-particles.js`), Frontier Lab News modal digests (`data/news.json`), and a modular **Featured Research spotlight column** (`data/featured-research.json` + `source/templates/featured/*.svg`).
-- **Zero external runtime dependencies**: built with the Python 3 standard library (`build.py` + `verify.py`), static semantic HTML, `source/assets/design-tokens.css`, `source/assets/styles.css`, and progressive-enhancement `source/assets/app.js`.
+- **Offline site build** uses the Python 3 standard library (`build.py` + `verify.py`), static semantic HTML, `source/assets/design-tokens.css`, `source/assets/styles.css`, and progressive-enhancement `source/assets/app.js`.
 - **Bilingual routes**: English root (`/`, `/research/`, `/projects/`, `/people/`, `/publications/`, `/contact/`, `/logo/`, `/projects/[slug]/`, `/404.html`) and matching Chinese counterparts under `/zh/`.
 - **Single source of truth**: structured JSON files in `data/` (`site.json`, `featured-research.json`, `research.json`, `people.json`, `projects.json`, `publications.json`, `news.json`). Only records with `"publish": true` and `"isExample": false` are rendered.
 
@@ -24,6 +24,14 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
 Then open `http://127.0.0.1:8765/` (English) or `http://127.0.0.1:8765/zh/` (Chinese).
+
+## Agent Workshop · 智能体工坊
+
+The site serves [Agent Workshop](https://agent-ecology-lab.github.io/workshop/) directly from GitHub Pages. The header and footer use `/workshop/?lang=en` or `/workshop/?lang=zh`. Previous `/playground/` links stay on the site, preserve only the supported language and offer both languages when JavaScript is disabled.
+
+The website build copies the public browser bundle from `source/workshop/` to `dist/workshop/` without downloading dependencies. To update the interface, replace the complete bundle, including the third-party notices and font licenses. Keep game servers, databases, credentials and source maps outside this directory. The build checks file types and required routes. Review new browser code and assets before publishing.
+
+For previews mounted below the domain root, pass `--base-path /lab` to `build.py` and serve the output under `/lab/`. The builder adjusts the workshop base path in HTML. Live sessions, rankings and feedback use a separate HTTPS API, so local static verification does not establish server availability.
 
 ## Updating Content
 
@@ -47,3 +55,5 @@ After editing any file in `data/`:
 ## License
 
 Website scaffold code is released under the [MIT License](LICENSE). Self-hosted `Inter` and `Fraunces` fonts are distributed under the [SIL Open Font License 1.1](source/assets/fonts/OFL.txt). Brand marks, research papers, and project contents retain their respective rights and licenses.
+
+The workshop bundle includes [third-party notices](source/workshop/THIRD-PARTY-NOTICES.txt) and font licenses for [Inter](source/workshop/fonts/inter-OFL.txt) and [Fraunces](source/workshop/fonts/fraunces-OFL.txt).

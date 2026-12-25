@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import html
-from ipaddress import ip_address
 import json
 from pathlib import Path
 import re
@@ -133,27 +132,6 @@ def require_web_url(value: object, field: str) -> None:
         raise ValueError(f"{field}: expected an absolute http(s) URL")
 
 
-def playground_url(value: str, override: str | None) -> str:
-    """Keep loopback links out of site.json, while allowing local previews."""
-    url = value if override is None else override
-    if not url:
-        return ""
-    require_web_url(url, "navigation.playground.url")
-    parts = urlparse(url)
-    host = (parts.hostname or "").rstrip(".")
-    if not host or parts.username is not None or parts.port == 0 or re.search(r"[\s\\?#]", url):
-        raise ValueError("Playground needs a base URL without credentials, query or fragment")
-    try:
-        local = ip_address(host).is_loopback
-    except ValueError:
-        local = host == "localhost" or host.endswith(".localhost")
-    if local and override is None:
-        raise ValueError("Use --playground-url for a local preview")
-    if not local and parts.scheme != "https":
-        raise ValueError("Public Playground URLs must use HTTPS")
-    return url
-
-
 def require_bool(record: dict, key: str, context: str) -> bool:
     val = record.get(key)
     if not isinstance(val, bool):
@@ -252,6 +230,9 @@ def validate_data(
         raise ValueError("site.name must be 'Agent Ecology Lab'")
     if site.get("defaultShowExamples") is not False:
         raise ValueError("site.defaultShowExamples must be false in production")
+    workshop = [item.get("path") for item in site["navigation"] if item["id"] == "workshop"]
+    if workshop != ["/workshop/"]:
+        raise ValueError("Expected one local Agent Workshop navigation entry")
     require_web_url(site.get("siteOrigin"), "site.siteOrigin")
     parsed_origin = urlparse(site["siteOrigin"])
     if parsed_origin.path not in {"", "/"} or parsed_origin.query or parsed_origin.fragment:
@@ -2183,10 +2164,8 @@ class SiteBuilder:
         for item in self.site["navigation"]:
             nid = item["id"]
             label = item["labelZh"] if lang == "zh" else item["label"]
-            if nid == "playground":
-                if not item["url"]:
-                    continue
-                href = f"{self.base}/playground/?lang={lang}"
+            if nid == "workshop":
+                href = f'{self.base}{item["path"]}?lang={lang}'
                 current = ""
             elif nid == "news":
                 href = "#news" if page_id == "home" else f'{self.page_path(lang, "home")}#news'
@@ -2194,9 +2173,8 @@ class SiteBuilder:
             else:
                 href = self.page_path(lang, nid)
                 current = ' aria-current="page"' if (not is_404 and active_nav == nid) else ""
-            privacy = ' rel="noreferrer"' if nid == "playground" else ""
-            nav_items.append(f'<a href="{esc(href)}"{privacy}{current}>{esc(label)}</a>')
-            footer_nav_items.append(f'<a href="{esc(href)}"{privacy}>{esc(label)}</a>')
+            nav_items.append(f'<a href="{esc(href)}"{current}>{esc(label)}</a>')
+            footer_nav_items.append(f'<a href="{esc(href)}">{esc(label)}</a>')
 
         if is_404:
             alternates = ""
@@ -2309,6 +2287,42 @@ class SiteBuilder:
         )
 
 
+WORKSHOP_ROUTES = ("", "glee", "bell", "scml", "rankings", "feedback", "me")
+WORKSHOP_NOTICES = {
+    Path("THIRD-PARTY-NOTICES.txt"), Path("fonts/inter-OFL.txt"), Path("fonts/fraunces-OFL.txt"),
+}
+WORKSHOP_EXTENSIONS = {
+    ".html", ".css", ".js", ".mjs", ".png", ".jpg", ".jpeg", ".webp", ".svg",
+    ".ico", ".gif", ".avif", ".woff", ".woff2", ".ttf", ".otf",
+}
+
+
+def workshop_files(source: Path, base: str) -> dict[Path, bytes]:
+    """Package only the published browser bundle, never the game servers or local state."""
+    if source.is_symlink() or not source.is_dir():
+        raise ValueError(f"Expected a real Agent Workshop directory at {source}")
+    files = {}
+    for path in sorted(source.rglob("*")):
+        relative = path.relative_to(source)
+        if path.is_symlink() or any(part.startswith(".") for part in relative.parts):
+            raise ValueError(f"Hidden file or symlink in Agent Workshop: {relative}")
+        if path.is_dir():
+            continue
+        if not path.is_file() or (path.suffix not in WORKSHOP_EXTENSIONS and relative not in WORKSHOP_NOTICES):
+            raise ValueError(f"Unexpected file in Agent Workshop: {relative}")
+        content = path.read_bytes()
+        if path.suffix == ".html":
+            content = content.replace(
+                b'data-workshop-base="/workshop/"', f'data-workshop-base="{base}/workshop/"'.encode()
+            )
+        files[relative] = content
+    entries = {Path(route) / "index.html" for route in WORKSHOP_ROUTES}
+    for required in sorted(entries | WORKSHOP_NOTICES):
+        if not files.get(required):
+            raise ValueError(f"Missing Agent Workshop file: {required}")
+    return files
+
+
 def prepare_output(output: Path) -> None:
     if output.is_symlink():
         raise ValueError("Output must not be a symlink")
@@ -2338,7 +2352,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="dist", help="Generated output directory inside the repository")
     parser.add_argument("--site-url", help="Override siteOrigin, e.g. http://127.0.0.1:8765")
-    parser.add_argument("--playground-url", help="Override Playground link, e.g. http://127.0.0.1:8790/")
     parser.add_argument("--base-path", help="Override URL basePath prefix, e.g. /lab-preview")
     parser.add_argument("--google-site-verification", help="Override Google Search Console HTML verification token")
     args = parser.parse_args()
@@ -2360,11 +2373,6 @@ def main() -> None:
 
     if args.site_url is not None:
         site["siteOrigin"] = args.site_url
-    playground_target = ""
-    for item in site["navigation"]:
-        if item["id"] == "playground":
-            playground_target = playground_url(item.get("url", ""), args.playground_url)
-            item["url"] = playground_target
     if args.base_path is not None:
         site["basePath"] = args.base_path
     if args.google_site_verification is not None:
@@ -2373,6 +2381,7 @@ def main() -> None:
     validate_data(site, research, people, projects, publications, news, featured_research)
     builder = SiteBuilder(site, research, people, projects, publications, news, featured_research)
 
+    workshop = workshop_files(SOURCE_DIR / "workshop", builder.base)
     output = Path(args.output)
     if not output.is_absolute():
         output = ROOT / output
@@ -2481,11 +2490,13 @@ def main() -> None:
     (output / "zh").mkdir(parents=True, exist_ok=True)
     (output / "zh" / "404.html").write_text(not_found_zh, encoding="utf-8")
 
-    if playground_target:
-        template = Template((SOURCE_DIR / "templates/playground.html").read_text(encoding="utf-8"))
-        dest = output / "playground/index.html"
+    legacy = output / "playground/index.html"
+    legacy.parent.mkdir(parents=True)
+    shutil.copyfile(SOURCE_DIR / "templates/playground.html", legacy)
+    for relative, content in workshop.items():
+        dest = output / "workshop" / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(template.substitute(target=esc(playground_target)), encoding="utf-8")
+        dest.write_bytes(content)
 
     lastmod = detect_git_lastmod()
     lastmod_xml = f"\n    <lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""
@@ -2518,7 +2529,7 @@ def main() -> None:
     )
     (output / ".nojekyll").write_text("", encoding="utf-8")
 
-    extra = " + /playground/ redirect" if playground_target else ""
+    extra = " + Agent Workshop + /playground/ redirect"
     print(f"Built {len(sitemap_entries)} indexable bilingual pages + 404.html + zh/404.html{extra} in {output}")
     print(f"Canonical site: {builder.absolute(builder.base + '/')}")
 
