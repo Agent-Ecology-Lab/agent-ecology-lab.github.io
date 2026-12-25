@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 385" fill="none">
+  <defs>
+    <linearGradient id="slab" x1=".14" y1="0" x2=".72" y2="1">
+      <stop stop-color="#f9fdff"/><stop offset="1" stop-color="#c2d9f4"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1=".18" x2=".75" y2=".9">
+      <stop stop-color="#d9e9ff"/><stop offset="1" stop-color="#a1bfea"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x2=".17" y2="1">
+      <stop stop-color="#548bff"/><stop offset="1" stop-color="#2457e7"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#315de2"/><stop offset="1" stop-color="#153996"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#142e64"/><stop offset=".6" stop-color="#265598"/><stop offset="1" stop-color="#51a8e2"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#9dbbe3"/><stop offset=".12" stop-color="#eaf6ff"/><stop offset=".29" stop-color="white"/>
+      <stop offset=".55" stop-color="#dcecff"/><stop offset=".78" stop-color="#a4c2ec"/><stop offset="1" stop-color="#648cbf"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#ec8526"/><stop offset=".28" stop-color="#ffd17a"/><stop offset=".54" stop-color="#ffad35"/><stop offset="1" stop-color="#d56d25"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#edf5ff"/><stop offset=".8" stop-color="#ccdff4"/><stop offset="1" stop-color="#e3edf9"/>
+    </linearGradient>
+    <pattern id="paving" width="48" height="21.6" patternUnits="userSpaceOnUse">
+      <path d="M0 0L48 21.6M0 21.6L48 0" stroke="#91add6" stroke-width=".65" opacity=".38"/>
+    </pattern>
+    <pattern id="shutter" width="42" height="4" patternUnits="userSpaceOnUse">
+      <rect width="42" height="4" fill="#c2d9f5"/><path d="M0 0H42" stroke="#6689bd" stroke-width="1.5"/>
+    </pattern>
+    <filter id="drop" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <g id="parcel" stroke="#713f29" stroke-width=".7" stroke-linejoin="round">
+      <path d="M-12-5.4L0 0V-13L-12-18.4Z" fill="#ffb43e"/>
+      <path d="M12-5.4L0 0V-13L12-18.4Z" fill="#db7825"/>
+      <path d="M-12-18.4L0-13 12-18.4 0-23.8Z" fill="#ffda84"/>
+      <path d="M-8.2-20.1L3.8-14.7V-10.3L8.2-12.3V-16.7L-3.8-22.1Z" fill="#fff5cb" stroke="none"/>
+      <path d="M-9.6-14.5L-4-12V-8.5L-9.6-11Z" fill="white" stroke="none"/>
+    </g>
+    <g id="tree" stroke-linejoin="round">
+      <path d="M-7 1L3 4 23-6 11-10Z" fill="#648ac4" opacity=".32"/>
+      <path d="M0 0V-13" stroke="#244566" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0-7C-8-7-11-13-10-21S-4-42 0-43C5-43 10-29 10-20C10-12 6-7 0-7Z" fill="#178789" stroke="#215673" stroke-width="1"/>
+      <path d="M-1-41Q-9-27-9-19Q-8-12-4-10C1-16 3-27-1-41Z" fill="#3bb9ad"/>
+      <path d="M6-32C12-16 4-13 0-8Q11-9 9-23Z" fill="#1b6682"/>
+    </g>
+    <g id="stack" stroke="#294c87" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-14 0L-10-119H10L14 0C14 9-14 9-14 0Z" fill="url(#steel)"/>
+      <path d="M-10.5-110C-10.5-104 10.5-104 10.5-110L10.9-97C11-90-11-90-10.9-97Z M-11.2-85C-11-78.5 11-78.5 11.2-85L11.6-72C12-65-12-65-11.6-72Z" fill="url(#gold)" stroke="none"/>
+      <path d="M-12-54C-12-47 12-47 12-54M-13-22C-13-15 13-15 13-22" opacity=".5"/>
+      <ellipse cy="-119" rx="10.2" ry="4" fill="#edf5ff"/>
+      <ellipse cy="-119" rx="7" ry="2.5" fill="#10254c" stroke="none"/>
+    </g>
+    <g id="silo" stroke="#2b4d85" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M-17 0L-17-22M0 6V-20M17 0V-22" stroke="#385381" stroke-width="4"/>
+      <path d="M-21-25L-8-9Q0-4 8-9L21-25" fill="url(#steel)"/>
+      <path d="M-21-89V-25C-21-12 21-12 21-25V-89Z" fill="url(#steel)"/>
+      <path d="M-21-79C-21-66 21-66 21-79V-68C21-55-21-55-21-68Z" fill="url(#gold)" stroke="none"/>
+      <path d="M-21-89L-6-97H6L21-89C21-76-21-76-21-89Z" fill="#f5fbff"/>
+      <path d="M-21-38C-21-25 21-25 21-38M-21-55C-21-42 21-42 21-55M-21-28C-21-15 21-15 21-28" opacity=".45"/>
+      <ellipse cy="-97" rx="6" ry="2.6" fill="#aec9ec"/>
+      <path d="M-10-64V-25" stroke="white" stroke-width="1.5"/>
+    </g>
+    <g id="window">
+      <rect width="22" height="17" fill="#fff"/>
+      <rect width="22" height="15.2" fill="url(#glass)"/>
+      <path d="M11 0V15M0 5H22" stroke="#8eb6e9" stroke-width="1.1"/>
+      <path d="M0 15V0H22" stroke="#10254c" stroke-width="1.6"/>
+    </g>
+    <g id="door">
+      <path d="M0 0V-42H40V0" fill="#1942af" stroke="#132e62" stroke-width="1.25"/>
+      <path d="M4 0V-37H36V0" fill="#10254c"/>
+      <rect x="4" y="-37" width="32" height="9" fill="url(#shutter)"/>
+      <path d="M-3-42H43" stroke="#ffad35" stroke-width="4"/>
+      <path d="M-3-46H43" stroke="#10254c" stroke-width="1.5"/>
+      <path d="M0-17V-2M40-17V-2" stroke="#ffbe46" stroke-width="3"/>
+    </g>
+    <g id="hvac" stroke="#315283" stroke-width=".95" stroke-linejoin="round">
+      <path d="M-24-11L1 0 24-10V-24L-1-35-24-25Z" fill="#f1f7ff"/>
+      <path d="M1 0V-14L24-24V-10Z" fill="#86a8dc"/>
+      <path d="M-24-25L1-14 24-24-1-35Z" fill="white"/>
+      <path d="M-20-20L-3-12M-20-17L-3-9M-20-14L-3-6" stroke="#355588" stroke-width="1.8"/>
+      <ellipse cy="-24.5" rx="12" ry="5.2" fill="#b2cff0"/>
+      <ellipse cy="-24.5" rx="8" ry="3.4" fill="#234b86"/>
+      <path d="M-10-24.5H10M-7-28L7-21M-7-21L7-28" stroke="#89b0e8"/>
+    </g>
+    <g id="saw" stroke="#17376d" stroke-linejoin="round" stroke-width="1.25">
+      <path d="M0 0L-33-14.85V-34Z" fill="#fcfdff"/>
+      <path d="M0 0L-33-34 75-82.6 108-48.6Z" fill="url(#cobalt)"/>
+      <path d="M-33-34L75-82.6 M-30-31L78-79.6 M-1-2L106-50.2" stroke="#9ac9ff" stroke-width="1.4"/>
+      <path d="M-23-26L2-1 M-10-32L15-7 M3-38L28-13 M16-44L41-19 M29-50L54-25 M42-56L67-31 M55-62L80-37 M68-68L93-43" stroke="#174cb8" stroke-width="1" opacity=".68"/>
+      <path d="M-29-27V-18L-13-11Z" fill="#75c4f6" stroke-width=".9"/>
+    </g>
+    <g id="pier">
+      <path d="M-9-3L0-7 9-3V1L0 5-9 1Z" fill="#3d619b" stroke="#10254c" stroke-width="1"/>
+      <path d="M-4-2V-23H4V-2L0 0Z" fill="#ffad35" stroke="#604a30" stroke-width=".9"/>
+      <path d="M0-1V-20" stroke="#ca6f23" stroke-width="2"/>
+    </g>
+    <g id="belt-side">
+      <path d="M0-8L99 36.55V44.55L0 0Z" fill="#2457e7" stroke="#10254c" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M0-5L99 39.55" stroke="#a5cdff" stroke-width="1.5" stroke-dasharray="3 9"/>
+      <path d="M0-8L25-19.25 124 25.3 99 36.55Z" fill="#27416b" stroke="#10254c" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M5-5.75L30-17 M13-2.15L38-13.4 M21 1.45L46-9.8 M29 5.05L54-6.2 M37 8.65L62-2.6 M45 12.25L70 1 M53 15.85L78 4.6 M61 19.45L86 8.2 M69 23.05L94 11.8 M77 26.65L102 15.4 M85 30.25L110 19 M93 33.85L118 22.6" stroke="#8aaad4" stroke-width="2.8"/>
+      <path d="M0-8L99 36.55M25-19.25L124 25.3" stroke="#ffbc43" stroke-width="2.4"/>
+    </g>
+    <g id="wheel">
+      <ellipse rx="7.7" ry="9.5" fill="#10254c"/>
+      <ellipse rx="4" ry="5.2" fill="#d8edff"/>
+      <ellipse rx="2.1" ry="2.7" fill="#5d80b3"/>
+    </g>
+    <g id="truck" stroke-linejoin="round">
+      <path d="M-20-20L18-1 95-36 56-57Z" fill="#10254c" opacity=".35" transform="translate(4 6)"/>
+      <path d="M-15-14L14 0 87-33 60-47Z" stroke="#10254c" stroke-width="6"/>
+      <use xlink:href="#wheel" x="-10" y="-10"/>
+      <use xlink:href="#wheel" x="76" y="-29"/>
+      <use xlink:href="#wheel" x="26" y="-6"/>
+      <path d="M5-25L38-10 89-33V-69L56-84 5-61Z" fill="#f4faff" stroke="#10254c" stroke-width="1.6"/>
+      <path d="M5-61L38-46 89-69 56-84Z" fill="white" stroke="#163568" stroke-width="1.4"/>
+      <path d="M5-61L38-46V-10L5-25Z" fill="#a8c9f7" stroke="#163568" stroke-width="1.4"/>
+      <path d="M38-46L89-69V-33L38-10Z" fill="url(#shade)" stroke="#163568" stroke-width="1.4"/>
+      <path d="M41-16L87-36" stroke="#2457e7" stroke-width="4"/>
+      <path d="M56-30L62-40 56-44 62-46 68-42 62-32Z M65-34L71-44 65-48 71-50 77-46 71-36Z" fill="#2457e7"/>
+      <path d="M-19-17V-28L-11-44 5-51 36-37V-12L18-4 12-3Z" fill="#2457e7" stroke="#10254c" stroke-width="1.6"/>
+      <path d="M-11-44L20-30 36-37 5-51Z" fill="#6ea5ff" stroke="#163568" stroke-width="1.3"/>
+      <path d="M-9-41L16-30 10-17-15-28Z" fill="#122d58" stroke="#9dd8ff" stroke-width="1"/>
+      <path d="M-6-39L3-35-8-26-14-29Z" fill="#3771a6"/>
+      <path d="M20-28L32-33V-21L15-14Z" fill="#153669" stroke="#89c0ff" stroke-width="1"/>
+      <path d="M-20-16L12-2 17-4" stroke="#10254c" stroke-width="4"/>
+      <path d="M-16-22L-11-20M4-13L9-11" stroke="#ffcf65" stroke-width="3"/>
+      <path d="M-9-19L2-14M-9-16L2-11" stroke="#10254c" stroke-width="1.7"/>
+      <path d="M14-3A11 14 0 0 1 36-12L34-10Q26-21 17-3Z" fill="#10254c"/>
+      <use xlink:href="#wheel" x="26" y="-6"/>
+      <use xlink:href="#wheel" x="76" y="-29"/>
+    </g>
+  </defs>
+  <!-- The two visible edges of a raised industrial park. -->
+  <path d="M23 217L350 73 677 217 350 370Z" fill="#51719e" opacity=".27" filter="url(#drop)"/>
+  <g stroke="#264371" stroke-linejoin="round" stroke-width="1.4">
+    <path d="M22 206L350 58 678 206V221L350 369 22 221Z" fill="#789bce"/>
+    <path d="M350 353L678 206V221L350 369Z" fill="#4267a0"/>
+    <path d="M22 211L350 359 678 211" stroke="#e4f1ff" stroke-width="2" opacity=".8"/>
+    <path d="M22 206L350 58 678 206 350 354Z" fill="url(#floor)"/>
+  </g>
+  <path d="M22 206L350 58 678 206 350 354Z" fill="url(#paving)"/>
+  <path d="M52 209L350 343 648 209 596 186 350 297 104 186Z" fill="#879fc3" stroke="#fafeff" stroke-width="4"/>
+  <path d="M79 198L195 250 M234 268L283 290 M322 307L350 320 378 307 M418 289L621 198" stroke="white" stroke-width="2.8" stroke-dasharray="15 13" opacity=".88"/>
+  <path d="M76 218L350 341 624 218M116 195L350 300 584 195" stroke="#4c6897" stroke-width="1.4"/>
+  <path d="M203 263L217 257M210 266L224 260M217 269L231 263M224 272L238 266" stroke="#e8f4ff" stroke-width="4"/>
+  <path d="M299 304L312 303 307 296M288 299L301 298 296 291M401 304L388 303 393 296M412 299L399 298 404 291" stroke="white" stroke-width="2.8"/>
+  <!-- A planted service lane in the gap behind the line. -->
+  <path d="M276 117L355 82 429 115 349 151Z" fill="#9fc3e1" stroke="#fff" stroke-width="3"/>
+  <path d="M296 117L355 91 409 115 349 142Z" fill="#5da9b1"/>
+  <use xlink:href="#tree" transform="translate(358 105) scale(.95)"/>
+  <use xlink:href="#tree" transform="translate(384 115) scale(.76)"/>
+  <use xlink:href="#tree" transform="translate(331 118) scale(1.23)"/>
+  <use xlink:href="#tree" transform="translate(352 132) scale(.83)"/>
+  <path d="M297 161L343 182 402 155" stroke="#547ead" stroke-width="6"/>
+  <path d="M297 159L343 180 402 153" stroke="#f7fafc" stroke-width="4"/>
+  <path d="M309 172V149L343 164 395 141V163" stroke="#39547e" stroke-width="3.2"/>
+  <path d="M344 164V186" stroke="#39547e" stroke-width="3.2"/>
+  <!-- Processing plant, left. -->
+  <path d="M88 181L207 235 354 169 232 115Z" fill="#486ca2" opacity=".28"/>
+  <use xlink:href="#stack" transform="translate(243 152) scale(1.07)"/>
+  <use xlink:href="#stack" transform="translate(282 167) scale(1.04)"/>
+  <g stroke="#193464" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M102 180V108L217 56 317 101V173L202 225Z" fill="#fcfdff"/>
+    <path d="M202 225V153L317 101V173Z" fill="url(#shade)"/>
+    <path d="M102 108L217 56 317 101 202 153Z" fill="#1544af"/>
+  </g>
+  <g transform="matrix(1 .45 0 1 102 180)">
+    <path d="M0-67H100V-56H0Z" fill="#2457e7"/>
+    <path d="M0-9H100V0H0Z" fill="#315cbe"/>
+    <use xlink:href="#window" x="8" y="-50"/>
+    <use xlink:href="#window" x="36" y="-50"/>
+    <use xlink:href="#window" x="64" y="-50"/>
+    <rect x="8" y="-25" width="50" height="12" fill="#102d65"/>
+    <path d="M12-22H54M12-19H54M12-16H54" stroke="#7cabe4" stroke-width="1.4"/>
+    <rect x="68" y="-26" width="18" height="26" fill="#1e4ab0" stroke="#10254c" stroke-width="1.3"/>
+    <rect x="71" y="-23" width="12" height="8" fill="#8cc8fc"/>
+    <path d="M72-11H75" stroke="white" stroke-width="1.5"/>
+    <path d="M94-61V-4" stroke="#6c93ba" stroke-width="3"/>
+  </g>
+  <g transform="matrix(1 -.45 0 1 202 225)">
+    <path d="M0-67H115V-56H0Z" fill="#1b419c"/>
+    <path d="M0-9H115V0H0Z" fill="#213f84"/>
+    <use xlink:href="#window" x="6" y="-49"/>
+    <use xlink:href="#window" x="74" y="-49"/>
+    <use xlink:href="#door" x="30"/>
+    <path d="M77-27H94V-12H77Z" fill="url(#shutter)" stroke="#4e71a3"/>
+    <path d="M102 0V-71M110 0V-71M102-7H110M102-14H110M102-21H110M102-28H110M102-35H110M102-42H110M102-49H110M102-56H110M102-63H110" stroke="#234a89" stroke-width="1.6"/>
+  </g>
+  <use xlink:href="#saw" x="136" y="120"/>
+  <use xlink:href="#saw" x="169" y="135"/>
+  <use xlink:href="#saw" x="202" y="150"/>
+  <path d="M100 105L202 151 318 99V105L202 157 100 111Z" fill="#fbfdff" stroke="#183c72" stroke-width="1.35"/>
+  <!-- Assembly hall and its service wing. -->
+  <path d="M366 179L496 239 649 170 514 110Z" fill="#517bb7" opacity=".32"/>
+  <g stroke="#17376c" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M372 177V95L475 49 598 104V186L495 232Z" fill="#f8fcff"/>
+    <path d="M495 232V150L598 104V186Z" fill="url(#shade)"/>
+    <path d="M372 95L475 49 598 104 495 150Z" fill="#fefeff"/>
+    <path d="M384 95L475 54 586 104 495 145Z" fill="#b6cdea" stroke-width="1.1"/>
+    <path d="M384 95L475 54 586 104 579 107 475 61 391 98Z" fill="#6d8ebd" stroke="none"/>
+  </g>
+  <g transform="matrix(1 .45 0 1 372 177)">
+    <path d="M0-76H123V-51H0Z" fill="url(#cobalt)"/>
+    <path d="M7-71H116V-57H7Z" fill="url(#glass)" stroke="#10254c" stroke-width="1.3"/>
+    <path d="M20-71V-57M34-71V-57M48-71V-57M62-71V-57M76-71V-57M90-71V-57M104-71V-57" stroke="#94c5ff" stroke-width="2"/>
+    <path d="M0-9H123V0H0Z" fill="#2457e7"/>
+    <use xlink:href="#door" x="48"/>
+    <path d="M8-43H38V-12H8Z" fill="#96b5de" stroke="#234676" stroke-width="1.3"/>
+    <path d="M10-40H36V-13H10Z" fill="url(#shutter)"/>
+    <path d="M96-43H113V0H96Z" fill="#214ebb" stroke="#163160" stroke-width="1.2"/>
+    <path d="M99-39H110V-25H99Z" fill="#73aef5"/>
+    <path d="M105-19H110" stroke="white" stroke-width="2"/>
+  </g>
+  <g transform="matrix(1 -.45 0 1 495 232)">
+    <path d="M0-76H103V-51H0Z" fill="#1741af"/>
+    <path d="M7-71H96V-57H7Z" fill="#173767" stroke="#10254c" stroke-width="1.3"/>
+    <path d="M20-71V-57M33-71V-57M46-71V-57M59-71V-57M72-71V-57M85-71V-57" stroke="#6e9ad3" stroke-width="2"/>
+    <path d="M0-9H103V0H0Z" fill="#173e95"/>
+    <path d="M8-44V-14M15-44V-14M22-44V-14M29-44V-14M36-44V-14M43-44V-14M50-44V-14M57-44V-14M64-44V-14M71-44V-14M78-44V-14M85-44V-14M92-44V-14" stroke="#789bd0" stroke-width="2"/>
+  </g>
+  <path d="M370 94L495 150 600 103V109L495 156 370 100Z" fill="#f8fbff" stroke="#1c3c72" stroke-width="1.4"/>
+  <path d="M449 87L504 112 558 88" stroke="#375d99" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M449 85L504 110 558 86" stroke="white" stroke-width="2.4" stroke-linejoin="round"/>
+  <use xlink:href="#hvac" x="475" y="89"/>
+  <use xlink:href="#hvac" x="442" y="104"/>
+  <g transform="matrix(1 .45 -1 .45 502 84)" stroke="#152d63" stroke-width="1.15">
+    <rect width="63" height="56" rx="1" fill="url(#blue)"/>
+    <path d="M0 14H63M0 28H63M0 42H63M16 0V56M32 0V56M48 0V56" stroke="#84b5f9"/>
+  </g>
+  <path d="M410 85V41M410 55L425 62M410 48L397 54" stroke="#19396c" stroke-width="2.2" stroke-linecap="round"/>
+  <circle fill="#ffad35" stroke="#953b27" cx="410" cy="40" r="3.6"/>
+  <path d="M575 128V106L626 129V149" stroke="#183765" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M575 128V105L626 128V149" stroke="#a6c5e9" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M541 213L586 233 656 201 620 179Z" fill="#405e9e" opacity=".35"/>
+  <use xlink:href="#silo" x="618" y="196"/>
+  <use xlink:href="#silo" transform="translate(574 216) scale(1.08)"/>
+  <path d="M587 146V205M594 143V201M587 151L594 148M587 157L594 154M587 163L594 160M587 169L594 166M587 175L594 172M587 181L594 178M587 187L594 184M587 193L594 190M587 199L594 196" stroke="#224674" stroke-width="1.6"/>
+  <!-- V-shaped transfer line, steel rollers and individual cartons. -->
+  <path d="M244 209L350 257 461 207 439 199 350 239 265 201Z" fill="#48649d" opacity=".42"/>
+  <use xlink:href="#pier" x="268" y="212"/>
+  <use xlink:href="#pier" x="305" y="229"/>
+  <use xlink:href="#pier" x="350" y="249"/>
+  <use xlink:href="#pier" x="395" y="229"/>
+  <use xlink:href="#pier" x="431" y="213"/>
+  <use xlink:href="#belt-side" transform="translate(240 181.92) scale(1.11111)"/>
+  <use xlink:href="#belt-side" transform="translate(454 184.51) scale(-1.05051 1.05051)"/>
+  <path d="M350 222.5L323 210.5 350 198.5 377 210.5Z" fill="#23477d" stroke="#ffbd45" stroke-width="1.6"/>
+  <path d="M348 210.5L340 207V214Z M360 210.5L352 207V214Z" fill="white"/>
+  <use xlink:href="#parcel" transform="translate(271 181) scale(1.08)"/>
+  <use xlink:href="#parcel" transform="translate(309 198.5) scale(1.08)"/>
+  <use xlink:href="#parcel" transform="translate(383 203) scale(1.08)"/>
+  <use xlink:href="#parcel" transform="translate(420 186) scale(1.08)"/>
+  <!-- Foreground loading yard. -->
+  <path d="M226 231L281 256 323 237 269 212Z" fill="none" stroke="white" stroke-width="2.5"/>
+  <path d="M232 231L276 251 306 238 262 218Z" fill="#7894bc"/>
+  <use xlink:href="#parcel" x="260" y="234"/>
+  <use xlink:href="#parcel" x="284" y="245"/>
+  <use xlink:href="#parcel" x="259" y="247"/>
+  <use xlink:href="#parcel" x="259" y="234"/>
+  <path d="M52 206L95 186 135 204 104 218Z" fill="#7197c1" opacity=".5"/>
+  <path d="M52 205L95 185 133 202 102 216Z" fill="#a4d9d4" stroke="#f9fcff" stroke-width="2"/>
+  <use xlink:href="#tree" transform="translate(95 197) scale(1.22)"/>
+  <use xlink:href="#tree" transform="translate(76 207) scale(.8)"/>
+  <use xlink:href="#tree" transform="translate(118 210) scale(.68)"/>
+  <g stroke-linecap="round">
+    <path d="M144 216V225M162 224V233M180 232V241M534 222V231M549 215V224" stroke="#1f4074" stroke-width="4.6"/>
+    <path d="M144 216V221M162 224V229M180 232V237M534 222V227M549 215V220" stroke="#ffae35" stroke-width="3.8"/>
+  </g>
+  <use xlink:href="#truck" transform="translate(432 288) scale(1.05)"/>
+</svg>

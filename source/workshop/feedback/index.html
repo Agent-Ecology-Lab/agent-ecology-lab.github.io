@@ -1,0 +1,92 @@
+<!doctype html>
+<html data-workshop-base="/workshop/" data-api-origin="https://67.216.201.89" lang="zh-CN">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfbf8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://67.216.201.89; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>留言板 · Agent Workshop · Agent Ecology Lab</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../platform.css">
+  <link rel="stylesheet" href="../feedback.css">
+  <script src="../platform.js"></script>
+  <script defer src="../catalog.js"></script>
+  <script defer src="../feedback-client.js"></script>
+  <script defer src="../feedback.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <span class="kicker">Workshop</span>
+        <h1 data-i="title">留言板</h1>
+        <p data-i="subtitle">发现了问题，或者有想玩的新游戏？在这里告诉我们。</p>
+      </div>
+      <svg class="sketch" aria-hidden="true" viewBox="0 0 200 122" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <path id="bubble" d="M16 3H88C97 3 103 10 103 18V52C103 60 97 66 88 66H43L19 83V66H16C7 66 1 60 1 52V18C1 10 7 3 16 3Z"/>
+          <g id="bundle">
+            <g stroke="currentColor" stroke-width=".68">
+              <use href="#bubble" transform="rotate(-8 18 82)" opacity=".25"/>
+              <use href="#bubble" transform="rotate(-6 18 82)" opacity=".35"/>
+              <use href="#bubble" transform="rotate(-4 18 82)" opacity=".45"/>
+              <use href="#bubble" transform="rotate(-2 18 82)" opacity=".55"/>
+            </g>
+            <use href="#bubble" fill="var(--ael-paper)" stroke="currentColor" stroke-width="1.25"/>
+            <g fill="currentColor"><circle cx="35" cy="35" r="3.2"/><circle cx="52" cy="35" r="3.2"/><circle cx="69" cy="35" r="3.2"/></g>
+          </g>
+        </defs>
+        <use href="#bundle" transform="translate(183 48) scale(-.84 .84)" color="#ce5316"/>
+        <use href="#bundle" transform="translate(21 16)" color="#00675b"/>
+      </svg>
+    </header>
+
+    <div class="columns">
+      <section class="compose" aria-labelledby="write">
+        <h2 id="write" data-i="write">写留言</h2>
+        <form id="form" autocomplete="off" method="post">
+          <div class="fields">
+            <label for="nickname"><span data-i="nickname">昵称</span> <span class="optional" data-i="optional">选填</span>
+              <input type="text" id="nickname" placeholder="匿名" dir="auto">
+            </label>
+            <label for="topic"><span data-i="topic">关于</span>
+              <select id="topic"></select>
+            </label>
+          </div>
+          <label for="message" class="body-label" data-i="message">留言内容</label>
+          <textarea id="message" rows="6" required dir="auto" placeholder="分享你的体验、建议或遇到的问题…" aria-describedby="privacy"></textarea>
+          <p class="hint" id="privacy" data-i="privacy">留言对所有人可见，请勿填写个人隐私或账号信息。</p>
+          <div class="send-row">
+            <button type="submit" id="send" disabled>
+              <span data-i="send">发布留言</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+            </button>
+            <span id="notice" role="status"></span>
+          </div>
+        </form>
+        <noscript>请开启 JavaScript 后查看和发布留言。 Enable JavaScript to read and post feedback.</noscript>
+      </section>
+      <section class="feed" aria-labelledby="latest">
+        <div class="feed-head">
+          <h2 id="latest"><span data-i="latest">最新留言</span> <span id="count"></span></h2>
+          <div class="tools">
+            <select id="filter" aria-label="筛选话题"></select>
+            <button type="button" id="refresh" aria-label="刷新留言">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.5 8.5 0 1 0-1.8 7.5M20 4v6h-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="load-status" role="status"></p>
+        <div id="messages"></div>
+        <div class="empty" id="empty" hidden>
+          <h3 id="empty-title"></h3><p id="empty-text"></p>
+        </div>
+        <button type="button" id="more" hidden data-i="more">查看更多</button>
+      </section>
+    </div>
+  </main>
+  <footer class="shell"><span>© Agent Ecology Lab</span><a href="../" data-i="home">返回游戏首页 ↑</a></footer>
+</body>
+</html>

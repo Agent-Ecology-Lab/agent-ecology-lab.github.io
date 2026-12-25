@@ -12,6 +12,8 @@ import re
 from urllib.parse import unquote, urljoin, urlparse
 import xml.etree.ElementTree as ET
 
+from build import workshop_files
+
 ROOT = Path(__file__).resolve().parent
 REQUIRED_TEAL_TOKENS = {
     "--paper": "#fafaf7",
@@ -35,7 +37,6 @@ class Document(HTMLParser):
         self.current_heading_parts: list[str] = []
         self.mains = 0
         self.canonical = ""
-        self.playground = ""
         self.alternates: dict[str, str] = {}
         self.meta: dict[str, str] = {}
         self.meta_list: list[tuple[str, str]] = []
@@ -58,7 +59,6 @@ class Document(HTMLParser):
             self.ids.append(data["id"] or "")
         if tag == "html":
             self.lang = data.get("lang") or ""
-            self.playground = data.get("data-playground") or ""
         if tag == "head":
             self.in_head = True
         if tag == "svg":
@@ -252,27 +252,25 @@ def main() -> None:
     check_brand_fonts_and_css(root, errors)
 
     raw_pages = {path.resolve(): path.read_text(encoding="utf-8") for path in root.rglob("*.html")}
-    pages = {path: Document(txt) for path, txt in raw_pages.items()}
-    # The non-indexed handoff page has no site navigation, language alternates or sitemap entry.
+    # Workshop pages have their own navigation and share one URL per language pair.
+    workshop = root / "workshop"
+    pages = {}
+    workshop_pages = {}
+    for path, txt in raw_pages.items():
+        collection = workshop_pages if path.is_relative_to(workshop) else pages
+        collection[path] = Document(txt)
     redirect_path = root / "playground/index.html"
     redirect = pages.pop(redirect_path, None)
-    navigation = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))["navigation"]
-    configured = next((item["url"] for item in navigation if item["id"] == "playground"), "")
-    if configured and not redirect:
+    if not redirect:
         errors.append("Missing /playground/ redirect")
-    if redirect:
-        target = redirect.playground
-        local_preview = root.is_relative_to(ROOT / ".preview") and urlparse(target).hostname in {
-            "localhost", "127.0.0.1", "::1"
-        }
-        if not target or (target != configured and not local_preview):
-            errors.append("Playground redirect does not match the configured destination")
+    else:
         if redirect.meta.get("referrer") != "no-referrer" or redirect.meta.get("robots") != "noindex,follow":
             errors.append("Playground redirect must suppress referrers and indexing")
-        if redirect.links != [("a", target + "?lang=en"), ("a", target + "?lang=zh")]:
-            errors.append("Playground redirect needs direct English and Chinese fallback links")
-        if "location.replace(" not in raw_pages[redirect_path]:
-            errors.append("Playground redirect must replace the history entry")
+        if redirect.links != [("a", "../workshop/?lang=en"), ("a", "../workshop/?lang=zh")]:
+            errors.append("Legacy Playground links must stay on the website")
+        legacy = raw_pages[redirect_path]
+        if 'new URL("../workshop/", location.href)' not in legacy or "location.replace(target.href)" not in legacy:
+            errors.append("Legacy Playground must replace the history entry with /workshop/")
 
     home = pages.get((root / "index.html").resolve())
     if home is None:
@@ -293,6 +291,25 @@ def main() -> None:
         if decoded.endswith("/") or not relative:
             result /= "index.html"
         return result
+
+    expected = workshop_files(ROOT / "source/workshop", base)
+    if expected != workshop_files(workshop, ""):
+        errors.append("The published Agent Workshop files differ from the public bundle")
+    for path, doc in workshop_pages.items():
+        label = path.relative_to(root).as_posix()
+        if path.name == "index.html" and f'data-workshop-base="{base}/workshop/"' not in raw_pages[path]:
+            errors.append(f"{label}: incorrect Agent Workshop base path")
+        if re.search(r"<iframe\b", raw_pages[path], re.I):
+            errors.append(f"{label}: Agent Workshop must run without a frame")
+        for tag, link in doc.links:
+            url = urlparse(urljoin(f"{origin}{base}/{label}", link))
+            if url.scheme in {"http", "https"} and url.netloc == home_url.netloc:
+                # The workshop also links to the absolute, unprefixed academic website.
+                target = local_path(url.path)
+                if target is None and base and tag == "a" and link.startswith(origin + "/"):
+                    target = local_path(base + url.path)
+                if target is None or not target.is_file():
+                    errors.append(f"{label}: broken local {tag} link {link}")
 
     expected_routes = [
         "index.html",
@@ -337,10 +354,9 @@ def main() -> None:
             errors.append(f"{label}: missing interactive masthead .logoframe canvas")
 
         expected_lang = "zh-CN" if label.startswith("zh/") else "en"
-        if redirect:
-            lang = "zh" if label.startswith("zh/") else "en"
-            if doc.links.count(("a", f"{base}/playground/?lang={lang}")) != 2:
-                errors.append(f"{label}: expected localized Playground links in header and footer")
+        lang = "zh" if label.startswith("zh/") else "en"
+        if doc.links.count(("a", f"{base}/workshop/?lang={lang}")) != 2:
+            errors.append(f"{label}: expected localized Agent Workshop links in header and footer")
         if doc.lang != expected_lang:
             errors.append(f"{label}: expected html lang={expected_lang}, got {doc.lang}")
         page_title = "".join(doc.title_parts).strip()
@@ -648,7 +664,7 @@ def main() -> None:
         if p.relative_to(root).as_posix() != "zh/404.html"
         and p.relative_to(root).as_posix().startswith("zh/")
     )
-    extra = " + /playground/ redirect" if redirect else ""
+    extra = f" + {len(workshop_pages)} Agent Workshop pages + /playground/ redirect"
     print(
         f"PASS: {len(raw_pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html + zh/404.html{extra}); "
         "Warm Paper & Etched Teal (#FAFAF7/#00675B) tokens, self-hosted Inter & Fraunces fonts, 3D octahedron marks, "

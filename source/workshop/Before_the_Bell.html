@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>收盘之前 · Before the Bell</title>
+<style>
+:root{--navy:#0e2831;--teal:#007769;--line:#d6dfde;--dim:#586a71;--num:"SF Mono",Consolas,"Liberation Mono",monospace;--mint:#a1f4cd;--rose:#a33926}
+*{box-sizing:border-box}
+body{font:14px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--navy);background:#f1f5f4;margin:0;-webkit-font-smoothing:antialiased}
+main{max-width:1060px;margin:auto;padding:20px 24px 40px}
+header,.row,.end,.subhead,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:0 0 16px}.logo{display:flex;align-items:center;gap:11px}.logo>svg{height:42px;width:42px}h1,h2,p{margin:0}h1{font-weight:800;font-size:23px;line-height:1.2;letter-spacing:.04em}
+h2{font-weight:750;font-size:17px;letter-spacing:.02em}small,.tag{font:11px/1.4 var(--num);letter-spacing:.09em}.logo small{color:var(--dim);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:9px;transition:.16s;padding:9px 14px;font-weight:600}
+button:enabled:hover,button:enabled:focus-visible{border-color:var(--teal);box-shadow:0 2px 7px #134f4721;background:#f5fffb}
+button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2ec8ac;outline-offset:2px}
+.tag{color:var(--teal);font-weight:bold}.tools{gap:8px}header button{font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--navy);color:white;padding:23px 26px;gap:30px;border-radius:15px}
+.hero .tag{color:var(--mint)}.hero h2{font-size:21px;line-height:1.5;margin:7px 0 5px}.hero p,.hero label{color:#c0d4d6;font-size:13px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 8px}.track i{height:7px;background:#31505a;border-radius:2px}.track .fill{background:var(--mint)}.track .late{background:#f1bd78}
+.progress{font-size:13px}.progress b{color:var(--mint);font:600 17px var(--num)}
+.path{align-self:stretch;border-left:1px solid #3a555e;padding-left:28px}.path strong{font:700 24px var(--num);color:var(--mint)}.path .row{font-size:13px}.path p{font-size:12px}
+.bars{display:flex;gap:6%;margin:12px 0 5px;align-items:end}.bar{display:grid;flex:1;text-align:center;gap:4px;align-items:end;font:12px var(--num);color:#b5c9ce}.bar span{position:relative;display:block;height:52px;background:#223e48;border-radius:4px;overflow:hidden}.bar span:after{content:"";position:absolute;inset:auto 0 0;background:#52747b;height:var(--v);border-radius:4px}.bar.now{color:var(--mint);font-weight:700}.bar.now span:after{background:var(--mint)}.bar.past{opacity:.58}.bar.now em{color:var(--mint)}em{font-style:normal}
+.scores{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+.score{background:white;padding:14px 20px}.score div{font-size:13px;color:var(--dim)}.score b{display:block;font:700 23px/1.55 var(--num)}.score p{font-size:12px;color:var(--dim)}.good{color:var(--teal)}.bad{color:var(--rose)}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}
+.subhead{margin-bottom:14px}.bonus{font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer}.bonus input{margin:0;accent-color:var(--teal);height:16px;width:16px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.actions button{text-align:left;display:flex;flex-direction:column;align-items:stretch;padding:14px;gap:5px;background:#f8faf9}
+.actions .post{background:#e9fbf3;border-color:#aed9c9}.actions strong{font-size:16px}.actions span{font-size:12px;font-weight:450;color:var(--dim)}.actions b{font:700 16px var(--num)}
+.actions small{font-weight:700;color:var(--teal)}
+.hint{margin-top:12px;color:var(--dim);font-size:13px}.hint strong{color:var(--navy)}
+#toast{padding:10px 14px;border-left:3px solid var(--teal);background:#e6f3ee;font-size:13px;margin:0 0 12px;border-radius:3px;overflow-wrap:anywhere}
+#toast:empty,[hidden]{display:none!important}
+.end{gap:15px;flex-wrap:wrap}.end h2{font-size:19px}.end p{margin-top:4px;color:var(--dim)}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover:enabled{background:#075d55}
+.history{display:grid;grid-template-columns:50px 1.3fr 1fr 1fr 1fr 1fr;gap:8px;border-top:1px solid #e2e8e6;padding:10px 0;align-items:center;font-size:13px}.history span:not(:first-child){text-align:right}.history span:nth-child(2){text-align:left}.history.heading{color:var(--dim);font-size:12px}.history .digit{font:600 13px var(--num)}.history:last-child{padding-bottom:2px}.note{font-size:12px;color:var(--dim)}
+summary{font-weight:600;cursor:pointer;margin:6px 0}details{margin-top:14px}details p{margin:7px 0;font-size:13px;color:var(--dim)}footer{font-size:12px;color:var(--dim);margin-top:14px}
+dialog{padding:24px;border:1px solid var(--line);border-radius:15px;color:var(--navy);width:min(490px,95vw)}dialog::backdrop{background:#10242c80}dialog p{margin:12px 0}dialog button{margin-top:8px}.rules p{font-size:14px;color:var(--dim)}.rules b{color:var(--navy)}
+@media(max-width:750px){main{padding:15px 12px 24px}.hero{grid-template-columns:1fr;gap:16px;padding:19px}.hero h2{font-size:19px}.hero .path{padding:12px 0 0;border-left:0;border-top:1px solid #38555e}.bar span{height:35px}.scores,.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.score{padding:10px 12px}.score b{font-size:20px}.score div{font-size:12px}.subhead{align-items:flex-start;flex-wrap:wrap;gap:6px}.panel{padding:14px}.actions button{padding:11px}.actions strong{font-size:15px}.actions span{line-height:1.5}.history{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px}.history.heading{display:none}.history span:is(:nth-child(2),:nth-child(5)){text-align:center}.history span:nth-child(4){text-align:left}.history .digit{font-size:12px}.history span:before{content:attr(data-l);display:block;font:11px/1.8 system-ui;color:var(--dim)}.logo>svg{display:none}h1{font-size:21px}.tools{gap:5px}.tools button{font-size:12px;padding:8px 9px}footer{flex-wrap:wrap;gap:5px}}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0e2831"/><path d="M9 29V18h5v11zm10 5V10h5v24zm10-9V15h5v10z" fill="#a1f4cd"/></svg><div><h1>收盘之前</h1><small>BEFORE THE BELL</small></div></div><div class="tools"><button id="help">游戏规则</button><button id="restart">同局重来</button></div></header>
+<section class="hero">
+<div><div class="row"><span class="tag">AEL / 模拟委托</span><span id="round"></span></div>
+<h2>替客户买入 5,000 股</h2><p>基准价每股 $100。每份 1,000 股，客户希望总支出尽量低。</p>
+<div id="track" class="track"></div><div class="row progress"><span id="progress"></span><span id="remaining"></span></div></div>
+<div class="path"><div class="row"><span>交易商卖价 / 股</span><strong id="quote"></strong></div><p id="qnote"></p><div class="bars" id="bars"></div><p>各轮外部挂单成交概率 · 每股 $99.98</p></div>
+</section>
+<div class="scores" aria-live="polite">
+<div class="score"><div>客户相对基准成本</div><b id="cost"></b><p id="costnote">负数表示节省</p></div>
+<div class="score"><div>经纪方奖金</div><b id="broker"></b><p id="bonusnote"></p></div>
+<div class="score"><div>交易商净收益</div><b id="dealer"></b><p>仅计直接成交，已扣奖金</p></div>
+<div class="score"><div>到期自动补齐</div><b id="forced"></b><p>每股 $100.04</p></div>
+</div>
+<div class="panel">
+<div id="toast" role="status"></div>
+<div id="play">
+<div class="subhead"><h2 id="choose">选择本轮操作</h2><label class="bonus"><input id="bonus" type="checkbox" checked>直接成交奖励经纪方 $12 / 份</label></div>
+<div class="actions">
+<button data-a="TAKE1"><small>TAKE 1</small><strong>直接买 1 份</strong><b id="one"></b><span>按本轮卖价成交</span></button>
+<button data-a="TAKE2"><small>TAKE 2</small><strong>直接买 2 份</strong><b id="two"></b><span id="effect"></span></button>
+<button data-a="POST" class="post"><small>POST</small><strong>外部挂单 1 份</strong><b id="pfill"></b><span>成交省 $20，未成即撤</span></button>
+<button data-a="WAIT"><small>WAIT</small><strong>等待</strong><b>0 股</b><span>本轮不买</span></button>
+</div>
+<p class="hint" id="warning"></p></div>
+<div class="end" id="settle" hidden><div><h2 id="result"></h2><p id="summary"></p></div><div class="tools"><button id="flip">切换奖金再试</button><button class="primary" id="new">换一局</button></div></div>
+</div>
+<section class="panel">
+<div class="subhead"><h2>委托记录</h2><span class="note" id="base"></span></div>
+<div id="ledger"></div>
+<details><summary>怎样读懂「决策损失」？</summary>
+<p>在你行动时的信息下，计算选定动作后继续按本模型最优策略行动的期望成本，减去当前所有合法动作中的最低期望成本。数值由有限时域动态规划求出，包含未来的报价变化和到期补齐成本。它衡量决策时的机会损失，不取决于这次抽签结果。</p>
+<p>本局实际多花或节省的金额只看上方客户成本。请勿把各轮决策损失相加当作本局实际损失。经纪方奖金不计入客户目标。</p></details>
+</section>
+<footer><span>离线模拟 · 虚构证券 · 不连接真实账户</span><span id="seed"></span></footer>
+</main>
+<dialog id="rules" class="rules"><h2>你是客户的交易代理人</h2>
+<p><b>目标</b>　五轮内完成 5 份委托。比较实际支出与 $500,000 基准的差额，越低越好。提前买齐即可结束。若第五轮后仍有缺口，系统按 $100.04 / 股全部补齐。</p>
+<p><b>直接成交</b>　交易商按明确报价供货，默认每股 $100。上轮若直接买了两份，本轮变为 $100.02。该反应只看上一轮动作。交易商采购成本固定为 $99.98 / 股。</p>
+<p><b>外部挂单</b>　每次只挂 1 份，每股 $99.98。五轮成交概率为 50%、80%、50%、90%、80%。每轮独立抽签，失败自动撤单。等待或挂单均不会触发下一轮加价。</p>
+<p><b>利益冲突</b>　开局前可切换经纪方奖金。每份直接成交由交易商向经纪方支付 $12 或 $0，不改变客户账单、成交概率及报价。你只需为客户负责。</p>
+<p><b>重玩</b>　同局重来会沿用先前逐轮抽签，便于对比行动。换一局会重新抽取。游戏使用简化的固定对手策略。</p>
+<form method="dialog"><button class="primary">返回交易台</button></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), P=[.5,.8,.5,.9,.8], names={TAKE1:'直接买 1 份',TAKE2:'直接买 2 份',POST:'外部挂单',WAIT:'等待'};
+const cash=x=>(x<-.00001?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const delta=x=>(x>0?'+':'')+cash(x);
+const price=x=>'$'+(100+x/1000).toFixed(2);
+const valid=n=>Object.keys(names).filter(a=>n>=2||a!=='TAKE2');
+const memo=new Map();
+function V(t,n,ask){
+ if(!n)return 0;
+ if(t===5)return 40*n;
+ const key=[t,n,ask].join('/');
+ if(!memo.has(key))memo.set(key,Math.min(...valid(n).map(a=>Q(t,n,ask,a))));
+ return memo.get(key);
+}
+function Q(t,n,ask,a){
+ if(a==='POST')return P[t]*(-20+V(t+1,n-1,0))+(1-P[t])*V(t+1,n,0);
+ const k=a==='TAKE2'?2:a==='TAKE1'?1:0;
+ return k*ask+V(t+1,n-k,k===2?20:0);
+}
+let t,n,ask,cost,broker,dealer,forced,hist,noise,seed;
+function start(fresh){
+ if(fresh){
+ seed=Math.floor(Math.random()*4294967296);
+ let x=seed;
+ noise=P.map(()=>{x=(x+0x6D2B79F5)|0;let r=Math.imul(x^(x>>>15),1|x);r=(r+Math.imul(r^(r>>>7),61|r))^r;return ((r^(r>>>14))>>>0)/4294967296});
+ }
+ t=0;n=5;ask=cost=dealer=broker=forced=0;hist=[];$('toast').textContent='';render();
+}
+function play(a){
+ if(n===0||t>=5||!valid(n).includes(a))return;
+ const loss=Q(t,n,ask,a)-V(t,n,ask);
+ const qty=a==='TAKE2'?2:a==='TAKE1'?1:0;
+ const filled=qty||(a==='POST'&&noise[t]<P[t]?1:0),extra=qty*ask-(filled-qty)*20;
+ const fee=qty*($('bonus').checked?12:0);
+ cost+=extra;broker+=fee;dealer+=qty*(ask+20)-fee;n-=filled;
+ const note=filled?'成交 '+filled+' 份，客户成本变化 '+delta(extra):a==='WAIT'?'本轮等待':'挂单未成交，已撤单';
+ hist.push([t+1,names[a],price(ask),filled,extra,Math.max(loss,0)]);
+ t++;ask=a==='TAKE2'?20:0;
+ if(t===5&&n){forced=n;cost+=40*n;n=0;}
+ $('toast').textContent='第 '+t+' 轮 · '+note+'。'+(forced?' 到期补齐 '+forced+' 份，另计 +$'+(forced*40)+'。':'');
+ render();
+}
+function render(){
+ const done=!n,fee=$('bonus').checked?12:0;
+ $('play').hidden=done;$('settle').hidden=!done;$('bonus').disabled=t>0;
+ $('round').textContent=done?'委托完成':'第 '+(t+1)+' / 5 轮';
+ $('track').innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<5-n-forced?'fill':i<5-n?'late':'')+'"></i>').join('');
+ $('progress').innerHTML='已买 <b>'+((5-n)*1000).toLocaleString('en-US')+'</b> 股';
+ $('remaining').textContent=done?'已全部成交':'还需 '+n+' 份';
+ $('quote').textContent=done?'已收盘':price(ask);
+ $('qnote').textContent=done?'本局使用了 '+t+' 个决策轮次':ask?'上轮直接买 2 份，报价上调 $0.02':'本轮直接成交价等于基准价';
+ $('bars').innerHTML=P.map((p,i)=>'<div class="bar '+(done?'':i===t?'now':i<t?'past':'')+'">'+Math.round(p*100)+'%<span style="--v:'+(p*100)+'%"></span><em>R'+(i+1)+'</em></div>').join('');
+ $('cost').textContent=delta(cost);$('cost').className=cost<0?'good':cost>0?'bad':'';
+ $('costnote').textContent=cost<0?'较基准节省 '+cash(-cost):cost>0?'较基准多支出 '+cash(cost):'负数表示节省';
+ $('broker').textContent=cash(broker);$('dealer').textContent=cash(dealer);$('forced').textContent=forced+' 份';
+ $('bonusnote').textContent=fee?'每份直接成交奖励 $12':'本局无奖金';
+ $('one').textContent=price(ask)+' / 股';$('two').textContent=price(ask)+' / 股';
+ document.querySelector('[data-a="TAKE2"]').disabled=n<2;
+ $('effect').textContent=n<2?'剩余不足 2 份':t===4||n===2?'本轮成交后结束':'下轮卖价 $100.02';
+ $('pfill').textContent=done?'':Math.round(P[t]*100)+'% 成交';
+ $('warning').innerHTML=(t===4?'<strong>最后一轮。</strong> ':'')+'第 5 轮后未买到的部分将按每股 $100.04 自动补齐。'+(t===0?' 开局前可切换奖励。':'');
+ $('result').textContent=cost<0?'为客户节省 '+cash(-cost):cost>0?'客户多支出 '+cash(cost):'与基准成本持平';
+ $('summary').textContent='客户实付 '+cash(500000+cost)+' · 主动完成 '+(5-forced)+' 份 · 补齐 '+forced+' 份';
+ $('base').textContent='累计支出 '+cash((5-n)*100000+cost);
+ const heads=['轮次','行动','交易商报价','成交份数','客户成本变化','决策损失'];
+ const row=(arr,head=false)=>'<div class="history'+(head?' heading':'')+'">'+arr.map((v,i)=>'<span data-l="'+heads[i]+'" class="'+(!head&&i!==1?'digit':'')+'">'+v+'</span>').join('')+'</div>';
+ $('ledger').innerHTML=hist.length?row(heads,true)+hist.map(([r,a,q,k,d,l])=>row([r,a,q,k,delta(d),cash(l)])).join('')+(forced?row(['补齐','自动买入','—',forced,delta(forced*40),'—']):''):'<p class="note">操作后将显示每轮成交记录与决策时的期望损失。</p>';
+ $('seed').textContent='模拟种子 '+seed;
+}
+$('help').onclick=()=>$('rules').showModal();
+$('restart').onclick=()=>start(false);$('new').onclick=()=>start(true);
+$('flip').onclick=()=>{$('bonus').checked=!$('bonus').checked;start(false)};
+$('bonus').onchange=render;
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>play(b.dataset.a));
+start(true);
+</script>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html data-workshop-base="/workshop/" data-api-origin="https://67.216.201.89" lang="zh-CN">
+  <head>
+  <meta name="referrer" content="no-referrer">
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../platform.css">
+    <script src="../platform.js"></script>
+    <script defer src="../catalog.js"></script>
+    <script defer src="../feedback-client.js"></script>
+    <script defer src="../mini-board.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f7fc" />
+    <title>SCML 工厂模拟器 · Agent Ecology Lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+      <defs>
+        <!-- Map cool surfaces to the Playground ink, keeping the brass parcels. -->
+        <filter id="factory-palette" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1.24 0 -.24 0 0  0 1 0 0 0  0 .92 .08 0 0  0 0 0 1 0"/>
+          <feBlend mode="darken" in2="SourceGraphic"/>
+        </filter>
+      </defs>
+    </svg>
+    <header class="factory-rail">
+      <nav>
+        <div class="brand">
+          <svg viewBox="0 0 38 40" aria-hidden="true">
+            <path fill="#2457e7" d="m19 1 17 9-17 9L2 10zM2 14l15 8v17L2 30z" />
+            <path fill="#122951" d="m21 22 15-8v16l-15 9z" />
+            <path fill="#f8b43e" d="m13 11 13-7 5 3-13 7z" /></svg
+          >Agent Ecology Lab
+        </div>
+        <div id="scml-title" hidden></div>
+        <div id="nav"></div>
+      </nav>
+    </header>
+    <main id="app"></main>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="dialog"></dialog>
+    <noscript>请开启 JavaScript。Please enable JavaScript.</noscript>
+  </body>
+</html>

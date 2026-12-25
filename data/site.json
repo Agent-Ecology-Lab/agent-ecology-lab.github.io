@@ -80,10 +80,10 @@
       "path": "/#news"
     },
     {
-      "id": "playground",
-      "label": "Playground",
-      "labelZh": "游戏厅",
-      "url": "https://67.216.201.89/"
+      "id": "workshop",
+      "label": "Agent Workshop",
+      "labelZh": "智能体工坊",
+      "path": "/workshop/"
     },
     {
       "id": "contact",
