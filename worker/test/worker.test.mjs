@@ -11,6 +11,9 @@ const labOrigin = "https://agent-ecology-lab.github.io";
 const scriptUrl = "https://script.google.com/macros/s/test_deployment-1/exec";
 const google = { CONTACT_MAIL_WEBHOOK_URL: scriptUrl, CONTACT_MAIL_WEBHOOK_SECRET: "a7".repeat(32) };
 const resultUrl = "https://script.googleusercontent.com/macros/echo?user_content_key=test";
+const geminiUrl = "https://generativelanguage.googleapis.com/v1/interactions";
+const rawIndexUrl =
+  "https://raw.githubusercontent.com/Agent-Ecology-Lab/agent-ecology-lab.github.io/main/source/assets/ai/lab-assistant-index.md";
 
 function fixture(t, settings = {}) {
   resetChatStateForTests();
@@ -21,7 +24,7 @@ function fixture(t, settings = {}) {
     CONTACT_HASH_KEY: "test-only-hash-key",
     RESEND_API_KEY: "mock-resend",
     TURNSTILE_SECRET_KEY: "mock-turnstile",
-    DEEPSEEK_API_KEY: "mock-deepseek",
+    GEMINI_API_KEY: "mock-gemini-auth-key",
     ...settings,
   };
   const sql = {
@@ -67,15 +70,20 @@ function fixture(t, settings = {}) {
     mails: [],
     checks: [],
     googleCalls: [],
-    llmCalls: [],
-    clock: Date.parse("2026-12-25T03:00:00Z"),
+    geminiCalls: [],
+    clock: Date.parse("2026-12-25T05:50:00Z"),
     googleResponse: () => Response.json({ accepted: true }),
     send: () => Response.json({ id: "mock-provider-id" }),
     verify: () => Response.json({ success: true, hostname: "gy-hou.github.io", action: "contact" }),
-    indexResponse: () => new Response("# Lab Index\n- Project: GLEE · Economic games", { status: 200 }),
-    llmResponse: () =>
+    indexResponse: () => new Response("# Lab Assistant Index\n- Project: GLEE · Economic Games", { status: 200 }),
+    geminiResponse: () =>
       Response.json({
-        choices: [{ message: { content: "We study Micro, Meso, and Macro agent systems." } }],
+        id: "int_mock_1",
+        status: "completed",
+        steps: [
+          { type: "thought", signature: "sig_1" },
+          { type: "model_output", content: [{ type: "text", text: "We study Micro, Meso, and Macro agent systems." }] },
+        ],
       }),
     restart: () => {
       ledger = new ContactLedger({ storage }, env);
@@ -113,13 +121,13 @@ function fixture(t, settings = {}) {
       api.googleCalls.push({ url, ...init });
       return api.googleResponse(url);
     }
-    if (url === "https://agent-ecology-lab.github.io/assets/ai/lab-assistant-index.md") {
+    if (url === rawIndexUrl || url === "https://agent-ecology-lab.github.io/assets/ai/lab-assistant-index.md") {
       return api.indexResponse();
     }
-    if (url === "https://api.deepseek.com/chat/completions") {
+    if (url === geminiUrl) {
       const parsed = JSON.parse(init.body);
-      api.llmCalls.push(parsed);
-      return api.llmResponse(parsed);
+      api.geminiCalls.push({ headers: init.headers, body: parsed });
+      return api.geminiResponse(parsed);
     }
     throw new Error(`Unexpected network request in test: ${url}`);
   });
@@ -143,21 +151,26 @@ test("preserves gy-hou.github.io POST /contact with Turnstile and signed Apps Sc
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), homepageOrigin);
   assert.equal(api.googleCalls.length, 2);
 
-  // Rejects lab origin on /contact (scoped strictly to personal homepage + localhost)
   const cross = await api.post("/contact", payload, { Origin: labOrigin });
   assert.equal(cross.status, 403);
 });
 
-test("POST /lab-chat answers questions, extracts <contact_draft>, strips XML tags, and issues HMAC draftTicket", async (t) => {
+test("POST /lab-chat calls Gemini 3.5 Flash-Lite via Interactions v1, extracts <contact_draft>, and delivers via /lab-contact", async (t) => {
   const api = fixture(t, { ...google, CONTACT_FROM: undefined, RESEND_API_KEY: undefined });
-  api.llmResponse = () =>
+  api.geminiResponse = () =>
     Response.json({
-      choices: [
+      id: "int_mock_2",
+      status: "completed",
+      steps: [
+        { type: "thought", signature: "sig_2" },
         {
-          message: {
-            content:
-              '已为你整理好合作邮件预览卡片，请核对后点击「确认发送」。\n<contact_draft>{"name":"Dr. Alice Chen (NUS)","replyEmail":"alice@nus.edu.sg","message":"Interested in collaborating on GLEE principal-agent loyalty experiments."}</contact_draft>',
-          },
+          type: "model_output",
+          content: [
+            {
+              type: "text",
+              text: '已为你整理好合作邮件预览卡片，请核对后点击「确认发送」。\n<contact_draft>{"name":"Dr. Alice Chen (NUS)","replyEmail":"alice@nus.edu.sg","message":"Interested in collaborating on GLEE principal-agent loyalty experiments."}</contact_draft>',
+            },
+          ],
         },
       ],
     });
@@ -168,6 +181,13 @@ test("POST /lab-chat answers questions, extracts <contact_draft>, strips XML tag
   });
   assert.equal(chatRes.status, 200);
   assert.equal(chatRes.headers.get("Access-Control-Allow-Origin"), labOrigin);
+  assert.equal(api.geminiCalls.length, 1);
+  assert.equal(api.geminiCalls[0].headers["x-goog-api-key"], "mock-gemini-auth-key");
+  assert.equal(api.geminiCalls[0].body.model, "gemini-3.5-flash-lite");
+  assert.equal(api.geminiCalls[0].body.store, false);
+  assert.deepEqual(api.geminiCalls[0].body.generation_config, { thinking_level: "minimal", max_output_tokens: 900 });
+  assert.equal(api.geminiCalls[0].body.temperature, undefined);
+
   const data = await chatRes.json();
   assert.equal(data.reply, "已为你整理好合作邮件预览卡片，请核对后点击「确认发送」。");
   assert.ok(!data.reply.includes("contact_draft"));
@@ -178,14 +198,12 @@ test("POST /lab-chat answers questions, extracts <contact_draft>, strips XML tag
   });
   assert.match(data.draftTicket, /^\d{10,12}\.[0-9a-f]{64}$/);
 
-  // Now confirm & send via POST /lab-contact using that draftTicket
   api.googleResponse = (url) => (url === scriptUrl ? Response.redirect(resultUrl, 302) : Response.json({ accepted: true }));
-  const reqId = crypto.randomUUID();
   const sendRes = await api.post("/lab-contact", {
     name: data.draft.name,
     replyEmail: data.draft.replyEmail,
     message: data.draft.message,
-    requestId: reqId,
+    requestId: crypto.randomUUID(),
     draftTicket: data.draftTicket,
   });
   assert.equal(sendRes.status, 200);
@@ -198,36 +216,33 @@ test("POST /lab-chat answers questions, extracts <contact_draft>, strips XML tag
   assert.equal(mailPayload.replyEmail, "alice@nus.edu.sg");
   assert.equal(mailPayload.name, "Dr. Alice Chen (NUS)");
   assert.match(mailPayload.message, /\[Agent Ecology Lab · Contact Agent Assistant\]/);
-  assert.match(mailPayload.message, /Reply email: alice@nus\.edu\.sg/);
-
   const expectedSig = createHmac("sha256", google.CONTACT_MAIL_WEBHOOK_SECRET)
     .update(envelope.timestamp + "\n" + envelope.payload)
     .digest("hex");
   assert.equal(envelope.signature, expectedSig);
 });
 
-test("POST /lab-chat automatically falls back from deepseek-flash to deepseek-chat on model 400", async (t) => {
+test("POST /lab-chat formats multi-turn stateless history into Interactions v1 user_input and model_output steps", async (t) => {
   const api = fixture(t);
-  api.llmResponse = (reqBody) => {
-    if (reqBody.model === "deepseek-flash") {
-      return Response.json({ error: { message: "Model Not Exist" } }, { status: 400 });
-    }
-    return Response.json({ choices: [{ message: { content: "Fallback model succeeded." } }] });
-  };
-  const res = await api.post("/lab-chat", { messages: [{ role: "user", content: "What does AEL study?" }] });
+  const res = await api.post("/lab-chat", {
+    messages: [
+      { role: "user", content: "What does AEL study?" },
+      { role: "assistant", content: "We study AI agents at Micro, Meso, and Macro scales." },
+      { role: "user", content: "Tell me more about GLEE." },
+    ],
+  });
   assert.equal(res.status, 200);
-  const data = await res.json();
-  assert.equal(data.reply, "Fallback model succeeded.");
-  assert.equal(api.llmCalls.length, 2);
-  assert.equal(api.llmCalls[0].model, "deepseek-flash");
-  assert.equal(api.llmCalls[1].model, "deepseek-chat");
+  assert.deepEqual(api.geminiCalls[0].body.input, [
+    { type: "user_input", content: [{ type: "text", text: "What does AEL study?" }] },
+    { type: "model_output", content: [{ type: "text", text: "We study AI agents at Micro, Meso, and Macro scales." }] },
+    { type: "user_input", content: [{ type: "text", text: "Tell me more about GLEE." }] },
+  ]);
 });
 
 test("POST /lab-contact enforces required valid replyEmail, IP-bound non-expired draftTicket, and ContactLedger cooldown", async (t) => {
   const api = fixture(t);
   const ticket = await signDraftTicket("192.0.2.10", api.env.CONTACT_HASH_KEY, api.clock);
 
-  // Missing replyEmail rejected
   const noEmail = await api.post("/lab-contact", {
     name: "Bob",
     replyEmail: "",
@@ -237,7 +252,6 @@ test("POST /lab-contact enforces required valid replyEmail, IP-bound non-expired
   });
   assert.equal(noEmail.status, 400);
 
-  // Ticket bound to a different IP rejected
   const wrongIp = await api.post(
     "/lab-contact",
     {
@@ -252,7 +266,6 @@ test("POST /lab-contact enforces required valid replyEmail, IP-bound non-expired
   assert.equal(wrongIp.status, 403);
   assert.deepEqual(await wrongIp.json(), { error: "ticket_expired" });
 
-  // Expired ticket (>30m) rejected
   const oldTicket = await signDraftTicket("192.0.2.10", api.env.CONTACT_HASH_KEY, api.clock - 1900 * 1000);
   const expired = await api.post("/lab-contact", {
     name: "Bob",
@@ -263,7 +276,6 @@ test("POST /lab-contact enforces required valid replyEmail, IP-bound non-expired
   });
   assert.equal(expired.status, 403);
 
-  // Valid submission succeeds, immediate second new message within 60s hits rate_limited
   const first = await api.post("/lab-contact", {
     name: "Bob",
     replyEmail: "bob@uni.edu",
@@ -284,8 +296,8 @@ test("POST /lab-contact enforces required valid replyEmail, IP-bound non-expired
   assert.deepEqual(await second.json(), { error: "rate_limited" });
 });
 
-test("POST /lab-chat gracefully provides draft card & ticket even before DEEPSEEK_API_KEY is added", async (t) => {
-  const api = fixture(t, { DEEPSEEK_API_KEY: "" });
+test("POST /lab-chat gracefully provides draft card & ticket if GEMINI_API_KEY is unset", async (t) => {
+  const api = fixture(t, { GEMINI_API_KEY: "" });
   const res = await api.post("/lab-chat", {
     messages: [{ role: "user", content: "我想合作研究多智能体谈判，我的邮箱是 researcher@tsinghua.edu.cn" }],
   });

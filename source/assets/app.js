@@ -732,10 +732,44 @@
       if (logEl) logEl.scrollTop = logEl.scrollHeight;
     };
 
+    const renderFormattedText = (container, text) => {
+      container.textContent = '';
+      const tokenPattern = /(\*\*[^*\n]+\*\*|https?:\/\/[^\s)<>]+)/g;
+      let lastIdx = 0;
+      for (const match of text.matchAll(tokenPattern)) {
+        const idx = match.index ?? 0;
+        if (idx > lastIdx) {
+          container.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+        }
+        const tok = match[0];
+        if (tok.startsWith('**') && tok.endsWith('**')) {
+          const strong = document.createElement('strong');
+          strong.textContent = tok.slice(2, -2);
+          container.appendChild(strong);
+        } else {
+          const cleanUrl = tok.replace(/[.,;:!?]+$/, '');
+          const trailing = tok.slice(cleanUrl.length);
+          const a = document.createElement('a');
+          a.href = cleanUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = cleanUrl;
+          a.style.textDecoration = 'underline';
+          container.appendChild(a);
+          if (trailing) container.appendChild(document.createTextNode(trailing));
+        }
+        lastIdx = idx + tok.length;
+      }
+      if (lastIdx < text.length) {
+        container.appendChild(document.createTextNode(text.slice(lastIdx)));
+      }
+    };
+
     const appendBubble = (role, text, extraClass = '') => {
       const div = document.createElement('div');
       div.className = 'agent-msg agent-msg-' + role + (extraClass ? ' ' + extraClass : '');
-      div.textContent = text;
+      if (role === 'assistant' && !extraClass) renderFormattedText(div, text);
+      else div.textContent = text;
       logEl.appendChild(div);
       scrollLog();
       return div;
