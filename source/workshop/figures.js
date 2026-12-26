@@ -23,7 +23,61 @@ window.figure = function (id) {
     path(`M${x},${top+2}V${y}H${right-2}`, color, .78);
     path(`M${x},${top}l-2.85,5.7 2.85,-1.35 2.85,1.35Z M${right},${y}l-5.7,-2.85 1.35,2.85 -1.35,2.85Z`, 'none', 0, 1, color);
   }
-  if (id === 'car') {
+  if (id === 'moonbay') {
+    // Striped market awning, a crescent and fruit crates.
+    const cream='#fff3d8', teal='#197363', ruby='#dd633a';
+    path('M15 101H138',ink,1,.5);
+    path('M40 18Q28 23 34 33T51 34Q38 34 40 18Z','#d99130',1,1,'#ffcc67');
+    path('M113 10v11m-5-5h10M58 8v7m-3-3h6','#db8e28',1.6);
+    path('M32 44V99H36V44M113 44V99H117V44',ink,1.5,1,'#bc9956');
+    path('M33 73H117V99H33ZM27 69H123V76H27Z',ink,1.65,1,'#f3ca8c');
+    path('M40 80H110V95H40Z',teal,1.2,1,teal);
+    for(const x of [47,57,67,83,93,103])line([x,83],[x,92],cream,1.4,.42);
+    for(const x of [46,57,68,88,99])bead(x,64,5,x<80?ruby:'#f3ae31');
+    for(const x of [52,63,94])bead(x,56,5,x<80?'#f08243':'#89b355');
+    path('M35 25H115L129 45H21Z',ink,1.5,1,cream);
+    for(let i=0;i<7;i++){
+      const x=21+108*i/7,r=x+108/7,a=35+80*i/7;
+      path('M'+coords(a,25)+'L'+coords(a+80/7,25)+'L'+coords(r,45)+'v3a7.72 7.2 0 0 1 -15.43 0v-3Z',ink,1.15,1,i%2?cream:teal);
+    }
+    path('M21 45H129',ink,1.4);
+    for(const x of [11,132])path('M'+x+' 72q10 3 7 15q-10-1-7-15Zm7 15q-1-13 6-16q4 10-6 16Z',teal,1,1,'#82b99c');
+  } else if (id === 'bakery') {
+    // A scored loaf, two wheat stems and a few grains of salt.
+    const crust='#a95220', flour='#fff2cb', gold='#e4a243';
+    for(const [x,y] of [[38,94],[51,88]]){
+      const tip=x===38?13:36;
+      line([x,y],[tip,y-65],crust,1.4);
+      for(let i=0;i<5;i++){
+        const a=x+(tip-x)*(.36+i*.15),b=y-65*(.36+i*.15);
+        path('M'+coords(a,b)+'q-11-2-12-10q10 0 12 10q-2-10 4-14q4 9-4 14Z',crust,.85,1,gold);
+      }
+    }
+    path('M16 100Q70 104 134 98M43 106H99',blue,1.5,.52);
+    path('M36 77C32 52 60 28 89 25C115 19 137 32 138 52Q144 85 108 94Q53 109 36 77Z',crust,2,1,'#e18d38');
+    path('M36 74C34 44 66 22 99 24C118 24 130 30 136 45C132 65 111 78 87 82Q47 89 36 74Z','#c0722b',1.1,1,'#f6bd61');
+    for(const [x,y] of [[47,52],[66,37],[88,29]]){
+      path('M'+coords(x,y)+'q21-2 30 23q-15-14-30-16Z','#ce7429',1.4,1,flour);
+    }
+    for(const [x,y] of [[93,71],[56,72],[119,52],[110,34],[103,62],[76,76],[111,45]])dot(x,y,1.75,flour);
+    path('M61 15h10m-5-5v10m58-5h7m-3.5-3.5v7',blue,1.8,.8);
+  } else if (id === 'frontier') {
+    // Treasure islands and a sailboat plotting a course.
+    const sea='#228980', sand='#f3ca78', red='#d4552b';
+    for(const [x,y,w] of [[9,94,36],[57,97,41],[108,93,30],[34,105,44],[91,102,26],[7,78,14],[72,57,15],[11,44,17]])
+      path('M'+coords(x,y)+'q6-3 12 0t'+(w-12)+' 0',sea,1.55,.68);
+    path('M55 87C107 84 63 45 112 42M78 42Q46 26 28 33',sea,2,.9,'none','stroke-dasharray="3 5"');
+    for(const [x,y] of [[25,32],[113,43],[115,80]]){
+      path('M'+coords(x-19,y)+'q18-16 38 0q-16 10-38 0Z','#aa722f',1.1,1,sand);
+      path('M'+coords(x,y-1)+'q4-8 0-14','#8b6228',2.1);
+      path('M'+coords(x,y-14)+'q-11-7-14 4l14-4q-6-10 5-10l-5 10q10-9 14 2Z',green,1,1,'#3c9f73');
+    }
+    path('M19 80H70L60 90H30Z',ink,1.65,1,'#16675a');
+    path('M46 78V36L19 75Q32 71 46 78Z','#a63824',1.4,1,red);
+    path('M51 48L68 74H51Z',orange,1.25,1,'#ffe7bd');
+    path('M46 35V80M46 36l13 3-13 5',ink,1.4,1,ink);
+    bead(79,15,8,'#efac3c');
+  } else if (id === 'car') {
     axes(6, 100, 146, 2, ink);
     // Threaded mesh between the buyer's and seller's reservation curves.
     const upper = t => [13 + 119*t, 13 + 76*t - 33*t*t];

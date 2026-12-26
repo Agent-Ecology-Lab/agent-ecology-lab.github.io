@@ -25,9 +25,9 @@ const competitions = {
   },
   LAB: {
     target:"glee",
-    name:["实验室原创","Lab originals"],subtitle:["收盘之前","Before the Bell"],color:"#a15027",
-    about:["你要在五轮内替客户买齐 5,000 股。挂单有机会省钱，也可能把采购压力留给最后一轮。","Fill an order of 5,000 shares in five rounds. Posting an order can save money or leave you scrambling to fill it at the close."],
-    steps:["这是实验室独立的模拟交易练习。打开「收盘之前」即可体验五轮交易和独立排行榜。","This is a separate lab exercise. Open Before the Bell to play five rounds and see its own leaderboard."],
+    name:["实验室原创","Lab originals"],subtitle:["交易与运筹","Trading and optimization"],color:"#a15027",
+    about:["「收盘之前」要在五轮内替客户买齐 5,000 股。Frontier OR 里，你和研究员 Nori 一起探索寻宝路线与工厂排单。","Fill an order for 5,000 shares in five rounds in Before the Bell, or explore island routes and factory schedules with Nori in Frontier OR."],
+    steps:["先在群岛上试一条航线，再让 Nori 改进策略。交易游戏另有独立排行榜。","Try an island route, then ask Nori to improve it. The trading game has its own leaderboard."],
     action:["打开原对战大厅","Open original arena"]
   }
 };
@@ -36,12 +36,27 @@ const competitions = {
 // or set enabled:false to pause its real entry without removing its practice.
 // Only opt into practice when scenarios.js contains a lesson for the id.
 const games = [
+  {id:"moonbay",art:"moonbay",group:"GLEE",topic:"Moonbay Market",featured:true,
+    name:["月湾集市","Moonbay Market"],label:["逛集市","Visit market"],
+    hint:["在摊位间练议价、分配和说服","Bargain, split a prize and persuade"],
+    question:["今天能谈成几笔生意？","How many deals can you make?"],
+    keys:"月湾 集市 闯关 买卖 出价 卡通 moonbay market"},
+  {id:"bakery",art:"bakery",group:"SCML",topic:"Saltwind Bakery",featured:true,
+    name:["海盐面包房","Saltwind Bakery"],label:["进入面包房","Open bakery"],
+    hint:["选船买面粉，和阿橘一起烤面包","Buy flour by boat and bake bread"],
+    question:["该从哪艘船买面粉？","Which boat should you buy from?"],
+    keys:"面包店 海湾 烘焙 采购 供应链 海盐 面包房 阿橘 码头 saltwind bakery harbor flour"},
+  {id:"frontier",art:"frontier",group:"LAB",topic:"Research Journey",featured:true,
+    target:"frontier",name:["Frontier OR","Frontier OR"],label:["开始寻宝","Play Treasure Isles"],
+    hint:["带 Nori 去群岛寻宝和玩具工厂","Explore the islands with Nori"],
+    question:["换个游戏，研究员还能找到好策略吗？","Can your researcher adapt to another game?"],
+    keys:"AEL FrontierOR 研究员之旅 群岛 寻宝 玩具工厂 运筹 路径 实验 Nori treasure islands operations research"},
   {id:"car",practice:true,mode:"negotiation",shortName:["议价","Negotiation"],group:"GLEE",topic:"Negotiation",name:["双边议价","Negotiation"],question:["不知道卖家的底价，怎么开价？","What if the seller’s limit is hidden?"],keys:"买卖 汽车 二手车 报价 价格 成本 IAB buyer price"},
   {id:"split",practice:true,mode:"bargaining",group:"GLEE",topic:"Bargaining",name:["分奖金","Bargaining"],question:["为了多分一点，值得再等一轮吗？","Is a larger share worth the delay?"],keys:"分配 分钱 分蛋糕 时间 折损 IAB prize split"},
   {id:"trust",practice:true,mode:"persuasion",group:"GLEE",topic:"Persuasion",name:["说服","Persuasion"],question:["只有卖家知道质量，你信几分？","Can you trust a seller’s advice?"],keys:"信息 质量 信任 电脑 IAB 信号 signal trust laptop"},
-  {id:"factory",practice:true,label:["进入工厂","Run a factory"],hint:["可单人练习或双人开房","Solo or two-player room"],
+  {id:"factory",practice:true,unifiedQuery:{factory:"1"},label:["进入工厂","Run a factory"],hint:["可单人练习或双人开房","Solo or two-player room"],
     localLabel:["打开本机模拟器","Local simulator"],localHint:["需先在这台电脑启动 SCML","Start SCML on this computer first"],
-    group:"SCML",topic:"Supply Chain",name:["工厂经营","Supply chain"],question:["三家同时报价，该接哪几单？","Which offers can your factory take?"],keys:"工厂模拟器 供应链 采购 产能 订单 数量 双人 NegMAS OneShot Standard factory"},
+    group:"SCML",topic:"Supply Chain",name:["工厂模拟器","Factory Lab"],question:["三家同时报价，该接哪几单？","Which offers can your factory take?"],keys:"工厂经营 工厂模拟器 供应链 采购 产能 订单 数量 双人 NegMAS OneShot Standard factory"},
   {id:"deal",practice:true,practiceHint:["本页提供多议题谈判练习","Try a multi-issue deal here"],group:"ANL",topic:"Automated Negotiation",name:["多议题谈判","Negotiating terms"],question:["愿意等几天，换一个更低的价？","Would you trade time for a lower price?"],keys:"自动谈判 交期 权衡 偏好 合同 tradeoff delivery"},
   {id:"bell",practice:true,mode:"bell",group:"LAB",topic:"Before the Bell",name:["收盘之前","Before the Bell"],question:["离收盘还剩两轮，买入还是挂单？","Buy now or post an order?"],keys:"交易 股票 市场 交易台 股市 委托 市场 收盘前 trading market"}
 ];

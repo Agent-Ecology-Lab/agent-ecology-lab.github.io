@@ -10,12 +10,16 @@ function targetUrl(raw){
 }
 function launchInfo(id){
   const g=games.find(item=>item.id===id);
-  if(!g || g.enabled===false)return null;
+  if(!g || g.enabled===false || (g.featured && !targets.unified))return null;
   const service=g.target || competitions[g.group].target;
   const dedicated=targets.unified && g.mode && Object.hasOwn(targets,g.mode);
   const preset=g.url??competitions[g.group].url;
   const url=targetUrl(preset??(dedicated?targets[g.mode]:targets[service]));
   if(!url)return null;
+  if(targets.unified && g.unifiedQuery){
+    for(const [key,value] of Object.entries(g.unifiedQuery))url.searchParams.set(key,value);
+  }
+  if(g.id==="frontier" && typeof en!=="undefined" && en)url.searchParams.set("lang","en");
   const direct=dedicated || !g.mode || (g.direct??targets[service+"Direct"])===true;
   if(g.mode && direct && !dedicated)url.searchParams.set("game",g.mode);
   const local=!targets.unified && ["127.0.0.1","localhost","[::1]"].includes(url.hostname);
@@ -32,7 +36,7 @@ function launchInfo(id){
     url:url.href, local, direct,
     label:label?word(label):t("进入对战","Play now"),
     hint:hint?word(hint):t("进入游戏后设置对局","Choose match settings in the game"),
-    context:g.mode?name:g.group
+    context:g.mode || g.featured?name:g.group
   };
 }
 function launchLink(id,label,cls=""){
@@ -53,7 +57,7 @@ function tile(g){
   const primary=info?launchLink(g.id,null,"launch"):practice;
   const secondary=info?practice:'<span class="coming">'+t("完整版待接入",g.practice?"Practice only":"Coming soon")+'</span>';
   const hint=info?info.hint:word(g.practiceHint || g.question);
-  return '<article class="game" data-id="'+g.id+'" style="--color:'+competitions[g.group].color+'">'+
-    '<span class="figure">'+art[g.id]+'</span><span class="label">'+g.group+'<i>/</i>'+(en?word(competitions[g.group].subtitle):g.topic)+'</span>'+
+  return '<article class="game'+(g.featured?' featured':'')+'" data-id="'+g.id+'" style="--color:'+competitions[g.group].color+'">'+
+    '<span class="figure">'+art[g.id]+'</span><span class="label">'+g.group+'<i>/</i>'+(en && !g.featured && g.id!=="bell"?word(competitions[g.group].subtitle):g.topic)+'</span>'+
     '<b>'+title+'</b><span class="question">'+hint+'</span><div class="entries">'+primary+secondary+'</div></article>';
 }
