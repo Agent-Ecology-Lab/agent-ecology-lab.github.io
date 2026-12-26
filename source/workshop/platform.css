@@ -1,8 +1,6 @@
-@import url("./workshop-glee.css");
-@import url("./workshop-scml.css");
-@font-face{font-family:AELInter;src:url("fonts/Inter_400Regular.ttf") format("truetype");font-display:swap}
-@font-face{font-family:AELFraunces;src:url("fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
-@font-face{font-family:AELFraunces;font-style:italic;src:url("fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-display:swap}
+@font-face{font-family:AELInter;src:url("fonts/Inter_400Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:AELFraunces;src:url("fonts/Fraunces_400Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:AELFraunces;font-style:italic;src:url("fonts/Fraunces_400Regular_Italic.woff2") format("woff2");font-display:swap}
 html.ael-unified{
   --ael-sans:AELInter,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   --ael-serif:AELFraunces,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
