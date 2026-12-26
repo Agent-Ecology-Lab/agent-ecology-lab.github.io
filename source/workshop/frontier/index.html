@@ -405,12 +405,12 @@ body:has(#journey:not([hidden])){background:#f6f4eb}
   text-align: center;
   white-space: nowrap;
 }
-.ac-trials tr > :first-child { width: 22%; text-align: left; }
-.ac-trials tr > :last-child { width: 18%; font-weight: 700; }
+.ac-trials tr > :first-child { width: max(77px, 24%); text-align: left; }
+.ac-trials tr > :last-child { width: max(46px, 16%); font-weight: 700; }
 .ac-trials thead th { height: 21px; font-size: 11px; color: #526773; }
 .ac-trials th.at-current, .ac-trials .at-kept th { color: #006450; }
 .ac-trials .at-kept span { color: #956000; margin-right: 2px; }
-.ac-trials button[data-a="cell"] {
+#journey .ac-trials button[data-a="cell"] {
   display: block;
   width: calc(100% - 2px);
   box-sizing: border-box;
@@ -427,10 +427,13 @@ body:has(#journey:not([hidden])){background:#f6f4eb}
   cursor: pointer;
   box-shadow: none;
 }
-.ac-trials button[data-a="cell"]:hover { background: #cce7e1; }
-.ac-trials button[data-a="cell"][aria-pressed="true"] { color: white; background: #046455; }
-.ac-trials button[data-a="cell"]:focus-visible { outline: 2px solid #a36100; outline-offset: 1px; }
-.ac-trials p { margin: 4px 0 0; color: inherit; font: inherit; line-height: 1.45; }
+#journey .ac-trials button[data-a="cell"]:hover { background: #cce7e1; }
+#journey .ac-trials button[data-a="cell"][aria-pressed="true"] { color: white; background: #046455; }
+#journey .ac-trials button[data-a="cell"]:focus-visible { outline: 2px solid #a36100; outline-offset: 1px; }
+#journey .ac-trials p { margin: 0 0 4px; color: inherit; font: inherit; line-height: 1.45; }
+@media (max-width: 380px) {
+  .ac-trials th { letter-spacing: -.025em; }
+}
 
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
@@ -535,6 +538,15 @@ button:disabled{cursor:default;opacity:.55}
  .j-hud>div:first-child span:first-child{max-width:22vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(prefers-reduced-motion:reduce){.a-loading:before{animation:none}}
+.a-note code{background:#e1eee6;border-radius:5px;padding:3px 5px}
+#journey .ac-trials p{font-size:13px;color:#1b5148;font-weight:650}
+@media(min-width:881px) and (max-height:800px){
+ #journey[data-phase=design]:has(.ac-trials) .j-layout,
+ #journey[data-phase=report] .j-layout{grid-template-columns:minmax(0,1.12fr) minmax(375px,1fr)}
+ #journey[data-phase=report] .n-field{aspect-ratio:1.52}
+ #journey[data-phase=report] .n-grid{width:75%}
+ .a-film{margin:7px auto}
+}
 </style>
 </head>
 <body>
@@ -1700,8 +1712,8 @@ function AcademyPrompts() {
           T('一种打法看下一步最高能拿几分，另一种看下一步有多少选择。',
             'Compare the best reward available next with the number of moves left to choose from.')),
         option(T('看一步还是看两步', 'One move or two?'),
-          T('两位选手都追求总得分，一位只看当前这步，另一位预演两步。',
-            'Both players seek the most points. One looks one move ahead and the other looks two moves ahead.'))
+          T('请设计一个看重总收益的打分公式。两版用同一个公式，一位预演一步，另一位预演两步。',
+            'Design a formula that prioritizes total reward. Use it for both players. Compare one move of planning with two moves.'))
       ]
     },
     {
@@ -1739,7 +1751,7 @@ function AcademyPrompts() {
       ]
     },
     {
-      label: T('下一轮修改', 'Revise'),
+      label: T('改进打法', 'Revise'),
       title: T('让 Nori 怎样改进打法？', 'How should Nori revise the rules?'),
       tip: T('选手最多能预演三步。每次只执行计划的第一步，再看新局面，重新做决定。',
         'A player can look ahead up to three moves. It plays only the first move, then plans again from the new position.'),
@@ -1886,6 +1898,8 @@ function AcademyTrials(g, round, index, selected) {
     const kept = h.leader.id === q.id;
     const name = q === h.parent ? label(q) : T('方案 ', 'Rule ') + label(q);
     const title = typeof q.title === 'string' ? name + ' · ' + q.title : name;
+    const depth = Number(q.depth);
+    const heading = label(q) + ' · ' + depth + T(' 步', '');
     const badge = kept ? `<span role="img" aria-label="${T('入选', 'Retained')}" title="${T('入选', 'Retained')}">★</span>` : '';
     const cells = boards.map(i => {
       const active = q.id === selected && i === index;
@@ -1895,7 +1909,7 @@ function AcademyTrials(g, round, index, selected) {
         aria-label="${escape(hint)}" aria-pressed="${active}">${score}</button></td>`;
     }).join('');
     const mean = boards.reduce((sum, i) => sum + Number(q.results[i].score), 0) / boards.length;
-    return `<tr class="${kept ? 'at-kept' : ''}"><th scope="row" title="${escape(title)}">${badge}${name}</th>${cells}<td>${Number(mean.toFixed(2))}</td></tr>`;
+    return `<tr class="${kept ? 'at-kept' : ''}"><th scope="row" title="${escape(title)}">${badge}${heading}</th>${cells}<td>${Number(mean.toFixed(2))}</td></tr>`;
   }
   function move(id) {
     if (id === undefined) return T('结束', 'end');
@@ -1924,12 +1938,12 @@ function AcademyTrials(g, round, index, selected) {
     return `${game(index)} · ${difference} · ${margin}`;
   }
   return `<div class="ac-trials">
+    <p aria-live="polite">${escape(compare())}</p>
     <table aria-label="${T('练习成绩，点分数回放。星号表示入选。', 'Practice scores. Select a score to replay. The star marks the retained rule.')}">
       <thead><tr><th scope="col">${T('点分数回放', 'Replay')}</th>${boards.map(i =>
         `<th scope="col" class="${i === index ? 'at-current' : ''}">${game(i)}</th>`).join('')}<th scope="col">${T('均分', 'Mean')}</th></tr></thead>
       <tbody>${rows.map(row).join('')}</tbody>
     </table>
-    <p aria-live="polite">${escape(compare())}</p>
   </div>`;
 }
 
@@ -2001,11 +2015,47 @@ const T=(zh,en)=>lang==='en'?en:zh;
     const d=draft[i],s=opts()[i].options[d.preset];
     return {text:d.text.trim(),key:s?.key||'custom'};
   }
+  function review(h,focus){
+    const candidates=h.ideas;
+    const out=candidates.filter(q=>q!==h.leader);
+    const choices=[0,1,2,3].map(i=>{
+      const score=q=>q.results[i].score;
+      if(focus===1)return -score(h.leader);
+      if(focus===2)return Math.max(...out.map(score));
+      return Math.abs(score(candidates[0])-score(candidates[1]));
+    });
+    const index=choices.indexOf(Math.max(...choices));
+    const player=focus===2?out.find(q=>q.results[index].score===choices[index]):h.leader;
+    return {index,player};
+  }
+  function observe(id){
+    const path=run().g.base.results[0].path;
+    const steps=path.map((_,i)=>{
+      const prev=Research.judge(first(),path.slice(0,i));
+      const next=Research.judge(first(),path.slice(0,i+1));
+      const before=Research.options(first(),prev),after=Research.options(first(),next);
+      return {move:i+1,wind:next.time-prev.time,reward:next.score-prev.score,
+        best:Math.max(...before.map(m=>m.s.score-prev.score)),left:after.length,lost:before.length-after.length};
+    });
+    const metric=id===1?'wind':'lost';
+    const target=id===0?steps[0]:steps.reduce((best,s)=>s[metric]>best[metric]?s:best);
+    const {move,wind,reward,best,left,lost}=target;
+    return {move,line:[
+      T(`新手第一步只拿到 ${reward} 枚，起点能直接拿到的最高奖励是 ${best} 枚。多花风力值吗？`,
+        `The rookie took ${reward} gold. The biggest opening reward was ${best}. Was it worth the wind?`),
+      T(`新手第 ${move} 步花了 ${wind} 格风力，只拿到 ${reward} 枚金币。换条路会怎样？`,
+        `Move ${move} cost ${wind} wind for ${reward} gold. Could another move do better?`),
+      T(`走完第 ${move} 步，能去的岛从 ${left+lost} 座降到 ${left} 座。还有别的走法吗？`,
+        `Move ${move} cut the number of available islands from ${left+lost} to ${left}. What else could work?`)
+    ][id]};
+  }
   async function experiment(){
     const {g,pool}=run(),n=g.history.length?6:3;
     const {letter,...data}=E.request(g,lang==='en');
     data.method=draft.slice(0,n).map((_,i)=>entry(i).text);
     data.rankKey=entry(n-1).key||'custom';
+    data.experiment=(n===3?['free','free','plan12']:['plan11','plan23','free'])[draft[n-2].preset]||'free';
+    if(n===6&&draft[3].preset>=0)data.reviewBoard=1+review(g.history[0],draft[3].preset).index;
     let reply;
     try{reply=await post('round',data)}catch(e){
       if(e.message!=='token')throw e;
@@ -2023,10 +2073,7 @@ const T=(zh,en)=>lang==='en'?en:zh;
   function chooseTrial(n){
     const g=run().g,h=g.history[n-1];
     round=n;
-    if(h){
-      const gaps=h.ideas[0].results.map((x,i)=>Math.abs(x.score-h.ideas[1].results[i].score));
-      board=gaps.indexOf(Math.max(...gaps));
-    }else board=0;
+    board=h?review(h,0).index:0;
     selected=(h?.leader||g.base).id;
     frame=trial().path.length;
   }
@@ -2046,7 +2093,7 @@ const T=(zh,en)=>lang==='en'?en:zh;
     return `<div class="a-counter"><div><span>${you()}</span><b>${s.score}</b></div><div><span>${rookie()}</span><b>${r}</b></div><div><span>${T('解锁目标','Unlock at')}</span><b>60</b></div></div><div class="a-meter"><i style="width:${Math.min(100,s.score/60*100)}%"></i></div>`;
   }
   function editPlay(){
-    const off=run().path.length&&!busy?'':'disabled';
+    const off=run().path.length&&busy!=='unlock'?'':'disabled';
     return `<div class="a-line">${btn('undo',T('↶ 撤回一步','↶ Undo'),'j-mini',off)}${btn('clear',T('重新开始','Start over'),'j-mini',off)}</div>`;
   }
   function intro(){
@@ -2081,7 +2128,8 @@ const T=(zh,en)=>lang==='en'?en:zh;
     const h=run().g.history[round-1];
     if(!h)return '';
     const q=trial().q;
-    return `<div class="a-note"><b>${esc(title(q))}</b> · ${esc(q.why||(kind==='sea'?T('总是去最近的小岛。','Always sails to the nearest island.'):T('总是点最大的糖果组。','Always takes the largest group.')))} ${btn('log',T('实验记录 ↗','Lab notes ↗'),'j-link')}</div>`;
+    return `<div class="a-note"><b>${esc(title(q))}</b> · ${esc(q.why||(kind==='sea'?T('总是去最近的小岛。','Always sails to the nearest island.'):T('总是点最大的糖果组。','Always takes the largest group.')))} ${btn('log',T('实验记录 ↗','Lab notes ↗'),'j-link')}
+      <div>${T('实际打分公式','Scoring rule')}　<code>${esc(q.expr)}</code></div></div>`;
   }
   function projection(){
     const top=round?AcademyTrials(run().g,round,board,selected):
@@ -2097,8 +2145,16 @@ const T=(zh,en)=>lang==='en'?en:zh;
     const textbox=`<label for="a-draft">${T('选个提示改一改，或直接自己写','Pick a hint to edit or write your own')}</label>
        <div class="a-ideas">${ideas}</div>
        <textarea id="a-draft" maxlength="160" rows="3" placeholder="${T('我希望 Nori 先……','I want Nori to…')}">${esc(entry(step).text)}</textarea>`;
+    let tip=p.tip;
+    if(step===0&&d.preset>=0)tip=observe(d.preset).line;
+    if(step===3&&d.preset>=0){
+      const h=run().g.history[0],i=review(h,d.preset).index;
+      const [x,y]=h.ideas.map(q=>q.results[i].score);
+      tip=T(`我会重点复盘第 ${i+1} 局。新手 ${h.parent.results[i].score} 分，A 拿了 ${x} 分，B 拿了 ${y} 分。点分数能回放每一步。`,
+        `I’ll study game ${i+1}. Rookie ${h.parent.results[i].score}, A ${x}, B ${y}. Tap a score to replay the moves.`);
+    }
     const ask=`<div class="a-line"><b>${step+1} / 6　${p.label}</b>${btn('plan',T('我的设计 ↗','My design ↗'),'j-link')}</div>${progress}
-       <h2>${esc(p.title)}</h2>${say(p.tip,step>2?'thinking':'hello')}`;
+       <h2>${esc(p.title)}</h2>${say(tip,step>2?'thinking':'hello')}`;
     const nav=`<div>${notice()}${go('advance',cta,!entry(step).text.trim())}
        <div class="a-line">${btn('back',step===3?T('重做第一轮','Revise round 1'):step?T('← 上一步','← Previous'):T('← 回海岛','← Islands'),'j-link')}
        <small>${T('每步最多 160 字','Up to 160 characters per step')}</small></div>
@@ -2233,6 +2289,10 @@ const T=(zh,en)=>lang==='en'?en:zh;
     if(e.target.id!=='a-draft')return;
     const text=e.target.value;
     draft[step]={text,preset:opts()[step].options.findIndex(o=>o.text===text)};
+    if((step===0||step===3)&&draft[step].preset<0){
+      const hint=root.querySelector('.j-say p');
+      if(hint)hint.textContent=opts()[step].tip;
+    }
     root.querySelector('[data-a=advance]').disabled=!text.trim();
     root.querySelectorAll('[data-a=idea]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.id)===draft[step].preset)));
     error='';
@@ -2275,6 +2335,11 @@ const T=(zh,en)=>lang==='en'?en:zh;
     }
     if(a==='idea'){
       draft[step]={preset:id,text:opts()[step].options[id].text};
+      if(step===0){selected=0;frame=observe(id).move}
+      if(step===3){
+        const focus=review(run().g.history[0],id);
+        board=focus.index;selected=focus.player.id;frame=trial().path.length;
+      }
       render();
       const field=root.querySelector('textarea');
       field.focus({preventScroll:true});field.setSelectionRange(field.value.length,field.value.length);
