@@ -14,7 +14,8 @@ const text = {
   me:["你","You"],them:["对方","Opponent"],sample:["试试这个分法","Try this split"],rules:["玩法说明","How to play"],
   none:["没有匹配的游戏。试试搜索玩法或赛事名称。","No matches. Try a game or competition name."],reset:["查看全部游戏","Show all games"]
 };
-const groups=[...new Set(games.map(g=>g.group))];
+const catalogue=games.filter(g=>!g.featured || launchInfo(g.id));
+const groups=Object.keys(competitions).filter(key=>catalogue.some(g=>g.group===key));
 const storeKey="ael-practice-v1";
 try {const saved=JSON.parse(localStorage.getItem(storeKey)||"[]");if(Array.isArray(saved))records=saved.filter(r=>r&&game(r.id)?.practice&&Number.isInteger(r.index)&&r.index>=0&&r.index<3&&[0,1].includes(r.v)&&(!r.share||(Number.isInteger(r.share)&&r.share>=1&&r.share<=9))&&Number.isFinite(r.time)).slice(0,24)}catch{}
 function record(r){
@@ -48,10 +49,10 @@ function init(){
   $("live-entry").innerHTML=launchLink("split",launchInfo("split")?.direct?t("进入分奖金对战","Play Bargaining"):t("进入对战大厅","Open GLEE arena"),"main-btn");
   offer(); drawGames();
 }
-const art=Object.fromEntries(games.map(g=>[g.id,window.figure(g.art || (g.practice ? g.id : "deal"))]));
+const art=Object.fromEntries(catalogue.map(g=>[g.id,window.figure(g.art || (g.practice ? g.id : "deal"))]));
 function drawGames(){
   const q=search.value.toLowerCase().trim().split(/\s+/);
-  const filtered=games.filter(g=>{
+  const filtered=catalogue.filter(g=>{
     if(group!=="all" && g.group!==group)return false;
     const c=competitions[g.group];
     const fields=[g.group,...g.name,...g.question,g.topic,g.keys,...c.name,...c.subtitle].join(" ").toLowerCase();
@@ -88,7 +89,7 @@ function guide(active){
   render("Agent Ecology Lab",word(text.guide),'<p>'+intro+'</p>'+groups.map(key=>{
     const c=competitions[key];
     const links=[];
-    const entries=games.filter(g=>g.group===key);
+    const entries=catalogue.filter(g=>g.group===key);
     const first=entries.find(g=>g.practice);
     const destinations=new Map();
     for(const g of entries){
@@ -97,7 +98,7 @@ function guide(active){
     }
     let note="";
     for(const {g,info} of destinations.values()){
-      const label=(g.mode && info.direct) ? word(g.name) : word(c.action || g.name);
+      const label=(info.direct && (g.mode || destinations.size>1)) ? word(g.name) : word(c.action || g.name);
       links.push(external(info.url,label));
       if(info.local && c.localNote)note=word(c.localNote);
     }
@@ -162,14 +163,18 @@ $("rules").onclick=()=>render("GLEE　/　Bargaining",t("两轮分奖金","Split
 $("rules").addEventListener("click",()=>{round={id:"split",share:+$("share").value,v:0}});
 $("sample").onclick=()=>finish({id:"split",share:+$("share").value,v:0,index:0});
 $("share").oninput=offer;
-$("home").onclick=()=>{reset();scrollTo(0,0)};
+function showGames(){
+  reset();
+  $("directory").scrollIntoView({block:"start"});
+}
+$("home").onclick=showGames;
 $("lang").onclick=()=>{en=!en;init()};
 $("reset").onclick=reset;
 search.oninput=drawGames;
 search.parentElement.onclick=()=>search.focus();
 search.onkeydown=e=>{if(e.key==="Escape"){search.value="";search.blur();drawGames()}};
 window.addEventListener("ael:language",e=>{en=e.detail==="en";init()});
-window.addEventListener("ael:home",()=>{reset();scrollTo(0,0)});
+window.addEventListener("ael:home",showGames);
 window.addEventListener("ael:guide",()=>guide());
 init();
 const request=new URLSearchParams(location.search);

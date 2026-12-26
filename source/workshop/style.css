@@ -226,6 +226,14 @@ details p{margin:10px 0}
  #grid{display:block;margin:0}
  #grid .game{padding:17px 0 11px;min-height:0;column-gap:10px}
  #grid .game::after{display:none}
+ /* Keep the three illustrated game links together on phone screens. */
+ #grid .featured{padding:10px 0 6px;grid-template-rows:auto auto auto}
+ #grid .featured .label{display:none}
+ #grid .featured .figure{grid-row:1/4;align-self:center;margin:0}
+ #grid .featured b{margin:0}
+ #grid .featured .question{margin-top:3px}
+ #grid .featured .entries{margin:0}
+ #grid .featured .launch{padding:5px 0}
  #grid .game:nth-child(n+2)::before{display:block;inset-inline:0}
  .game .figure{width:min(21vw,88px);grid-row:2/5;margin-bottom:15px}
  .game b{font-size:1.15rem;margin-top:7px}
