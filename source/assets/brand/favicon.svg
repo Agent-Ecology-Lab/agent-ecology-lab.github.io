@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Agent Ecology Lab">
 <title>Agent Ecology Lab</title>
-<style>@media (prefers-color-scheme:dark){circle{fill:#68D6BD}}</style>
-<circle cx="50.554482" cy="23.453968" r="5.259517" fill="#00675B" fill-opacity="0.818135"/>
-<circle cx="32" cy="55.591273" r="5.259517" fill="#00675B" fill-opacity="0.818135"/>
-<circle cx="13.445518" cy="23.453968" r="5.259517" fill="#00675B" fill-opacity="0.818135"/>
-<circle cx="32" cy="12.741533" r="9.592323" fill="#00675B" fill-opacity="1"/>
-<circle cx="50.554482" cy="44.878838" r="9.592323" fill="#00675B" fill-opacity="1"/>
-<circle cx="13.445518" cy="44.878838" r="9.592323" fill="#00675B" fill-opacity="1"/>
+<rect x="1" y="1" width="62" height="62" rx="14.5" fill="#FAFAF7" stroke="#BFD3CD" stroke-width="2"/>
+<circle cx="47.0291" cy="25.0777" r="4.3917" fill="#00675B" fill-opacity="0.82"/>
+<circle cx="32.0" cy="51.1089" r="4.3917" fill="#00675B" fill-opacity="0.82"/>
+<circle cx="16.9709" cy="25.0777" r="4.3917" fill="#00675B" fill-opacity="0.82"/>
+<circle cx="32.0" cy="16.4006" r="8.0096" fill="#00675B" fill-opacity="1"/>
+<circle cx="47.0291" cy="42.4319" r="8.0096" fill="#00675B" fill-opacity="1"/>
+<circle cx="16.9709" cy="42.4319" r="8.0096" fill="#00675B" fill-opacity="1"/>
 </svg>

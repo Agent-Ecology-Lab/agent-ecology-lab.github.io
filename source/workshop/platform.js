@@ -161,7 +161,7 @@
     window.addEventListener("ael:view",render);
     document.body.prepend(bar);
     const icon=document.querySelector("link[rel=icon]")||document.createElement("link");
-    icon.rel="icon";icon.href=url("/mark.svg");document.head.append(icon);
+    icon.rel="icon";icon.type="image/svg+xml";icon.href=url("/favicon.svg?v=2");document.head.append(icon);
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#fbfbf8");
     window.addEventListener("pageshow",event=>{
       if(!event.persisted)return;
