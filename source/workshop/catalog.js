@@ -26,8 +26,8 @@ const competitions = {
   LAB: {
     target:"glee",
     name:["实验室原创","Lab originals"],subtitle:["交易与运筹","Trading and optimization"],color:"#a15027",
-    about:["「收盘之前」要在五轮内替客户买齐 5,000 股。Frontier OR 里，你和研究员 Nori 一起探索寻宝路线与工厂排单。","Fill an order for 5,000 shares in five rounds in Before the Bell, or explore island routes and factory schedules with Nori in Frontier OR."],
-    steps:["先在群岛上试一条航线，再让 Nori 改进策略。交易游戏另有独立排行榜。","Try an island route, then ask Nori to improve it. The trading game has its own leaderboard."],
+    about:["「收盘之前」要在五轮内替客户买齐 5,000 股。在 AEL Frontier OR 里，先去群岛寻宝，通关后为 AI 研究员 Nori 设计研究方法。","Fill an order for 5,000 shares in five rounds in Before the Bell. In AEL Frontier OR, complete the island treasure hunt, then design a research method for Nori, your AI researcher."],
+    steps:["每一步都能选一条提示或自己写。换个游戏，看看 Nori 能否用你的方法独立找到新策略。交易游戏另有独立排行榜。","At each step, choose a prompt or write your own. Switch games to see whether Nori can use your method to discover a new strategy independently. Before the Bell has its own leaderboard."],
     action:["打开原对战大厅","Open original arena"]
   }
 };
@@ -46,11 +46,11 @@ const games = [
     hint:["选船买面粉，和阿橘一起烤面包","Buy flour by boat and bake bread"],
     question:["该从哪艘船买面粉？","Which boat should you buy from?"],
     keys:"面包店 海湾 烘焙 采购 供应链 海盐 面包房 阿橘 码头 saltwind bakery harbor flour"},
-  {id:"frontier",art:"frontier",group:"LAB",topic:"Research Journey",featured:true,
-    target:"frontier",name:["Frontier OR","Frontier OR"],label:["开始寻宝","Play Treasure Isles"],
-    hint:["带 Nori 去群岛寻宝和玩具工厂","Explore the islands with Nori"],
-    question:["换个游戏，研究员还能找到好策略吗？","Can your researcher adapt to another game?"],
-    keys:"AEL FrontierOR 研究员之旅 群岛 寻宝 玩具工厂 运筹 路径 实验 Nori treasure islands operations research"},
+  {id:"frontier",art:"frontier",group:"LAB",topic:"AI Research",featured:true,
+    target:"frontier",name:["AEL Frontier OR","AEL Frontier OR"],label:["开始寻宝","Start the hunt"],
+    hint:["寻宝通关后，分步设计 AI 研究方法","Find treasure, then design AI experiments"],
+    question:["每一步选提示或自己写。换个游戏，Nori 能独立找到新策略吗？","Choose a prompt or write your own at each step. Can Nori find a strategy for a new game on its own?"],
+    keys:"AEL FrontierOR 群岛 寻宝 研究方法 提示 泛化 星糖 运筹 路径 实验 Nori Gemini treasure islands prompts AI operations research"},
   {id:"car",practice:true,mode:"negotiation",shortName:["议价","Negotiation"],group:"GLEE",topic:"Negotiation",name:["双边议价","Negotiation"],question:["不知道卖家的底价，怎么开价？","What if the seller’s limit is hidden?"],keys:"买卖 汽车 二手车 报价 价格 成本 IAB buyer price"},
   {id:"split",practice:true,mode:"bargaining",group:"GLEE",topic:"Bargaining",name:["分奖金","Bargaining"],question:["为了多分一点，值得再等一轮吗？","Is a larger share worth the delay?"],keys:"分配 分钱 分蛋糕 时间 折损 IAB prize split"},
   {id:"trust",practice:true,mode:"persuasion",group:"GLEE",topic:"Persuasion",name:["说服","Persuasion"],question:["只有卖家知道质量，你信几分？","Can you trust a seller’s advice?"],keys:"信息 质量 信任 电脑 IAB 信号 signal trust laptop"},
