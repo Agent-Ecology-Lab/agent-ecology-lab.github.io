@@ -180,8 +180,24 @@ if(request.has("guide")||request.has("log")||request.has("practice")){
   for(const key of ["guide","log","practice"])request.delete(key);
   history.replaceState(null,"",location.pathname+(request.size?"?"+request:"")+location.hash);
 }
-window.addEventListener("load",()=>{
-  for(let n=1;n<=9;n++)for(const type of ["jade","brass"]){
-    const img=new Image();img.fetchPriority="low";img.src="pieces/"+type+"-"+n+".webp";
+// Keep the two visible stacks at high priority. Warm adjacent splits first
+// when a player approaches the slider, including by keyboard or touch.
+function warmStacks(){
+  const slider=$("share");
+  for(const event of ["pointerenter","pointerdown","focus","input"])
+    slider.removeEventListener(event,warmStacks);
+  if(navigator.connection?.saveData)return;
+  const current=Number(slider.value);
+  for(let distance=1;distance<9;distance++){
+    for(const share of [current-distance,current+distance]){
+      if(share<1||share>9)continue;
+      for(const piece of ["jade-"+share,"brass-"+(10-share)]){
+        const img=new Image();
+        img.fetchPriority="low";
+        img.src="pieces/"+piece+".webp";
+      }
+    }
   }
-});
+}
+for(const event of ["pointerenter","pointerdown","focus","input"])
+  $("share").addEventListener(event,warmStacks);

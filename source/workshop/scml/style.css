@@ -883,7 +883,15 @@ dialog .explain {
   body {
     font-size: 14px;
   }
+  .factory-rail nav {
+    flex-wrap: wrap;
+    gap: 4px;
+    height: auto;
+    min-height: 60px;
+    padding-block: 6px;
+  }
   #nav {
+    flex-wrap: wrap;
     gap: 0;
   }
   #nav button {
@@ -1551,4 +1559,180 @@ html.ael-unified {
   .ael-unified footer {
     font-size: .76rem;
   }
+}
+
+/* The two rule sets share room creation and invite flows. */
+.rule-pick, .match-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.rule-pick button {
+  display: block;
+  text-align: left;
+  min-width: 0;
+  padding: 11px 14px;
+}
+.rule-pick button b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  gap: 4px;
+}
+.rule-pick button b::after {
+  content: "";
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 10px;
+  height: 10px;
+}
+.rule-pick button[aria-pressed=true] b::after {
+  border: 4px solid var(--blue);
+  width: 5px;
+  height: 5px;
+}
+.rule-pick small { margin-top: 3px; font-size: 12px; }
+.match-options {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.match-options label {
+  font-size: 13px;
+  color: var(--sub);
+  min-width: 0;
+}
+.match-options :is(input, select) {
+  display: block;
+  background: var(--paper, white);
+  color: var(--ink);
+  margin-top: 4px;
+  width: 100%;
+  height: 38px;
+  font-size: 14px;
+  padding: 7px;
+}
+.match-options label:last-of-type { grid-column: 1 / -1; }
+.match-options input::placeholder { color: var(--sub); }
+.match-options select:disabled { background: var(--soft); opacity: 1; }
+.lobby:has(.match-options) { padding-block: 20px; }
+.setup:has(.match-options) { padding-block: 20px; }
+.setup:has(.match-options) h3 { margin-block: 15px 7px; }
+.setup:has(.match-options) .choice { padding-block: 10px; margin-block: 7px; }
+.setup:has(.match-options) .seed { margin-block: 12px; }
+.season { display: grid; gap: 6px; min-width: 160px; }
+.season b { color: var(--blue); font-size: 15px; font-variant-numeric: tabular-nums; }
+.season progress {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  background: var(--line);
+  border-radius: 8px;
+  accent-color: var(--blue);
+}
+.season progress::-webkit-progress-bar { background: var(--line); border-radius: 8px; }
+.season progress::-webkit-progress-value { background: var(--blue); border-radius: 8px; }
+.season progress::-moz-progress-bar { background: var(--blue); border-radius: 8px; }
+.pipeline.chain { justify-content: space-evenly; }
+.chain .node { text-align: center; }
+.live-market .neg .row, .live-market .actions { flex-wrap: wrap; }
+.live-market .neg .row { gap: 7px 10px; }
+.live-market .side {
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--blue);
+  padding: 3px 6px;
+  font: 600 12px/1.4 var(--mono);
+}
+.live-market .sale { background: #fff3db; color: #91530b; }
+.live-market .neg .actions { margin-left: auto; }
+.live-market .neg { padding: 12px 0; }
+.live-market .neg .fields { align-items: end; }
+.batch-tools, .day-nav {
+  display: flex;
+  gap: 8px;
+}
+.batch-tools { justify-content: flex-end; margin-bottom: 12px; flex-wrap: wrap; }
+.batch-tools button { font-size: 13px; }
+.batch-tools button:last-child { color: var(--blue); }
+.market-data {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+.market-data summary { color: var(--blue); cursor: pointer; }
+.market-data .line { font-size: 13px; }
+.market-data small { overflow-wrap: anywhere; }
+.market-data table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: right;
+  margin: 9px 0;
+}
+.market-data :is(th,td) { padding-block: 5px; border-bottom: 1px solid var(--line); }
+.market-data th { font-weight: 550; color: var(--sub); }
+.market-data th:first-child { text-align: left; }
+.market-reports { margin-top: 10px; }
+.final-standing {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 10px;
+}
+.final-standing .line { max-width: 380px; }
+.live-market .board, .live-market aside { min-width: 0; }
+.day-nav select { min-width: 0; font-size: 14px; }
+.day-nav button { font-size: 20px; line-height: 1; }
+@media (max-width: 840px) {
+  .pipeline.chain {
+    display: flex;
+    justify-content: space-evenly;
+  }
+  .chain .node { flex: 1; }
+  .chain .node b { display: block; }
+  .chain .node small { display: block; }
+}
+@media (max-width: 620px) {
+  .rule-pick button { padding: 10px 9px; }
+  .rule-pick button b { font-size: 14px; }
+  .rule-pick button small { font-size: 11px; }
+  .three-seats { gap: 6px; }
+  .three-seats button { font-size: 13px; }
+  .three-seats .ico { display: none; }
+  .match-options :is(input, select) { font-size: 16px; }
+  .season { width: 100%; display: flex; align-items: center; gap: 14px; }
+  .season b { font-size: 13px; white-space: nowrap; }
+  .live-market .neg .row .quote { margin-left: auto; }
+  .live-market .neg .actions { width: 100%; justify-content: end; }
+  .live-market .neg .actions button { flex: 1; }
+  .batch-tools { gap: 5px; }
+  .batch-tools button { font-size: 12px; padding-inline: 6px; flex: 1; }
+  .day-nav { width: 100%; }
+  .day-nav select { flex: auto; }
+  .day-nav button { flex: 0 0 40px; font-size: 18px; }
+}
+@media (max-width: 390px) {
+  .rule-pick button b::after { display: none; }
+  .chain > .ico { width: 8px; }
+  .chain .node small { font-size: 9px; }
+  .live-market .neg .row .quote { margin-left: 0; }
+}
+.match-options .league-link {
+  grid-column: 1 / -1;
+  color: var(--blue);
+  justify-self: start;
+  padding: 3px 0;
+  font-size: 13px;
+}
+#league-form .match-options label:last-of-type { grid-column: auto; }
+#league-form .hint { margin-block: 14px; }
+#league-state { overflow-wrap: anywhere; }
+#league-state small { display:block; margin-top:10px; color:var(--sub); }
+@media(max-width:520px) {
+  #league-form .match-options label:last-of-type { grid-column: 1 / -1; }
 }
