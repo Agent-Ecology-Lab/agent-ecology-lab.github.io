@@ -2227,7 +2227,8 @@ const T=(zh,en)=>lang==='en'?en:zh;
     root.innerHTML=`<header class="j-nav"><div class="j-wrap j-flex">
       <div class="j-logo"><i>${VoyageArt.ship()}</i>AEL Frontier OR</div>
       <div class="j-steps">${html(stages,(s,i)=>`<span class="${at===i?'on':i<at?'past':''}"><i>${i<at?'✓':i+1}</i>${esc(s)}</span>`)}</div>
-      <div class="j-tools"><a href="../?lang=${lang}#directory">${T('工坊','Workshop')}</a>${btn('help',T('玩法','Help'),'j-link')}${btn('lang',T('EN','中文'),'j-mini',busy?'disabled':'')}</div>
+      <div class="j-tools"><a href="../?lang=${lang}#directory">${T('工坊','Workshop')}</a>
+        <a href="../feedback/?topic=frontier&amp;lang=${lang}" target="_blank" rel="noopener noreferrer">${T('留言','Feedback')} ↗</a>${btn('help',T('玩法','Help'),'j-link')}${btn('lang',T('EN','中文'),'j-mini',busy?'disabled':'')}</div>
       </div></header><div class="j-wrap j-content">
        <div class="j-heading"><div><div class="j-eyebrow"><span>0${at+1}</span><i></i>${gameName(kind)}</div><h1>${heading}</h1></div></div>
        <div class="j-layout"><section class="j-stage">${stage}</section><section class="j-panel">${panel}</section></div></div>`;

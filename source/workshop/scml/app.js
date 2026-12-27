@@ -144,10 +144,15 @@ function rememberSettlement() {
   }
 }
 
-function publishBusy() {
+function publishView(family) {
   if (unified) {
     const active = Boolean(token && room?.game?.phase !== "done");
     window.dispatchEvent(new CustomEvent("ael:busy", { detail: active }));
+    // The bakery and the factory share a URL, including after a seat is restored.
+    if (document.documentElement.dataset.aelFamily !== family) {
+      document.documentElement.dataset.aelFamily = family;
+      window.dispatchEvent(new Event("ael:view"));
+    }
   }
 }
 
@@ -341,12 +346,12 @@ function render() {
   cancelPreview();
   document.documentElement.lang = english ? "en" : "zh-CN";
   if (atBay && wharf && !room && !token) {
-    publishBusy();
+    publishView("bakery");
     wharf.scene();
     return;
   }
   if(liveBay && wharf && baySeat() && room.game) {
-    publishBusy();
+    publishView("bakery");
     wharf.showLive(room.game,room.code);
     return;
   }
@@ -354,7 +359,7 @@ function render() {
   if (unified) {
     $("#scml-title").hidden = false;
     $("#scml-title").innerHTML = "<span>SCML</span> / " + tr("供应链管理", "Supply chain");
-    publishBusy();
+    publishView("factory");
   }
   $("#nav").innerHTML =
     (baySeat() ? button("playBay",tr("海湾视图","Harbor view"),"outline") : "") +
@@ -1489,9 +1494,13 @@ async function loadWharf() {
   }
 }
 async function startPlayground() {
-  if ((atBay || liveBay) && !await loadWharf()) atBay = false;
+  // Set the topic before the lazy artwork arrives so the initial board is correct.
+  if (atBay || liveBay) {
+    publishView("bakery");
+    if (!await loadWharf()) atBay = false;
+  }
   if (token) {
-    publishBusy();
+    publishView(liveBay && wharf ? "bakery" : "factory");
     refresh();
   } else render();
 }
