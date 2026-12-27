@@ -44,7 +44,12 @@
         path==="/rankings/" || (path==="/glee/" && view==="ranking")?"rankings":
         path==="/me/" || (path==="/glee/" && ["recorded","replay"].includes(view))?"me":"games";
       // Only carry the topic, never a game ID, room invitation or player credential.
-      const topic=path==="/bell/"?"bell":path==="/scml/"?"factory":
+      // Moonbay keeps its selected GLEE family in game, even during market practice.
+      const market=path==="/glee/" && !query.has("view") && !query.has("tab") &&
+        !query.has("pilot") && query.get("admin")!=="1" && !location.hash.startsWith("#preview") &&
+        (!query.has("game") || query.get("play")==="market");
+      const topic=path==="/bell/"?"bell":market?"moonbay":
+        path==="/scml/"?(html.dataset.aelFamily==="bakery"?"bakery":"factory"):
         path==="/glee/"||path==="/rankings/"?new Map([
           ["negotiation","car"],["bargaining","split"],["persuasion","trust"],["factory","factory"],["bell","bell"]
         ]).get(view==="resume" ? html.dataset.aelFamily : query.get("game")):null;

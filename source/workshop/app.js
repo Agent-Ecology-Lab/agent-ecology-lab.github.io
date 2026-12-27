@@ -82,7 +82,8 @@ function button(act,label,style="main-btn"){
   return '<button type="button" data-action="'+act+'" class="'+style+'">'+label+'</button>';
 }
 function foot(g){
-  return '<div class="fine-actions"><span class="minor">'+t("教学示例 · 不计入比赛成绩","Practice only · Unranked")+'</span>'+launchLink(g.id,null,"text-btn")+button("guide-"+g.group,t("参赛指南","Guide"),"text-btn")+'</div>';
+  const feedback='<a class="text-btn" href="./feedback/?topic='+encodeURIComponent(g.id)+'&amp;lang='+(en?'en':'zh')+'" target="_blank" rel="noopener noreferrer">'+t("留言","Feedback")+' ↗</a>';
+  return '<div class="fine-actions"><span class="minor">'+t("教学示例 · 不计入比赛成绩","Practice only · Unranked")+'</span>'+launchLink(g.id,null,"text-btn")+button("guide-"+g.group,t("参赛指南","Guide"),"text-btn")+feedback+'</div>';
 }
 function guide(active){
   const intro=t("先体验一次选择，再把你用到的判断写成智能体的决策规则。","Try a decision, then turn your reasoning into a rule an agent can use.");
