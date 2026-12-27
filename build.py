@@ -44,6 +44,14 @@ BOOK_SVG = (
     "</svg>"
 )
 
+WORKSHOP_SVG = (
+    '<svg class="icon workshop" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 2.75 20 7.38v9.24L12 21.25 4 16.62V7.38Z"/>'
+    '<path d="M10.35 8.85 15.8 12l-5.45 3.15Z"/>'
+    "</svg>"
+)
+
 PERSPECTIVE_ICONS = {
     "single": '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.4"/></svg>',
     "multiple": (
@@ -269,6 +277,11 @@ def validate_data(
         raise ValueError(
             "site.i18n.en.seo.pages.home.title must be 'Agent Ecology Lab | What emerges when AI agents share a world?'"
         )
+    for lk in LANGUAGES:
+        home_copy = ((site.get("i18n") or {}).get(lk) or {}).get("home") or {}
+        for cta_field in ("primaryCta", "publicationsCta", "workshopCta"):
+            if not isinstance(home_copy.get(cta_field), str) or not home_copy[cta_field].strip():
+                raise ValueError(f"site.i18n.{lk}.home.{cta_field}: required non-empty string")
 
     if not isinstance(research, list) or len(research) < 1:
         raise ValueError("research.json must be a non-empty array")
@@ -580,6 +593,10 @@ class SiteBuilder:
 
     def project_path(self, lang: str, project_slug: str) -> str:
         return self.page_path(lang, f"projects/{project_slug}")
+
+    def workshop_path(self, lang: str) -> str:
+        path = next(item["path"] for item in self.site["navigation"] if item["id"] == "workshop")
+        return f"{self.base}{path}?lang={lang}"
 
     def absolute(self, path: str) -> str:
         return self.origin + path
@@ -977,6 +994,7 @@ class SiteBuilder:
             f'      <div class="actions">'
             f'<a class="primary" href="{esc(self.page_path(lang, "research"))}">{esc(h["primaryCta"])}</a>'
             f'<a class="secondary" href="{esc(self.page_path(lang, "publications"))}">{BOOK_SVG}{esc(h["publicationsCta"])}</a>'
+            f'<a class="secondary" href="{esc(self.workshop_path(lang))}">{WORKSHOP_SVG}{esc(h["workshopCta"])}</a>'
             f"</div>\n"
             f"    </div>\n"
             f'    <figure class="research-view">\n'
@@ -2165,7 +2183,7 @@ class SiteBuilder:
             nid = item["id"]
             label = item["labelZh"] if lang == "zh" else item["label"]
             if nid == "workshop":
-                href = f'{self.base}{item["path"]}?lang={lang}'
+                href = self.workshop_path(lang)
                 current = ""
             elif nid == "news":
                 href = "#news" if page_id == "home" else f'{self.page_path(lang, "home")}#news'

@@ -355,8 +355,12 @@ def main() -> None:
 
         expected_lang = "zh-CN" if label.startswith("zh/") else "en"
         lang = "zh" if label.startswith("zh/") else "en"
-        if doc.links.count(("a", f"{base}/workshop/?lang={lang}")) != 2:
-            errors.append(f"{label}: expected localized Agent Workshop links in header and footer")
+        expected_workshop_links = 3 if label in {"index.html", "zh/index.html"} else 2
+        if doc.links.count(("a", f"{base}/workshop/?lang={lang}")) != expected_workshop_links:
+            errors.append(
+                f"{label}: expected {expected_workshop_links} localized Agent Workshop links, "
+                f"got {doc.links.count(('a', f'{base}/workshop/?lang={lang}'))}"
+            )
         if doc.lang != expected_lang:
             errors.append(f"{label}: expected html lang={expected_lang}, got {doc.lang}")
         page_title = "".join(doc.title_parts).strip()
@@ -573,6 +577,10 @@ def main() -> None:
         if home_file.is_file():
             htext = home_file.read_text(encoding="utf-8")
             hdoc = pages[(root / home_rel).resolve()]
+            hlang = "zh" if home_rel.startswith("zh/") else "en"
+            hero_workshop_href = f'class="secondary" href="{base}/workshop/?lang={hlang}"'
+            if hero_workshop_href not in htext:
+                errors.append(f"{home_rel}: missing localized Agent Workshop hero CTA ({hero_workshop_href})")
             for view_key in ("single", "multiple", "system"):
                 if f'data-view="{view_key}"' not in htext or f'data-copy="{view_key}"' not in htext:
                     errors.append(f"{home_rel}: missing 3-scale perspective {view_key!r}")
