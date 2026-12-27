@@ -304,6 +304,14 @@ header nav a:hover,
   flex-wrap: wrap;
 }
 
+.hero .actions {
+  max-width: min(58%, 35rem);
+}
+
+.hero .actions a {
+  white-space: nowrap;
+}
+
 .primary,
 .secondary,
 .button {
@@ -2847,6 +2855,9 @@ html[lang="zh-CN"] #level-text {
     width: 48%;
     font-size: 0.96rem;
   }
+  .hero .actions {
+    max-width: 56%;
+  }
   .hero .actions a {
     font-size: 0.9rem;
     min-height: 2.6rem;
@@ -2963,8 +2974,9 @@ html[lang="zh-CN"] #level-text {
     line-height: 1.78;
   }
   .hero .actions {
+    max-width: none;
     margin-top: 1.4rem;
-    gap: 3vw;
+    gap: 0.72rem min(3vw, 0.85rem);
   }
   .hero .actions a {
     padding: 0.6rem 1.2rem;
