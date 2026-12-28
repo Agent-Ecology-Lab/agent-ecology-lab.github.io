@@ -10,6 +10,8 @@ for GitHub Pages.
 from __future__ import annotations
 
 import argparse
+from base64 import b64encode
+from hashlib import sha256
 import html
 import json
 from pathlib import Path
@@ -221,6 +223,33 @@ def parse_google_analytics_id(raw_value: object) -> str | None:
             f"Invalid site.seo.googleAnalyticsId {candidate!r}: expected real GA4 Measurement ID like 'G-XXXXXXXXXX'"
         )
     return candidate
+
+
+def analytics_init(ga_id: str, *, workshop: bool) -> str:
+    # Game URLs can contain match IDs and room invitations. Keep only the path.
+    page_fields = (
+        "\n    gtag('set', 'page_location', location.origin + location.pathname);"
+        "\n    gtag('set', 'page_referrer', document.referrer.split(/[?#]/)[0]);"
+        if workshop else ""
+    )
+    return (
+        "\n    window.dataLayer = window.dataLayer || [];"
+        "\n    function gtag(){dataLayer.push(arguments);}"
+        "\n    gtag('js', new Date());"
+        f"{page_fields}"
+        f"\n    gtag('config', '{esc(ga_id)}');"
+        "\n  "
+    )
+
+
+def google_analytics_tag(ga_id: str | None, *, workshop: bool = False) -> str:
+    if not ga_id:
+        return ""
+    return (
+        "\n  <!-- Google tag (gtag.js) -->"
+        f'\n  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>'
+        f"\n  <script>{analytics_init(ga_id, workshop=workshop)}</script>"
+    )
 
 
 def detect_git_lastmod() -> str | None:
@@ -603,6 +632,7 @@ class SiteBuilder:
         self.site = site
         self.featured_research = featured_research
         self.base = normalize_base(site.get("basePath", ""))
+        self.ga_id = parse_google_analytics_id((site.get("seo") or {}).get("googleAnalyticsId"))
         self.origin = site["siteOrigin"].rstrip("/")
         self.template = Template((SOURCE_DIR / "templates/base.html").read_text(encoding="utf-8"))
         self.ecology_template = Template(
@@ -2276,19 +2306,6 @@ class SiteBuilder:
         google_verification_meta = "".join(
             f'\n  <meta name="google-site-verification" content="{esc(tok)}">' for tok in gsc_tokens
         )
-        ga_id = parse_google_analytics_id((self.site.get("seo") or {}).get("googleAnalyticsId"))
-        google_analytics_tag = (
-            f"\n  <!-- Google tag (gtag.js) -->"
-            f'\n  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>'
-            f"\n  <script>"
-            f"\n    window.dataLayer = window.dataLayer || [];"
-            f"\n    function gtag(){{dataLayer.push(arguments);}}"
-            f"\n    gtag('js', new Date());"
-            f"\n    gtag('config', '{esc(ga_id)}');"
-            f"\n  </script>"
-            if ga_id
-            else ""
-        )
 
         social_image_meta = ""
         twitter_image_alt_meta = ""
@@ -2337,7 +2354,7 @@ class SiteBuilder:
             page_title=esc(page_title),
             description=esc(description),
             robots="noindex,follow" if is_404 else "index,follow",
-            google_analytics_tag=google_analytics_tag,
+            google_analytics_tag=google_analytics_tag(self.ga_id),
             google_verification_meta=google_verification_meta,
             canonical=esc(canonical),
             alternates=alternates,
@@ -2379,7 +2396,7 @@ class SiteBuilder:
         )
 
 
-WORKSHOP_ROUTES = ("", "glee", "bell", "scml", "rankings", "feedback", "me")
+WORKSHOP_ROUTES = ("", "glee", "bell", "scml", "frontier", "rankings", "feedback", "me")
 WORKSHOP_NOTICES = {
     Path("THIRD-PARTY-NOTICES.txt"), Path("fonts/inter-OFL.txt"), Path("fonts/fraunces-OFL.txt"),
 }
@@ -2389,7 +2406,33 @@ WORKSHOP_EXTENSIONS = {
 }
 
 
-def workshop_files(source: Path, base: str) -> dict[Path, bytes]:
+def add_workshop_analytics(content: bytes, relative: Path, ga_id: str) -> bytes:
+    page = content.decode("utf-8")
+    # The standalone game uses HTML's optional head tags in the upstream bundle.
+    if relative == Path("Before_the_Bell.html") and "<head>" not in page:
+        page = page.replace("<meta charset=", "<head>\n<meta charset=", 1)
+        page = page.replace("<main>", "</head>\n<main>", 1)
+    if not (0 <= page.find("<head>") < page.find("</title>") < page.find("</head>")):
+        raise ValueError(f"Expected a title inside the Agent Workshop head: {relative}")
+
+    if relative == Path("feedback/index.html"):
+        # Keep the feedback board's existing CSP and allow only this inline bootstrap.
+        meta = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', page)
+        if not meta or meta.end() > page.index("</title>"):
+            raise ValueError("Expected feedback Content-Security-Policy before analytics")
+        policy = dict(part.strip().split(" ", 1) for part in meta[1].split(";") if part.strip())
+        digest = b64encode(sha256(analytics_init(ga_id, workshop=True).encode()).digest()).decode()
+        endpoints = "https://www.googletagmanager.com https://*.google-analytics.com"
+        policy["script-src"] += f" https://www.googletagmanager.com/gtag/ 'sha256-{digest}'"
+        policy["connect-src"] += f" {endpoints} https://analytics.google.com https://*.analytics.google.com"
+        policy["img-src"] = f"{policy.get('img-src', policy['default-src'])} {endpoints}"
+        page = page.replace(meta[1], "; ".join(f"{key} {value}" for key, value in policy.items()), 1)
+
+    tag = google_analytics_tag(ga_id, workshop=True)
+    return page.replace("</title>", "</title>" + tag, 1).encode("utf-8")
+
+
+def workshop_files(source: Path, base: str, ga_id: str | None = None) -> dict[Path, bytes]:
     """Package only the published browser bundle, never the game servers or local state."""
     if source.is_symlink() or not source.is_dir():
         raise ValueError(f"Expected a real Agent Workshop directory at {source}")
@@ -2407,8 +2450,11 @@ def workshop_files(source: Path, base: str) -> dict[Path, bytes]:
             content = content.replace(
                 b'data-workshop-base="/workshop/"', f'data-workshop-base="{base}/workshop/"'.encode()
             )
+            if ga_id:
+                content = add_workshop_analytics(content, relative, ga_id)
         files[relative] = content
     entries = {Path(route) / "index.html" for route in WORKSHOP_ROUTES}
+    entries.add(Path("Before_the_Bell.html"))
     for required in sorted(entries | WORKSHOP_NOTICES):
         if not files.get(required):
             raise ValueError(f"Missing Agent Workshop file: {required}")
@@ -2476,7 +2522,7 @@ def main() -> None:
     validate_data(site, research, people, projects, publications, news, featured_research)
     builder = SiteBuilder(site, research, people, projects, publications, news, featured_research)
 
-    workshop = workshop_files(SOURCE_DIR / "workshop", builder.base)
+    workshop = workshop_files(SOURCE_DIR / "workshop", builder.base, builder.ga_id)
     output = Path(args.output)
     if not output.is_absolute():
         output = ROOT / output

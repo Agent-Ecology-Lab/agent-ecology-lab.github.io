@@ -25,11 +25,15 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 Then open `http://127.0.0.1:8765/` (English) or `http://127.0.0.1:8765/zh/` (Chinese).
 
+To preview without recording local visits, pass `--google-analytics-id ""` to both `build.py` and `verify.py dist`. Building and verifying alone do not send analytics events.
+
 ## Agent Workshop · 智能体工坊
 
 The site serves [Agent Workshop](https://agent-ecology-lab.github.io/workshop/) directly from GitHub Pages. The header and footer use `/workshop/?lang=en` or `/workshop/?lang=zh`. Previous `/playground/` links stay on the site, preserve only the supported language and offer both languages when JavaScript is disabled.
 
 The website build copies the public browser bundle from `source/workshop/` to `dist/workshop/` without downloading dependencies. To update the interface, replace the complete bundle, including the third-party notices and font licenses. Keep game servers, databases, credentials and source maps outside this directory. The build checks file types and required routes. Review new browser code and assets before publishing.
+
+The main site and Workshop share the GA4 stream configured in `data/site.json`. The build adds the tag to each Workshop HTML page and leaves the upstream bundle unchanged. Workshop sets the page and referrer URLs without query strings or fragments to keep match IDs and invitations out of these fields. The legacy `/playground/` redirect has no tag. Only the destination page records the visit.
 
 For previews mounted below the domain root, pass `--base-path /lab` to `build.py` and serve the output under `/lab/`. The builder adjusts the workshop base path in HTML. Live sessions, rankings and feedback use a separate HTTPS API, so local static verification does not establish server availability.
 
