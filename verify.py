@@ -590,9 +590,25 @@ def main() -> None:
                 errors.append(f"{home_rel}: missing emerging particle sphere canvas (.globe)")
             if "ael-particles.js" not in htext:
                 errors.append(f"{home_rel}: missing hero particle ribbon script (ael-particles.js)")
-            for req_id in ("ecology", "news", "news-list", "more-news", "projects", "publications"):
+            for req_id in (
+                "ecology",
+                "news",
+                "news-list",
+                "more-news",
+                "projects",
+                "publications",
+                "agent-assistant-dock",
+                "open-agent-assistant",
+                "agent-assistant-dialog",
+                "agent-chat-log",
+                "agent-chat-form",
+                "agent-chat-input",
+                "agent-prepare-card",
+            ):
                 if req_id not in hdoc.ids:
                     errors.append(f"{home_rel}: missing required homepage element #{req_id}")
+            if 'class="agent-dialog agent-dialog-dock"' not in htext or 'agent-logo-icon' not in htext:
+                errors.append(f"{home_rel}: missing bottom-right Contact Agent Assistant dock or official logo online mark")
             if featured_active:
                 for req_id in ("research", "research-heading"):
                     if req_id not in hdoc.ids:

@@ -634,6 +634,10 @@
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
+      const dockedAssistant = document.querySelector('dialog.agent-dialog-dock[open]');
+      if (dockedAssistant && dockedAssistant !== dialog) {
+        dockedAssistant.close();
+      }
       dialog.showModal();
     });
     dialog.querySelector('.close')?.addEventListener('click', () => dialog.close());
@@ -730,6 +734,39 @@
 
     const scrollLog = () => {
       if (logEl) logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    const sanitizeAssistantReply = rawText => {
+      if (typeof rawText !== 'string' || !rawText) return '';
+      let out = rawText
+        .replace(/```(?:json|xml|html)?\s*<contact_draft>[\s\S]*?<\/contact_draft>\s*```/gi, '')
+        .replace(/<contact_draft>[\s\S]*?<\/contact_draft>/gi, '')
+        .replace(/<contact_draft>[\s\S]*$/gi, '');
+
+      out = out.replace(/```(?:html|xml|jsx|tsx|css|svg)\b[\s\S]*?```/gi, '');
+      out = out.replace(/```[\s\S]*?```/g, block =>
+        /<(?:div|table|form|section|article|style|script|p|span|hr|br|button|input|textarea)\b/i.test(block) ? '' : block
+      );
+
+      const containerPattern = /<(div|table|form|section|article|aside|style|script)\b[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/gi;
+      for (let i = 0; i < 12 && containerPattern.test(out); i++) {
+        containerPattern.lastIndex = 0;
+        out = out.replace(containerPattern, '');
+      }
+
+      out = out.replace(/<(https?:\/\/[^\s<>]+)>/gi, '$1');
+      out = out
+        .replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, '**$1**')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(?:p|li|tr|h[1-6])\s*>/gi, '\n\n')
+        .replace(/<li\b[^>]*>/gi, '• ')
+        .replace(/<hr\b[^>]*\/?>/gi, '')
+        .replace(/<\/?[a-z][a-z0-9-]*(?:\s+[^<>]*?)?\/?>/gi, '');
+
+      return out
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
     };
 
     const renderFormattedText = (container, text) => {
@@ -986,8 +1023,13 @@
           latestTicket = data.draftTicket;
         }
         if (res.ok && typeof data.reply === 'string' && data.reply.trim()) {
-          history.push({ role: 'assistant', content: data.reply.trim() });
-          appendBubble('assistant', data.reply.trim());
+          const cleanReply =
+            sanitizeAssistantReply(data.reply) ||
+            (data.draft
+              ? ui.cardFallbackReply || 'Please review the collaboration email preview card below.'
+              : data.reply.trim());
+          history.push({ role: 'assistant', content: cleanReply });
+          appendBubble('assistant', cleanReply);
           if (data.draft && typeof data.draft === 'object') {
             renderOrUpdateDraftCard(data.draft, false);
           }
@@ -1005,9 +1047,241 @@
       }
     };
 
-    openBtn?.addEventListener('click', () => {
-      setTimeout(() => chatInput?.focus(), 30);
-    });
+    const isDock = agentDialog.classList.contains('agent-dialog-dock');
+    const closeBtn = agentDialog.querySelector('.agent-close');
+    const syncDockLauncher = () => {
+      if (!isDock || !openBtn) return;
+      const isOpen = agentDialog.open;
+      openBtn.setAttribute('aria-expanded', String(isOpen));
+      const nextAria = isOpen
+        ? openBtn.getAttribute('data-close-aria') || 'Minimize Contact Agent Assistant'
+        : openBtn.getAttribute('data-open-aria') || 'Open Contact Agent Assistant';
+      openBtn.setAttribute('aria-label', nextAria);
+    };
+
+    if (isDock) {
+      const closeDock = returnFocus => {
+        if (agentDialog.open) agentDialog.close();
+        syncDockLauncher();
+        if (returnFocus) openBtn?.focus();
+      };
+      const openDock = () => {
+        if (!agentDialog.open) {
+          if (typeof agentDialog.show === 'function') agentDialog.show();
+          else agentDialog.setAttribute('open', '');
+        }
+        syncDockLauncher();
+        setTimeout(() => {
+          scrollLog();
+          chatInput?.focus();
+        }, 30);
+      };
+      openBtn?.addEventListener('click', () => {
+        if (agentDialog.open) closeDock(false);
+        else openDock();
+      });
+      closeBtn?.addEventListener('click', () => closeDock(true));
+      agentDialog.addEventListener('close', syncDockLauncher);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && agentDialog.open && !document.querySelector('dialog:not(.agent-dialog-dock)[open]')) {
+          event.preventDefault();
+          closeDock(true);
+        }
+      });
+
+      // Interactive 3D Six-Dot Octahedron launcher canvas with 3-primary-node online emerald pulse
+      const dockCanvas = openBtn?.querySelector('.agent-dock-canvas');
+      const dockCtx = dockCanvas?.getContext('2d');
+      if (openBtn && dockCanvas && dockCtx) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let hoverActive = false;
+        let focusActive = false;
+        let hoverProgress = 0;
+        let rafId = 0;
+        let lastFrameMs = 0;
+
+        const lerpRgb = (a, b, t) =>
+          `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(
+            a[2] + (b[2] - a[2]) * t
+          )})`;
+        const TEAL_RGB = [0, 103, 91]; // #00675B
+        const ONLINE_RGB = [16, 194, 136]; // Live online emerald
+
+        const sizeDockCanvas = () => {
+          const rect = dockCanvas.getBoundingClientRect();
+          const dpr = Math.max(2, window.devicePixelRatio || 1);
+          const px = Math.min(360, Math.max(64, Math.round((rect.width || 43) * dpr)));
+          if (dockCanvas.width !== px || dockCanvas.height !== px) {
+            dockCanvas.width = px;
+            dockCanvas.height = px;
+          }
+        };
+
+        const paintDockLogo = (pose, timeSec, animatePulse) => {
+          const w = dockCanvas.width;
+          const h = dockCanvas.height;
+          if (!w || !h) return;
+          const scale = Math.min(w, h) * 0.352;
+          const [yaw, pitch, web] = pose;
+          const sy = Math.sin(yaw), cy = Math.cos(yaw);
+          const sx = Math.sin(pitch), cx = Math.cos(pitch);
+          const points = vertices.map(([x, y, z], idx) => {
+            const X = cy * x + sy * z, Z = cy * z - sy * x;
+            const Y = cx * y - sx * Z, d = Z * cx + y * sx;
+            const f = 1 / (1 - d * 0.104 * web);
+            const size = 0.148 + 0.066 * d;
+            const r = (1 - web) * (0.283 + 0.143 * d) + web * size * f;
+            const a = clamp(0.83 + 0.315 * d + 0.13 * (1 - web) + 0.04, 0.49, 1);
+            return { x: X * f, y: Y * f, d, r, a, idx, isPrimary: idx % 2 === 0 };
+          });
+          const center = k =>
+            (Math.min(...points.map(p => p[k] - p.r)) + Math.max(...points.map(p => p[k] + p.r))) / 2;
+          const midX = center('x');
+          const midY = center('y');
+
+          dockCtx.save();
+          dockCtx.setTransform(1, 0, 0, 1, 0, 0);
+          dockCtx.clearRect(0, 0, w, h);
+          dockCtx.setTransform(scale, 0, 0, scale, w / 2 - scale * midX, h / 2 - scale * midY);
+
+          const links = edges
+            .map(([i, j, rim]) => ({
+              p: points[i],
+              q: points[j],
+              rim,
+              z: (points[i].d + points[j].d) / 2
+            }))
+            .sort((a, b) => a.z - b.z);
+
+          dockCtx.strokeStyle = '#00675B';
+          dockCtx.lineCap = 'round';
+          for (const { p, q, rim, z } of links) {
+            const near = clamp(0.5 + 0.72 * z);
+            const intensity = 0.095 + 0.62 * near * near;
+            const alpha = clamp((rim ? 0.2 : 0) * (1 - web) + web * intensity * 1.45);
+            if (alpha <= 0.004) continue;
+            dockCtx.globalAlpha = alpha;
+            dockCtx.lineWidth = 0.036 + near * 0.022;
+            dockCtx.beginPath();
+            dockCtx.moveTo(p.x, p.y);
+            dockCtx.lineTo(q.x, q.y);
+            dockCtx.stroke();
+          }
+
+          for (const p of points.sort((a, b) => a.d - b.d)) {
+            // Porcelain knockout gap around each vertex
+            dockCtx.beginPath();
+            dockCtx.arc(p.x, p.y, p.r * 1.08, 0, tau);
+            dockCtx.globalAlpha = 1;
+            dockCtx.fillStyle = '#F3F9F6';
+            dockCtx.fill();
+
+            if (p.isPrimary) {
+              // The 3 primary foreground vertices (idx 0, 2, 4) blink/breathe in live online emerald green
+              const phaseIndex = p.idx / 2; // 0, 1, 2
+              const cycle = animatePulse ? ((timeSec / 2.2 - phaseIndex * 0.1) % 1 + 1) % 1 : 0.35;
+              const wave = animatePulse ? Math.pow(0.5 - 0.5 * Math.cos(cycle * tau), 1.35) : 0.6;
+
+              // Expanding online emerald halo ring around each of the 3 primary nodes
+              if (wave > 0.06) {
+                dockCtx.beginPath();
+                dockCtx.arc(p.x, p.y, p.r * (1.06 + 0.42 * wave), 0, tau);
+                dockCtx.globalAlpha = 0.32 * wave;
+                dockCtx.fillStyle = '#10C288';
+                dockCtx.fill();
+              }
+
+              dockCtx.beginPath();
+              dockCtx.arc(p.x, p.y, p.r * (0.98 + 0.06 * wave), 0, tau);
+              dockCtx.globalAlpha = 1;
+              dockCtx.fillStyle = lerpRgb(TEAL_RGB, ONLINE_RGB, wave);
+              dockCtx.fill();
+            } else {
+              dockCtx.beginPath();
+              dockCtx.arc(p.x, p.y, p.r, 0, tau);
+              dockCtx.globalAlpha = p.a;
+              dockCtx.fillStyle = '#00675B';
+              dockCtx.fill();
+            }
+          }
+          dockCtx.restore();
+        };
+
+        const renderDockLoop = now => {
+          rafId = 0;
+          if (document.hidden || agentDialog.open) {
+            lastFrameMs = 0;
+            return;
+          }
+          const dt = lastFrameMs ? Math.min(0.06, (now - lastFrameMs) / 1000) : 0.016;
+          lastFrameMs = now;
+          const target = hoverActive || focusActive ? 1 : 0;
+          const speed = target === 1 ? 1 / 0.85 : 1 / 0.9;
+          if (reduceMotion.matches) {
+            hoverProgress = target;
+          } else if (hoverProgress < target) {
+            hoverProgress = Math.min(1, hoverProgress + dt * speed);
+          } else if (hoverProgress > target) {
+            hoverProgress = Math.max(0, hoverProgress - dt * speed);
+          }
+          const currentPose = mix(face, oblique, ease(hoverProgress));
+          paintDockLogo(currentPose, now / 1000, !reduceMotion.matches);
+
+          if (!reduceMotion.matches || hoverProgress !== target) {
+            rafId = requestAnimationFrame(renderDockLoop);
+          }
+        };
+
+        const kickDockLoop = () => {
+          if (!rafId && !document.hidden && !agentDialog.open) {
+            rafId = requestAnimationFrame(renderDockLoop);
+          }
+        };
+
+        openBtn.classList.add('is-3d-ready');
+        sizeDockCanvas();
+        paintDockLogo(face, performance.now() / 1000, !reduceMotion.matches);
+        kickDockLoop();
+
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(() => {
+            sizeDockCanvas();
+            paintDockLogo(mix(face, oblique, ease(hoverProgress)), performance.now() / 1000, !reduceMotion.matches);
+          }).observe(openBtn);
+        }
+        openBtn.addEventListener('pointerenter', e => {
+          if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+            hoverActive = true;
+            kickDockLoop();
+          }
+        });
+        openBtn.addEventListener('pointerleave', () => {
+          hoverActive = false;
+          kickDockLoop();
+        });
+        openBtn.addEventListener('focus', () => {
+          if (openBtn.matches(':focus-visible')) {
+            focusActive = true;
+            kickDockLoop();
+          }
+        });
+        openBtn.addEventListener('blur', () => {
+          focusActive = false;
+          kickDockLoop();
+        });
+        agentDialog.addEventListener('close', kickDockLoop);
+        openBtn.addEventListener('click', () => setTimeout(kickDockLoop, 40));
+        document.addEventListener('visibilitychange', kickDockLoop);
+        reduceMotion.addEventListener?.('change', () => {
+          paintDockLogo(mix(face, oblique, ease(hoverProgress)), performance.now() / 1000, !reduceMotion.matches);
+          kickDockLoop();
+        });
+      }
+    } else {
+      openBtn?.addEventListener('click', () => {
+        setTimeout(() => chatInput?.focus(), 30);
+      });
+    }
     chipsWrap?.addEventListener('click', event => {
       const chip = event.target.closest('button[data-prompt]');
       if (!chip) return;
@@ -1020,7 +1294,9 @@
     });
     chatInput?.addEventListener('input', () => {
       chatInput.style.height = 'auto';
-      chatInput.style.height = Math.min(104, chatInput.scrollHeight) + 'px';
+      const nextHeight = Math.min(104, chatInput.scrollHeight);
+      chatInput.style.height = nextHeight + 'px';
+      chatInput.style.overflowY = chatInput.scrollHeight > 104 ? 'auto' : 'hidden';
     });
     chatInput?.addEventListener('keydown', event => {
       if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
