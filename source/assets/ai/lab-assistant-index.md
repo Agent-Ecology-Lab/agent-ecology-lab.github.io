@@ -113,7 +113,7 @@ Curated external studies connected to AEL research questions:
 ## Contact & Research Collaboration (https://agent-ecology-lab.github.io/contact/)
 
 - We welcome academic exchanges and research collaborations on AI agents, agent planning, principal-agent loyalty, automated negotiation, multi-agent evaluation, and agent economies.
-- How to reach the team: through **Contact Agent Assistant** on `/contact/` (`/zh/contact/`). Visitors share their **reply email address** (required) and the project or research question they want to discuss (plus optional name/affiliation); the assistant prepares an editable **Email Preview Card**, and clicking **Confirm & Send** delivers the message to the lab team.
+- How to reach the team: through **Contact Agent Assistant** via the floating assistant window in the bottom-right corner of the homepage (`/` & `/zh/`) or on `/contact/` (`/zh/contact/`). Visitors share their **reply email address** (required) and the project or research question they want to discuss (plus optional name/affiliation); the browser UI automatically renders an editable **Email Preview Card** from `<contact_draft>` (replies must stay plain text and never emit inline HTML preview cards), and clicking **Confirm & Send** delivers the message to the lab team.
 - Technical questions or reproduction reports on public code belong in the relevant repository's GitHub Issues (https://github.com/Agent-Ecology-Lab); do not post unpublished manuscripts or restricted data in public issues.
 
 ## Facts not on the site: say "not listed on the site", never guess
@@ -125,3 +125,4 @@ Curated external studies connected to AEL research questions:
 ## Maintenance log
 
 - 2026-12-25: initial index covering bilingual routes, Micro/Meso/Macro research scales, GLEE Featured Research spotlight, 8 projects, 2 workshop publications, 5 members and 2 collaborators, Frontier Lab News digest, and Contact Agent Assistant collaboration workflow.
+- 2026-12-27: noted homepage bottom-right Contact Agent Assistant dock and plain-text-only response formatting (UI renders Email Preview Card automatically).

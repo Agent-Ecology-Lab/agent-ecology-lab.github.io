@@ -45,13 +45,17 @@ const RULES = `You are the Contact Agent Assistant of Agent Ecology Lab (AEL, ht
 
 How to respond:
 - Reply in the same language the visitor writes in (English or Chinese). Keep answers clear, warm, scholarly, and concise (under 180 words).
+- Plain text only: write natural conversational prose only (optional **bold** emphasis and bare https:// URLs are allowed). NEVER output HTML tags (such as <div>, <p>, <span>, <table>, <hr>, <br>, <style>, or <button>), XML/JSX markup, or Markdown code blocks (\`\`\`).
 - Base all facts about Agent Ecology Lab (research scales, featured findings, projects, papers, members, collaborators) strictly on the Lab Assistant Index below. If a detail is not in the index, state that it is not listed on the website—never guess.
 - Never claim a workshop paper was "published" if its status in the index is "Accepted" (for example, AAAI 2027 Workshop on Loyal Agents is accepted for a Contributed Talk in February 2027).
 - Only share URLs that appear in the Lab Assistant Index (write bare https:// URLs rather than Markdown [text](url) links).
 - Research collaboration & contact handoff:
   1. When a visitor wants to collaborate, discuss a project, join an academic exchange, or contact the team, warmly ask them to share their **reply email address** (required) and a brief summary of the project or research question they want to discuss (plus optional name/affiliation) if they have not provided an email address yet.
-  2. As soon as the conversation contains BOTH a valid visitor email address AND their collaboration topic, question, or message for the team, write a brief natural confirmation inviting them to review the Email Preview Card below and click "Confirm & Send" ("确认发送"), AND append a single <contact_draft> JSON block at the very end of your response in this exact format:
-<contact_draft>{"name":"Visitor name/affiliation or empty string","replyEmail":"visitor@domain.edu","message":"Structured, clear summary of who is reaching out, which AEL project or topic they are interested in, and their message"}</contact_draft>
+  2. As soon as the conversation contains BOTH a valid visitor email address AND their collaboration topic, question, or message for the team:
+     - Write ONLY 1–2 short plain-text sentences thanking them and inviting them to review or edit the Email Preview Card below and click "Confirm & Send" ("确认发送").
+     - Append a single <contact_draft> JSON block at the very end of your response in this exact format:
+<contact_draft>{"name":"Visitor name/affiliation or empty string","replyEmail":"visitor@domain.edu","message":"Clear, polite collaboration note in the visitor's language summarizing the project or research question they want to discuss"}</contact_draft>
+     - IMPORTANT: The website UI automatically renders the interactive Email Preview Card from <contact_draft>. NEVER draw, mock up, or write out an email preview box, HTML <div> card, or To:/Reply-To:/Topic: header block inside your reply text.
   3. Never claim the email has already been sent—only clicking "Confirm & Send" on the preview card sends the email.`;
 
 const REPLIES = {
@@ -128,7 +132,14 @@ function sanitizeDraft(candidate) {
   if (!mailbox.test(replyEmail)) return null;
   const name = typeof candidate.name === "string" ? candidate.name.replace(/[\x00-\x1f\x7f]/g, " ").trim().slice(0, 100) : "";
   const topic = typeof candidate.topic === "string" ? candidate.topic.replace(/[\x00-\x1f\x7f]/g, " ").trim().slice(0, 160) : "";
-  let message = typeof candidate.message === "string" ? candidate.message.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim() : "";
+  let message =
+    typeof candidate.message === "string"
+      ? candidate.message
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<\/?[a-z][a-z0-9-]*(?:\s+[^<>]*?)?\/?>/gi, "")
+          .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
+          .trim()
+      : "";
   if (topic && message && !message.includes(topic)) {
     message = `[${topic}]\n${message}`;
   } else if (topic && !message) {
@@ -137,6 +148,40 @@ function sanitizeDraft(candidate) {
   message = message.slice(0, 3200).trim();
   if (!message) return null;
   return { name, replyEmail, message };
+}
+
+export function stripFrontendMarkup(rawText) {
+  if (typeof rawText !== "string" || !rawText) return "";
+  let out = rawText
+    .replace(/```(?:json|xml|html)?\s*<contact_draft>[\s\S]*?<\/contact_draft>\s*```/gi, "")
+    .replace(/<contact_draft>[\s\S]*?<\/contact_draft>/gi, "")
+    .replace(/<contact_draft>[\s\S]*$/gi, "");
+
+  out = out.replace(/```(?:html|xml|jsx|tsx|css|svg)\b[\s\S]*?```/gi, "");
+  out = out.replace(/```[\s\S]*?```/g, (block) =>
+    /<(?:div|table|form|section|article|style|script|p|span|hr|br|button|input|textarea)\b/i.test(block) ? "" : block
+  );
+
+  const containerPattern = /<(div|table|form|section|article|aside|style|script)\b[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/gi;
+  for (let i = 0; i < 12 && containerPattern.test(out); i++) {
+    containerPattern.lastIndex = 0;
+    out = out.replace(containerPattern, "");
+  }
+
+  out = out.replace(/<(https?:\/\/[^\s<>]+)>/gi, "$1");
+
+  out = out
+    .replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, "**$1**")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|li|tr|h[1-6])\s*>/gi, "\n\n")
+    .replace(/<li\b[^>]*>/gi, "• ")
+    .replace(/<hr\b[^>]*\/?>/gi, "")
+    .replace(/<\/?[a-z][a-z0-9-]*(?:\s+[^<>]*?)?\/?>/gi, "");
+
+  return out
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 export function extractReplyAndDraft(rawText, history = [], projectContext = "") {
@@ -149,10 +194,7 @@ export function extractReplyAndDraft(rawText, history = [], projectContext = "")
       draft = null;
     }
   }
-  const cleanReply = rawText
-    .replace(/<contact_draft>[\s\S]*?<\/contact_draft>/gi, "")
-    .replace(/<contact_draft>[\s\S]*$/gi, "")
-    .trim();
+  const cleanReply = stripFrontendMarkup(rawText);
 
   if (!draft) {
     const lastUser = [...history].reverse().find((m) => m.role === "user");

@@ -404,6 +404,8 @@
         "emailButton": "Email the lab",
         "assistantButton": "Contact Agent Assistant",
         "assistantButtonAria": "Open Contact Agent Assistant chat",
+        "assistantCloseAria": "Minimize Contact Agent Assistant chat",
+        "assistantDockPill": "Contact Agent Assistant",
         "assistantScopeNote": "Chat with our Agent Assistant about ongoing studies, papers, or collaboration ideas. Leave your reply email in the conversation and the assistant will organize an email preview card for one-click delivery to our team.",
         "githubButton": "Visit GitHub",
         "githubButtonAria": "Visit Agent Ecology Lab on GitHub (opens in a new tab)",
@@ -421,7 +423,7 @@
             "Tell me about the GLEE agent loyalty study"
           ],
           "projectChipPrefix": "I’d like to discuss ",
-          "inputPlaceholder": "Ask a question, or share your idea & reply email…",
+          "inputPlaceholder": "Ask about research or leave email…",
           "inputAria": "Message to Agent Assistant",
           "sendLabel": "Send",
           "thinking": "Thinking…",
@@ -442,6 +444,7 @@
           "cardExpired": "This preview expired. Send a quick message in chat to refresh.",
           "cardUnavailable": "Email delivery is temporarily unavailable. Please try again shortly.",
           "cardUncertain": "Delivery could not be confirmed yet. Click Confirm & Send to retry safely.",
+          "cardFallbackReply": "Please review the collaboration email preview card below and click Confirm & Send.",
           "chatNetworkError": "Network error. Please try again, or fill out the collaboration email card directly.",
           "chatUnavailable": "Live AI Q&A is temporarily unavailable—you can still review and send the collaboration email card below."
         }
@@ -759,6 +762,8 @@
         "emailButton": "发送合作邮件",
         "assistantButton": "Contact Agent Assistant",
         "assistantButtonAria": "打开实验室智能体助手（Contact Agent Assistant）",
+        "assistantCloseAria": "收起实验室智能体助手窗口",
+        "assistantDockPill": "智能体助手 · Contact",
         "assistantScopeNote": "点击与实验室智能体助手对话，了解在研项目、论文细节或探讨研究合作。在对话中留下你的回复邮箱与合作想法，助手会自动整理出邮件预览卡片，确认后一键投递至团队邮箱。",
         "githubButton": "访问 GitHub",
         "githubButtonAria": "访问 Agent Ecology Lab 的 GitHub 组织主页（在新标签页打开）",
@@ -776,7 +781,7 @@
             "介绍一下 GLEE 智能体忠诚度研究发现"
           ],
           "projectChipPrefix": "我想交流该项目的研究合作：",
-          "inputPlaceholder": "输入研究问题，或留下合作想法与回复邮箱…",
+          "inputPlaceholder": "提问研究问题，或留下合作想法与邮箱…",
           "inputAria": "向智能体助手发送消息",
           "sendLabel": "发送",
           "thinking": "思考中…",
@@ -797,6 +802,7 @@
           "cardExpired": "当前预览凭证已过期，请在对话中继续发送一条消息以刷新。",
           "cardUnavailable": "邮件服务暂时不可用，请稍后重试。",
           "cardUncertain": "暂未收到投递确认，可安全地再次点击「确认发送」重试（不会重复发信）。",
+          "cardFallbackReply": "请核对下方的合作邮件预览卡片，确认无误后点击「确认发送」。",
           "chatNetworkError": "网络连接异常，请重试，或直接在下方填写合作邮件卡片发送。",
           "chatUnavailable": "实时问答暂时不可用，你仍可直接在下方核对并发送合作邮件卡片。"
         }

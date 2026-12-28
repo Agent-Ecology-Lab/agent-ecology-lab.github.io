@@ -999,7 +999,7 @@ html[lang="zh-CN"] .intro p.purpose {
 }
 
 /* News Modal Dialogs */
-body:has(dialog[open]) {
+body:has(dialog[open]:not(.agent-dialog-dock)) {
   overflow: hidden;
 }
 
@@ -2022,12 +2022,204 @@ html[lang="zh-CN"] .directory-head {
 }
 
 .contact-agent-btn .agent-mark-icon {
-  width: 1.18em;
-  height: 1.18em;
-  opacity: 0.94;
+  width: 1.36em;
+  height: 1.36em;
+  color: #fafaf7;
+  --ael-front-base: #fafaf7;
+  --ael-front-online: #7ef7d4;
+  --ael-halo-online: rgba(126, 247, 212, 0.34);
 }
 
-/* Contact Agent Assistant Interactive Modal */
+/* Official AEL Six-Dot Mark with 3-Primary-Node Online Pulse */
+.agent-logo-icon {
+  display: block;
+  overflow: visible;
+  color: var(--teal);
+}
+
+.agent-logo-icon .ael-front-dot {
+  fill: var(--ael-front-base, var(--teal));
+}
+
+.agent-logo-icon .ael-halo {
+  fill: var(--ael-halo-online, rgba(16, 185, 129, 0.26));
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-logo-icon .ael-front-dot-1 {
+    animation: ael-node-online 2.3s ease-in-out infinite;
+  }
+  .agent-logo-icon .ael-front-dot-2 {
+    animation: ael-node-online 2.3s ease-in-out 0.22s infinite;
+  }
+  .agent-logo-icon .ael-front-dot-3 {
+    animation: ael-node-online 2.3s ease-in-out 0.44s infinite;
+  }
+  .agent-logo-icon .ael-halo-1 {
+    animation: ael-halo-online 2.3s ease-out infinite;
+  }
+  .agent-logo-icon .ael-halo-2 {
+    animation: ael-halo-online 2.3s ease-out 0.22s infinite;
+  }
+  .agent-logo-icon .ael-halo-3 {
+    animation: ael-halo-online 2.3s ease-out 0.44s infinite;
+  }
+}
+
+@keyframes ael-node-online {
+  0%, 100% {
+    fill: var(--ael-front-base, #00675b);
+  }
+  48% {
+    fill: var(--ael-front-online, #10b981);
+  }
+}
+
+@keyframes ael-halo-online {
+  0%, 15% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  48% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+/* Homepage Bottom-Right Floating Assistant Launcher (Scheme 1 Porcelain Seal) */
+.agent-dock {
+  position: fixed;
+  right: clamp(0.95rem, 2vw, 1.5rem);
+  bottom: clamp(0.95rem, 2vw, 1.45rem);
+  z-index: 44;
+}
+
+.agent-dock-launcher {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.agent-dock-pill {
+  position: absolute;
+  right: calc(100% + 0.62rem);
+  top: 50%;
+  padding: 0.44rem 0.84rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid #8eb8ac;
+  box-shadow: 0 10px 24px -8px rgba(13, 48, 42, 0.3);
+  color: var(--brand-ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(0.38rem, -50%);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.agent-dock-medallion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.02rem;
+  background: linear-gradient(155deg, #fcfdfb 0%, #eaf4f0 100%);
+  border: 1.6px solid var(--teal);
+  box-shadow:
+    inset 0 0 0 1.1px #ffffff,
+    0 12px 28px -7px rgba(8, 46, 40, 0.28),
+    0 3px 8px rgba(8, 46, 40, 0.12);
+  color: var(--teal);
+  --ael-front-base: #00675b;
+  --ael-front-online: #10b981;
+  --ael-halo-online: rgba(16, 185, 129, 0.28);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 0.7, 0.2, 1),
+    box-shadow 0.2s ease,
+    border-color 0.18s ease;
+}
+
+.agent-dock-glyph-open {
+  width: 2.32rem;
+  height: 2.32rem;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.agent-dock-canvas {
+  position: absolute;
+  inset: 0.22rem;
+  width: calc(100% - 0.44rem);
+  height: calc(100% - 0.44rem);
+  display: none;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.agent-dock-launcher.is-3d-ready .agent-dock-canvas {
+  display: block;
+}
+
+.agent-dock-launcher.is-3d-ready .agent-dock-glyph-open {
+  visibility: hidden;
+}
+
+.agent-dock-glyph-close {
+  position: absolute;
+  width: 1.45rem;
+  height: 1.45rem;
+  color: var(--teal);
+  opacity: 0;
+  transform: scale(0.72) rotate(-25deg);
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.agent-dock-launcher:hover .agent-dock-medallion,
+.agent-dock-launcher:focus-visible .agent-dock-medallion {
+  transform: translateY(-2px);
+  border-color: #058271;
+  box-shadow:
+    inset 0 0 0 1.1px #ffffff,
+    0 16px 32px -7px rgba(8, 56, 48, 0.34),
+    0 0 0 3px rgba(16, 185, 129, 0.13);
+}
+
+.agent-dock-launcher[aria-expanded="false"]:hover .agent-dock-pill,
+.agent-dock-launcher[aria-expanded="false"]:focus-visible .agent-dock-pill {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.agent-dock-launcher[aria-expanded="true"] .agent-dock-glyph-open,
+.agent-dock-launcher[aria-expanded="true"] .agent-dock-canvas {
+  opacity: 0;
+  transform: scale(0.74);
+}
+
+.agent-dock-launcher[aria-expanded="true"] .agent-dock-glyph-close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Contact Agent Assistant Interactive Modal & Bottom-Right Dock Window */
 dialog.agent-dialog {
   width: min(35rem, 94vw);
   max-height: min(42rem, 88dvh);
@@ -2039,9 +2231,40 @@ dialog.agent-dialog {
   overflow: hidden;
 }
 
+dialog.agent-dialog.agent-dialog-dock {
+  position: fixed;
+  inset: auto clamp(0.95rem, 2vw, 1.5rem) calc(clamp(0.95rem, 2vw, 1.45rem) + 4rem) auto;
+  margin: 0;
+  width: min(25rem, calc(100vw - 2rem));
+  max-height: min(34rem, calc(100dvh - 6.6rem));
+  z-index: 45;
+  background: #fafaf7;
+  border-color: #93b8ad;
+  border-radius: 0.92rem;
+  box-shadow:
+    0 22px 54px -14px rgba(10, 44, 38, 0.36),
+    0 4px 14px rgba(10, 44, 38, 0.12);
+}
+
 dialog.agent-dialog[open] {
   display: flex;
   flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.agent-dialog.agent-dialog-dock[open] {
+    animation: agent-dock-pop 0.14s cubic-bezier(0.22, 0.7, 0.2, 1);
+    transform-origin: bottom right;
+  }
+}
+
+@keyframes agent-dock-pop {
+  from {
+    transform: translateY(0.42rem) scale(0.98);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
 }
 
 .agent-sheet {
@@ -2051,6 +2274,12 @@ dialog.agent-dialog[open] {
   height: min(39rem, 84dvh);
   max-height: 88dvh;
   min-height: 24rem;
+}
+
+.agent-dialog-dock .agent-sheet {
+  height: min(34rem, calc(100dvh - 6.75rem));
+  max-height: calc(100dvh - 6.75rem);
+  min-height: 21rem;
 }
 
 .agent-head {
@@ -2063,6 +2292,11 @@ dialog.agent-dialog[open] {
   background: var(--panel);
 }
 
+.agent-dialog-dock .agent-head {
+  padding: 0.85rem 0.95rem 0.82rem 1rem;
+  gap: 0.65rem;
+}
+
 .agent-identity {
   display: flex;
   align-items: center;
@@ -2071,19 +2305,23 @@ dialog.agent-dialog[open] {
 }
 
 .agent-badge-mark {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.55rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.6rem;
   background: var(--paper);
   border: 1px solid var(--line);
+  color: var(--teal);
+  --ael-front-base: #00675b;
+  --ael-front-online: #10b981;
+  --ael-halo-online: rgba(16, 185, 129, 0.25);
   display: grid;
   place-items: center;
   flex: none;
 }
 
 .agent-badge-mark svg {
-  width: 1.45rem;
-  height: 1.45rem;
+  width: 1.54rem;
+  height: 1.54rem;
 }
 
 .agent-head h2 {
@@ -2360,13 +2598,73 @@ dialog.agent-dialog[open] {
   cursor: default;
 }
 
+.agent-dialog-dock .agent-log {
+  padding: 0.9rem 0.98rem;
+  gap: 0.65rem;
+}
+
+.agent-dialog-dock .agent-msg {
+  max-width: 91%;
+  padding: 0.62rem 0.84rem;
+  font-size: 0.895rem;
+  line-height: 1.54;
+}
+
+.agent-dialog-dock .agent-chip {
+  padding: 0.36rem 0.68rem;
+  font-size: 0.8rem;
+}
+
+.agent-dialog-dock .agent-toolbar {
+  padding: 0.32rem 0.98rem;
+}
+
+.agent-dialog-dock .agent-composer {
+  padding: 0.65rem 0.85rem;
+  gap: 0.5rem;
+}
+
+.agent-dialog-dock .agent-composer textarea {
+  font-size: 0.88rem;
+  padding: 0.56rem 0.68rem;
+  min-height: 2.5rem;
+  overflow-y: hidden;
+}
+
+@media (max-width: 760px) {
+  .agent-dock-pill {
+    display: none;
+  }
+}
+
 @media (max-width: 576px) {
+  .agent-dock {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+  .agent-dock-launcher {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  .agent-dock-medallion {
+    border-radius: 0.98rem;
+  }
   dialog.agent-dialog {
     width: calc(100vw - 1rem);
     max-height: calc(100dvh - 1rem);
   }
+  dialog.agent-dialog.agent-dialog-dock {
+    inset: auto 0.55rem 0.55rem 0.55rem;
+    width: auto;
+    max-height: min(35rem, calc(100dvh - 1.1rem));
+    z-index: 48;
+  }
   .agent-sheet {
     height: calc(100dvh - 1.5rem);
+  }
+  .agent-dialog-dock .agent-sheet {
+    height: min(33rem, calc(100dvh - 1.2rem));
+    max-height: calc(100dvh - 1.2rem);
   }
   .agent-composer textarea,
   .agent-draft-field input,

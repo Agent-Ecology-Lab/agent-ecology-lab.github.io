@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import worker, { ContactLedger } from "../src/index.js";
-import { resetChatStateForTests } from "../src/lab-chat.js";
+import { extractReplyAndDraft, resetChatStateForTests, stripFrontendMarkup } from "../src/lab-chat.js";
 import { signDraftTicket } from "../src/ticket.js";
 
 const homepageOrigin = "https://gy-hou.github.io";
@@ -305,4 +305,79 @@ test("POST /lab-chat gracefully provides draft card & ticket if GEMINI_API_KEY i
   const data = await res.json();
   assert.equal(data.draft.replyEmail, "researcher@tsinghua.edu.cn");
   assert.ok(data.draftTicket);
+});
+
+test("POST /lab-chat strips hallucinated HTML email preview cards while preserving prose and extracting <contact_draft>", async (t) => {
+  const api = fixture(t);
+  api.geminiResponse = () =>
+    Response.json({
+      id: "int_mock_html_leak",
+      status: "completed",
+      steps: [
+        {
+          type: "model_output",
+          content: [
+            {
+              type: "text",
+              text: [
+                "非常感谢！请查看以下即将发送给 Agent Ecology Lab 团队的邮件预览：",
+                "",
+                '<div style="border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin: 16px 0; background-color: #f9fafb; font-family: sans-serif;">',
+                '  <p style="margin: 0 0 8px 0; font-weight: bold; color: #1f2937;">📧 Email Preview / 邮件预览</p>',
+                '  <p style="margin: 4px 0; color: #4b5563;"><strong>To:</strong> Agent Ecology Lab Team</p>',
+                '  <p style="margin: 4px 0; color: #4b5563;"><strong>Reply-To:</strong> xx@gmail.com</p>',
+                '  <p style="margin: 4px 0; color: #4b5563;"><strong>Topic:</strong> Agent Planning & Research Collaboration</p>',
+                '  <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;" />',
+                '  <p style="margin: 0; color: #1f2937;">Hello AEL team, I am interested in collaborating and discussing research questions regarding agent planning.</p>',
+                "</div>",
+                "",
+                "请点击下方按钮（或在界面中确认）进行确认发送，我们将尽快与你联系！",
+                '<contact_draft>{"name":"","replyEmail":"xx@gmail.com","message":"Interested in discussing research questions regarding agent planning and potential collaboration with AEL."}</contact_draft>',
+              ].join("\n"),
+            },
+          ],
+        },
+      ],
+    });
+
+  const res = await api.post("/lab-chat", {
+    messages: [
+      { role: "user", content: "你好，怎么合作呢？" },
+      { role: "assistant", content: "请告诉我你的回复邮箱地址以及你希望交流的研究方向。" },
+      { role: "user", content: "xx@gmail.com agent planning" },
+    ],
+  });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.ok(!data.reply.includes("<div"));
+  assert.ok(!data.reply.includes("<p"));
+  assert.ok(!data.reply.includes("Reply-To:"));
+  assert.equal(
+    data.reply,
+    "非常感谢！请查看以下即将发送给 Agent Ecology Lab 团队的邮件预览：\n\n请点击下方按钮（或在界面中确认）进行确认发送，我们将尽快与你联系！"
+  );
+  assert.deepEqual(data.draft, {
+    name: "",
+    replyEmail: "xx@gmail.com",
+    message: "Interested in discussing research questions regarding agent planning and potential collaboration with AEL.",
+  });
+
+  // Nested HTML blocks, fenced HTML, angle-bracketed URLs, and statistical comparisons
+  const cleaned = stripFrontendMarkup(
+    'See <https://agent-ecology-lab.github.io/projects/> where p < 0.05 and <strong>deal rate</strong> held steady.\n```html\n<div class="card"><div>Fake UI</div></div>\n```'
+  );
+  assert.equal(
+    cleaned,
+    "See https://agent-ecology-lab.github.io/projects/ where p < 0.05 and **deal rate** held steady."
+  );
+
+  const fencedDraft = extractReplyAndDraft(
+    'Ready below!\n```json\n<contact_draft>{"name":"Lin","replyEmail":"lin@ustc.edu.cn","message":"<p>Planning study</p>"}</contact_draft>\n```'
+  );
+  assert.equal(fencedDraft.reply, "Ready below!");
+  assert.deepEqual(fencedDraft.draft, {
+    name: "Lin",
+    replyEmail: "lin@ustc.edu.cn",
+    message: "Planning study",
+  });
 });

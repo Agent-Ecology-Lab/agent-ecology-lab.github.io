@@ -52,6 +52,33 @@ WORKSHOP_SVG = (
     "</svg>"
 )
 
+
+def agent_logo_svg(css_class: str = "agent-logo-icon") -> str:
+    """Official AEL Six-Dot Regular Octahedron mark with live online emerald pulse on the 3 primary foreground nodes."""
+    return (
+        f'<svg class="{esc(css_class)}" viewBox="0 0 64 64" aria-hidden="true" fill="none">'
+        '<g class="ael-logo-edges" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.2" stroke-linecap="round">'
+        '<path d="M39.46 19.02 44.57 21.97"/><path d="M48.65 29.05v5.9"/>'
+        '<path d="M41.2 47.86 36.09 50.81"/><path d="M27.91 50.81 22.8 47.86"/>'
+        '<path d="M15.35 34.95v-5.9"/><path d="M19.43 21.97 24.54 19.02"/>'
+        "</g>"
+        '<g class="ael-logo-back" fill="currentColor" fill-opacity="0.78">'
+        '<circle cx="48.65" cy="24.33" r="4.72"/>'
+        '<circle cx="32" cy="53.17" r="4.72"/>'
+        '<circle cx="15.35" cy="24.33" r="4.72"/>'
+        "</g>"
+        '<g class="ael-logo-halos">'
+        '<circle class="ael-halo ael-halo-1" cx="32" cy="14.71" r="11.2"/>'
+        '<circle class="ael-halo ael-halo-2" cx="48.65" cy="43.56" r="11.2"/>'
+        '<circle class="ael-halo ael-halo-3" cx="15.35" cy="43.56" r="11.2"/>'
+        "</g>"
+        '<g class="ael-logo-front">'
+        '<circle class="ael-front-dot ael-front-dot-1" cx="32" cy="14.71" r="8.61"/>'
+        '<circle class="ael-front-dot ael-front-dot-2" cx="48.65" cy="43.56" r="8.61"/>'
+        '<circle class="ael-front-dot ael-front-dot-3" cx="15.35" cy="43.56" r="8.61"/>'
+        "</g></svg>"
+    )
+
 PERSPECTIVE_ICONS = {
     "single": '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.4"/></svg>',
     "multiple": (
@@ -1636,10 +1663,7 @@ class SiteBuilder:
         agent_btn = (
             f'<button class="primary contact-agent-btn" id="open-agent-assistant" type="button" '
             f'data-modal="agent-assistant-dialog" aria-haspopup="dialog" aria-label="{esc(c["assistantButtonAria"])}">'
-            f'<svg class="icon agent-mark-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
-            f'<circle cx="12" cy="3.6" r="2.5"/><circle cx="19.3" cy="7.8" r="1.75"/>'
-            f'<circle cx="19.3" cy="16.2" r="2.5"/><circle cx="12" cy="20.4" r="1.75"/>'
-            f'<circle cx="4.7" cy="16.2" r="2.5"/><circle cx="4.7" cy="7.8" r="1.75"/></svg>'
+            f'{agent_logo_svg("icon agent-mark-icon agent-logo-icon")}'
             f'<span>{esc(c["assistantButton"])}</span><span aria-hidden="true">→</span></button>'
         )
 
@@ -1695,7 +1719,7 @@ class SiteBuilder:
             f"    </div>"
         )
 
-    def render_contact_dialog(self, lang: str) -> str:
+    def render_contact_dialog(self, lang: str, dock: bool = False) -> str:
         c = self.copy(lang)["contact"]
         d = c["assistantDialog"]
         acfg = self.site["agentAssistant"]
@@ -1704,19 +1728,16 @@ class SiteBuilder:
             f'<button class="agent-chip" type="button" data-prompt="{esc(chip)}">{esc(chip)}</button>'
             for chip in d["chips"]
         )
+        dialog_cls = "agent-dialog agent-dialog-dock" if dock else "agent-dialog"
         return (
-            f'\n  <dialog id="agent-assistant-dialog" class="agent-dialog" aria-labelledby="agent-dialog-title" '
+            f'\n  <dialog id="agent-assistant-dialog" class="{dialog_cls}" aria-labelledby="agent-dialog-title" '
             f'data-chat-url="{esc(acfg["chatUrl"])}" data-contact-url="{esc(acfg["contactUrl"])}" '
             f'data-ui="{esc(ui_json)}">'
             f'<div class="agent-sheet">'
             f'<div class="agent-head">'
             f'<div class="agent-identity">'
             f'<span class="agent-badge-mark" aria-hidden="true">'
-            f'<svg viewBox="0 0 24 24" fill="none">'
-            f'<path d="M12 3.6 19.3 7.8v8.4L12 20.4 4.7 16.2V7.8Z" stroke="#00675B" stroke-opacity="0.26" stroke-width="1.2"/>'
-            f'<g fill="#00675B"><circle cx="12" cy="3.6" r="2.5"/><circle cx="19.3" cy="7.8" r="1.75"/>'
-            f'<circle cx="19.3" cy="16.2" r="2.5"/><circle cx="12" cy="20.4" r="1.75"/>'
-            f'<circle cx="4.7" cy="16.2" r="2.5"/><circle cx="4.7" cy="7.8" r="1.75"/></g></svg></span>'
+            f'{agent_logo_svg("agent-logo-icon")}</span>'
             f'<div><h2 id="agent-dialog-title">{esc(d["title"])}</h2>'
             f'<p class="agent-subtitle">{esc(d["subtitle"])}</p></div>'
             f"</div>"
@@ -1739,6 +1760,27 @@ class SiteBuilder:
             f"</form>"
             f"</div></dialog>"
         )
+
+    def render_home_assistant_dock(self, lang: str) -> str:
+        c = self.copy(lang)["contact"]
+        open_aria = str(c["assistantButtonAria"])
+        close_aria = str(c.get("assistantCloseAria") or c["assistantDialog"]["closeLabel"])
+        pill_label = str(c.get("assistantDockPill") or c["assistantButton"])
+        launcher_html = (
+            f'\n  <div class="agent-dock" id="agent-assistant-dock">'
+            f'<button class="agent-dock-launcher" id="open-agent-assistant" type="button" '
+            f'aria-haspopup="dialog" aria-expanded="false" aria-controls="agent-assistant-dialog" '
+            f'aria-label="{esc(open_aria)}" data-open-aria="{esc(open_aria)}" data-close-aria="{esc(close_aria)}">'
+            f'<span class="agent-dock-pill" aria-hidden="true">{esc(pill_label)}</span>'
+            f'<span class="agent-dock-medallion" aria-hidden="true">'
+            f'{agent_logo_svg("agent-logo-icon agent-dock-glyph-open")}'
+            f'<canvas class="agent-dock-canvas" aria-hidden="true"></canvas>'
+            f'<svg class="agent-dock-glyph-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+            f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>'
+            f"</span></button></div>"
+        )
+        return launcher_html + self.render_contact_dialog(lang, dock=True)
 
     def render_logo(self, lang: str) -> str:
         c = self.copy(lang)["logo"]
@@ -2250,7 +2292,7 @@ class SiteBuilder:
         asset_base_escaped = esc(f"{self.base}/assets")
         main_class = "" if page_id == "home" else ' class="wrap"'
         if page_id == "home":
-            dialogs_html = self.render_home_dialogs(lang)
+            dialogs_html = self.render_home_dialogs(lang) + self.render_home_assistant_dock(lang)
         elif page_id == "contact":
             dialogs_html = self.render_contact_dialog(lang)
         else:
