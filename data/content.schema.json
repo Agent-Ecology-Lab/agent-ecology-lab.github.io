@@ -262,6 +262,17 @@
                 }
               ]
             },
+            "googleAnalyticsId": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^G-[A-Z0-9]{6,32}$"
+                }
+              ]
+            },
             "keywords": {
               "type": "array",
               "items": {

@@ -12,7 +12,7 @@ import re
 from urllib.parse import unquote, urljoin, urlparse
 import xml.etree.ElementTree as ET
 
-from build import workshop_files
+from build import parse_google_analytics_id, workshop_files
 
 ROOT = Path(__file__).resolve().parent
 REQUIRED_TEAL_TOKENS = {
@@ -42,6 +42,8 @@ class Document(HTMLParser):
         self.meta_list: list[tuple[str, str]] = []
         self.title_parts: list[str] = []
         self.in_head = False
+        self.ga_loaders: list[tuple[str, bool]] = []
+        self.ga_configs: list[tuple[str, bool]] = []
         self.svg_depth = 0
         self.brand_link_depth = 0
         self.in_title = False
@@ -80,6 +82,9 @@ class Document(HTMLParser):
         if tag == "script":
             self.in_script = True
             self.in_structured = data.get("type") == "application/ld+json"
+            src = data.get("src") or ""
+            if "googletagmanager.com/gtag/js" in src:
+                self.ga_loaders.append((src, self.in_head))
         if tag == "img":
             if "alt" not in data or data["alt"] is None:
                 self.images_without_alt += 1
@@ -119,6 +124,9 @@ class Document(HTMLParser):
             self.in_structured = False
 
     def handle_data(self, data: str) -> None:
+        if self.in_script and not self.in_structured:
+            for ga_id in re.findall(r"\bgtag\s*\(\s*['\"]config['\"]\s*,\s*['\"]([^'\"]+)['\"]", data):
+                self.ga_configs.append((ga_id, self.in_head))
         if self.in_title:
             self.title_parts.append(data)
         if self.current_heading_level is not None:
@@ -127,6 +135,17 @@ class Document(HTMLParser):
             self.structured_parts.append(data)
         if not self.in_script:
             self.visible_parts.append(data)
+
+    def check_analytics(self, label: str, ga_id: str | None, errors: list[str]) -> None:
+        if not ga_id:
+            if self.ga_loaders or self.ga_configs:
+                errors.append(f"{label}: unexpected GA4 loader or config")
+            return
+        src = f"https://www.googletagmanager.com/gtag/js?id={ga_id}"
+        if self.ga_loaders != [(src, True)]:
+            errors.append(f"{label}: expected one GA4 loader for {ga_id} inside <head>")
+        if self.ga_configs != [(ga_id, True)]:
+            errors.append(f"{label}: expected one GA4 config for {ga_id} inside <head>")
 
 
 def check_brand_fonts_and_css(root: Path, errors: list[str]) -> None:
@@ -210,6 +229,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", nargs="?", default="dist")
     parser.add_argument("--base-path", default=None, help="Override prefix inferred from the home canonical URL")
+    parser.add_argument("--google-analytics-id", help="Match the build override, or pass an empty string to disable")
     args = parser.parse_args()
 
     root = Path(args.directory)
@@ -226,6 +246,11 @@ def main() -> None:
     if list((root / "assets").rglob("*.py")):
         errors.append("Python helper scripts leaked into generated dist/assets/")
 
+    site_cfg = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
+    expected_ga_id = parse_google_analytics_id(
+        args.google_analytics_id if args.google_analytics_id is not None
+        else (site_cfg.get("seo") or {}).get("googleAnalyticsId")
+    )
     published_people = [
         p
         for p in json.loads((ROOT / "data/people.json").read_text(encoding="utf-8"))
@@ -256,10 +281,12 @@ def main() -> None:
     workshop = root / "workshop"
     pages = {}
     workshop_pages = {}
+    redirect_path = root / "playground/index.html"
     for path, txt in raw_pages.items():
         collection = workshop_pages if path.is_relative_to(workshop) else pages
-        collection[path] = Document(txt)
-    redirect_path = root / "playground/index.html"
+        doc = Document(txt)
+        doc.check_analytics(path.relative_to(root).as_posix(), None if path == redirect_path else expected_ga_id, errors)
+        collection[path] = doc
     redirect = pages.pop(redirect_path, None)
     if not redirect:
         errors.append("Missing /playground/ redirect")
@@ -292,7 +319,7 @@ def main() -> None:
             result /= "index.html"
         return result
 
-    expected = workshop_files(ROOT / "source/workshop", base)
+    expected = workshop_files(ROOT / "source/workshop", base, expected_ga_id)
     if expected != workshop_files(workshop, ""):
         errors.append("The published Agent Workshop files differ from the public bundle")
     for path, doc in workshop_pages.items():
@@ -689,6 +716,10 @@ def main() -> None:
         and p.relative_to(root).as_posix().startswith("zh/")
     )
     extra = f" + {len(workshop_pages)} Agent Workshop pages + /playground/ redirect"
+    if expected_ga_id:
+        print(f"GA4: {expected_ga_id} verified on {len(pages)} main and {len(workshop_pages)} Workshop pages. /playground/ excluded.")
+    else:
+        print("GA4: disabled on all pages.")
     print(
         f"PASS: {len(raw_pages)} HTML pages verified ({en_count} English routes + {zh_count} Chinese /zh/ routes + 404.html + zh/404.html{extra}); "
         "Warm Paper & Etched Teal (#FAFAF7/#00675B) tokens, self-hosted Inter & Fraunces fonts, 3D octahedron marks, "
