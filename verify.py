@@ -12,7 +12,7 @@ import re
 from urllib.parse import unquote, urljoin, urlparse
 import xml.etree.ElementTree as ET
 
-from build import workshop_files
+from build import parse_google_analytics_id, workshop_files
 
 ROOT = Path(__file__).resolve().parent
 REQUIRED_TEAL_TOKENS = {
@@ -226,6 +226,8 @@ def main() -> None:
     if list((root / "assets").rglob("*.py")):
         errors.append("Python helper scripts leaked into generated dist/assets/")
 
+    site_cfg = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
+    expected_ga_id = parse_google_analytics_id((site_cfg.get("seo") or {}).get("googleAnalyticsId"))
     published_people = [
         p
         for p in json.loads((ROOT / "data/people.json").read_text(encoding="utf-8"))
@@ -458,6 +460,27 @@ def main() -> None:
         for mkey, mval in doc.meta_list:
             if mkey == "google-site-verification" and not re.fullmatch(r"[A-Za-z0-9_-]{8,256}", mval):
                 errors.append(f"{label}: invalid google-site-verification meta content {mval!r}")
+
+        gtag_scripts = [
+            link for tag, link in doc.links if tag == "script" and "googletagmanager.com/gtag/js" in link
+        ]
+        gtag_configs = re.findall(r"gtag\(\s*['\"]config['\"]\s*,\s*['\"]([^'\"]+)['\"]", raw_html)
+        if expected_ga_id:
+            want_gtag_src = f"https://www.googletagmanager.com/gtag/js?id={expected_ga_id}"
+            if gtag_scripts != [want_gtag_src]:
+                errors.append(
+                    f"{label}: expected single GA4 loader script {want_gtag_src!r}, got {gtag_scripts!r}"
+                )
+            if gtag_configs != [expected_ga_id]:
+                errors.append(
+                    f"{label}: expected single gtag('config', {expected_ga_id!r}), got {gtag_configs!r}"
+                )
+            head_end = raw_html.lower().find("</head>")
+            gtag_pos = raw_html.find(want_gtag_src)
+            if head_end == -1 or gtag_pos == -1 or gtag_pos > head_end:
+                errors.append(f"{label}: GA4 tag must be placed inside <head>")
+        elif gtag_scripts or gtag_configs:
+            errors.append(f"{label}: unexpected GA4 tag when site.seo.googleAnalyticsId is unset")
 
         try:
             structured = json.loads("".join(doc.structured_parts))

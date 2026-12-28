@@ -206,6 +206,23 @@ def parse_google_verification_tokens(raw_value: object) -> list[str]:
     return tokens
 
 
+def parse_google_analytics_id(raw_value: object) -> str | None:
+    """Normalize optional Google Analytics 4 Measurement ID (G-XXXXXXXXXX) from site.json."""
+    if raw_value is None:
+        return None
+    if not isinstance(raw_value, str):
+        raise ValueError("site.seo.googleAnalyticsId must be null or a GA4 Measurement ID string (G-XXXXXXXXXX)")
+    candidate = raw_value.strip()
+    if not candidate:
+        return None
+    placeholder_ids = {"g-xxxxxxxxxx", "g-xxxxxxxx", "g-todo", "g-placeholder", "todo", "tbd", "placeholder"}
+    if candidate.lower() in placeholder_ids or not re.fullmatch(r"G-[A-Z0-9]{6,32}", candidate):
+        raise ValueError(
+            f"Invalid site.seo.googleAnalyticsId {candidate!r}: expected real GA4 Measurement ID like 'G-XXXXXXXXXX'"
+        )
+    return candidate
+
+
 def detect_git_lastmod() -> str | None:
     """Return deterministic YYYY-MM-DD commit date from git if available."""
     try:
@@ -299,6 +316,7 @@ def validate_data(
     if not isinstance(seo_cfg, dict):
         raise ValueError("site.seo must be an object when present")
     parse_google_verification_tokens(seo_cfg.get("googleSiteVerification"))
+    parse_google_analytics_id(seo_cfg.get("googleAnalyticsId"))
     en_home_seo = ((site.get("i18n") or {}).get("en") or {}).get("seo", {}).get("pages", {}).get("home", {})
     if en_home_seo.get("title") != "Agent Ecology Lab | What emerges when AI agents share a world?":
         raise ValueError(
@@ -2258,6 +2276,19 @@ class SiteBuilder:
         google_verification_meta = "".join(
             f'\n  <meta name="google-site-verification" content="{esc(tok)}">' for tok in gsc_tokens
         )
+        ga_id = parse_google_analytics_id((self.site.get("seo") or {}).get("googleAnalyticsId"))
+        google_analytics_tag = (
+            f"\n  <!-- Google tag (gtag.js) -->"
+            f'\n  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>'
+            f"\n  <script>"
+            f"\n    window.dataLayer = window.dataLayer || [];"
+            f"\n    function gtag(){{dataLayer.push(arguments);}}"
+            f"\n    gtag('js', new Date());"
+            f"\n    gtag('config', '{esc(ga_id)}');"
+            f"\n  </script>"
+            if ga_id
+            else ""
+        )
 
         social_image_meta = ""
         twitter_image_alt_meta = ""
@@ -2306,6 +2337,7 @@ class SiteBuilder:
             page_title=esc(page_title),
             description=esc(description),
             robots="noindex,follow" if is_404 else "index,follow",
+            google_analytics_tag=google_analytics_tag,
             google_verification_meta=google_verification_meta,
             canonical=esc(canonical),
             alternates=alternates,
@@ -2414,6 +2446,7 @@ def main() -> None:
     parser.add_argument("--site-url", help="Override siteOrigin, e.g. http://127.0.0.1:8765")
     parser.add_argument("--base-path", help="Override URL basePath prefix, e.g. /lab-preview")
     parser.add_argument("--google-site-verification", help="Override Google Search Console HTML verification token")
+    parser.add_argument("--google-analytics-id", help="Override Google Analytics 4 Measurement ID (G-XXXXXXXXXX)")
     args = parser.parse_args()
 
     site = load_json(DATA_DIR / "site.json")
@@ -2437,6 +2470,8 @@ def main() -> None:
         site["basePath"] = args.base_path
     if args.google_site_verification is not None:
         site.setdefault("seo", {})["googleSiteVerification"] = args.google_site_verification
+    if args.google_analytics_id is not None:
+        site.setdefault("seo", {})["googleAnalyticsId"] = args.google_analytics_id
 
     validate_data(site, research, people, projects, publications, news, featured_research)
     builder = SiteBuilder(site, research, people, projects, publications, news, featured_research)
