@@ -46,11 +46,28 @@ For previews mounted below the domain root, pass `--base-path /lab` to `build.py
 | Featured Research spotlight (`#research`) | `data/featured-research.json` + `source/templates/featured/*.svg` | Update `issueId`, `topic`, `projectSlug` (or `customUrl`), `publicationId`, `figureTemplate`, and bilingual `en` / `zh` copy & `figureLabels` (`publish: true`, `isExample: false`); optionally move previous issues into `archive` |
 | Frontier Lab News | `data/news.json` | `id` (`s0`..), `source`, `icon`, `datetime`, `dateLabel`, `featured`, `url`, `studyTitle`, `title`, `excerpt`, `paragraphs`, `labQuestion`, `relatedProjectSlug`, `relatedProjectLabel`, `zh`, `publish: true`, `isExample: false` |
 | Research themes (Micro / Meso / Macro) | `data/research.json` | `id`, `levelEyebrow`, `title`, `shortDescription`, `description`, `questions`, `keywords`, `zh`, `publish: true`, `isExample: false` |
-| People / directory | `data/people.json` | `id`, `group` (`"member"`, `"collaborator"`, `"advisor"`, `"alumnus"`), `name`, `role`, `position`, `affiliation`, `zh`, `publish: true`, `isExample: false` |
+| People / directory | `data/people.json` | `id`, `name`, `group`, `researchAreas`, `responsibilities`, `publish: true`, `isExample: false`. See the directory guide below. |
 | Research projects | `data/projects.json` | `id`, `slug`, `title`, `summary`, `themeIds`, `status`, `scope` (`"lab-work"` or `"member-prior-work"`), `resources`, `peopleIds`, `publicationIds`, `publish: true`, `isExample: false` |
 | Publications | `data/publications.json` | `id`, `title`, `authors`, `venue`, `year`, `type` (`"preprint"`, `"conference"`, `"workshop"`, `"journal"`), `status`, `scope` (`"lab-work"` or `"member-prior-work"`), `links`, optional `bibtex`, `publish: true`, `isExample: false` |
 
-After editing any file in `data/`:
+### People directory
+
+Keep one stable `id` per person so links from projects and publications survive changes in membership. Use only public information the person has agreed to share. The repository itself is public, so keep internal assignments, availability and feedback arrangements elsewhere.
+
+| Dimension | Where to edit | How it appears |
+|---|---|---|
+| Relationship | `people.json` → `group` | One of `member`, `advisor`, `collaborator`, `alumnus`. Empty sections disappear. Set `isFounder: true` for the founder badge within Members. Set `advisorConfirmed: true` only after both parties agree to a continuing advisory role and its public title. |
+| Research area | `people.json` → `researchAreas` | Any combination of `micro`, `meso`, `macro`. Each person appears once in All areas and in every matching filter. Edit these independently of a project's broader `themeIds`. |
+| Responsibility | `people.json` → `responsibilities` | Any combination of `lab-lead`, `researcher`, `coordinator`. Use an empty list when no public responsibility is specified. |
+| Project contributions | `projects.json` → `peopleIds` | For a particular project, optionally list participants in `projectLeadIds` or `researchGuidanceIds`. These credits appear only on that project's detail page. |
+
+Use `researchInterests` for a short list of topics, `position` for academic background, and `zh` for translations. Project and publication links come from project participants and publication authors. Keep the Contact Agent Assistant index in sync.
+
+When a member leaves, change the same record to `alumnus`, clear inactive responsibilities and optionally include `activeYears` and an approved `nextPosition`. If they return as a collaborator, change the group to `collaborator` and retain `activeYears` for the Former Member line. A former external collaborator is only eligible for Alumni if they were also a member.
+
+### Checking changes
+
+After editing any file in `data/`, follow the release process below.
 
 1. Run `python3 build.py && python3 verify.py dist` locally.
 2. Commit on a branch, open a pull request to `main`, and ensure the `Verify website` workflow passes.

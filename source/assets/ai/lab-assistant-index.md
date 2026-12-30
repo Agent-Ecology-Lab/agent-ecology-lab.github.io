@@ -89,16 +89,16 @@ Institutions are listed strictly for individual academic context and do not impl
 
 ### Members (5)
 
-- **Guangyu Hou** (`#guangyu-hou`) — Founder. Economics & MIS (Bachelor) · Finance (Master) · Computer Science (Master); University of Sydney (USYD) · University of Science and Technology of China (USTC). Website: https://gy-hou.github.io/ | OpenReview: https://openreview.net/profile?id=~Guangyu_Hou3
-- **Huaduo Li** (`#huaduo-li`) — Team Member. Physics (Bachelor) · Computer Science (Master); University of Sydney. OpenReview: https://openreview.net/profile?id=~huaduo_li1
-- **Yijian Mei** (`#yijian-mei`) — Team Member. Data Science (Bachelor) · Computer Science (Master); University of Sydney. Website: https://sakolet.github.io/Yijian-Mei/ | OpenReview: https://openreview.net/profile?id=~Yijian_Mei1
-- **Khanh Chi Giang** (`#khanh-chi-giang`) — Team Member. Finance (Bachelor) · Computer Science (Master); University of Sydney. OpenReview: https://openreview.net/profile?id=~Khanh_Chi_Giang1
-- **Jiaqi Jiang** (`#jiaqi-jiang`) — Team Member. Software Engineering (Bachelor) · Computer Control & Automation (Master); Nanyang Technological University (NTU Singapore).
+- **Guangyu Hou** (`#guangyu-hou`) — Founder and Lab Lead · Meso and Macro. Economics & MIS (Bachelor) · Finance (Master) · Computer Science (Master); University of Sydney (USYD) · University of Science and Technology of China (USTC). Website: https://gy-hou.github.io/ | OpenReview: https://openreview.net/profile?id=~Guangyu_Hou3
+- **Huaduo Li** (`#huaduo-li`) — Researcher · Micro. Physics (Bachelor) · Computer Science (Master); University of Sydney. OpenReview: https://openreview.net/profile?id=~huaduo_li1
+- **Yijian Mei** (`#yijian-mei`) — Researcher · Micro and Macro. Data Science (Bachelor) · Computer Science (Master); University of Sydney. Website: https://sakolet.github.io/Yijian-Mei/ | OpenReview: https://openreview.net/profile?id=~Yijian_Mei1
+- **Khanh Chi Giang** (`#khanh-chi-giang`) — Researcher · Meso and Macro. Finance (Bachelor) · Computer Science (Master); University of Sydney. OpenReview: https://openreview.net/profile?id=~Khanh_Chi_Giang1
+- **Jiaqi Jiang** (`#jiaqi-jiang`) — Researcher · Micro. Software Engineering (Bachelor) · Computer Control & Automation (Master); Nanyang Technological University (NTU Singapore).
 
 ### Research Collaborators (2)
 
-- **Shuo Yang** (`#shuo-yang`) — Research Collaborator (Research Guidance · Agent Planning & Loyalty). PhD Candidate, School of Computing and Information Systems, University of Melbourne. Profile: https://cis.unimelb.edu.au/people/graduate-researchers/artificial-intelligence/shuo-yang | GitHub: https://github.com/SYang2000
-- **Yunhui Liu** (`#yunhui-liu`) — Research Collaborator (Tabular & Graph Foundation Models · Structured Agent Decision). PhD Student, State Key Laboratory for Novel Software Technology & Software Institute, Nanjing University. Website: https://cloudy1225.github.io/ | GitHub: https://github.com/Cloudy1225 | Scholar: https://scholar.google.com/citations?user=-UGa1fsAAAAJ&hl=en
+- **Shuo Yang** (`#shuo-yang`) — Research Collaborator (Research Guidance · Agent Planning & Loyalty) · Micro and Meso. PhD Candidate, School of Computing and Information Systems, University of Melbourne. Profile: https://cis.unimelb.edu.au/people/graduate-researchers/artificial-intelligence/shuo-yang | GitHub: https://github.com/SYang2000
+- **Yunhui Liu** (`#yunhui-liu`) — Research Collaborator (Tabular & Graph Foundation Models · Structured Agent Decision) · Micro. PhD Student, State Key Laboratory for Novel Software Technology & Software Institute, Nanjing University. Website: https://cloudy1225.github.io/ | GitHub: https://github.com/Cloudy1225 | Scholar: https://scholar.google.com/citations?user=-UGa1fsAAAAJ&hl=en
 
 ## Frontier Lab News Digest Index (https://agent-ecology-lab.github.io/#news)
 

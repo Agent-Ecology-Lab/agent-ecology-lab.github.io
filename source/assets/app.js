@@ -3,7 +3,7 @@
    2. Mobile disclosure navigation (.toggle, Escape key, outside click, focus management)
    3. Homepage 3-scale switcher (Micro / Meso / Macro), emerging 3D particle sphere, and unified motion pause
    4. Homepage Frontier Lab News highlights toggle + native <dialog> modals
-   5. Inner pages: Projects search & theme filters, Publications type filters, Project TOC, Contact ?project=, language URL sync */
+   5. Inner pages: People, Projects & Publications filters, Project TOC, Contact ?project=, language URL sync */
 (() => {
   'use strict';
 
@@ -454,25 +454,28 @@
   // =========================================================================
   // 3. Language Switcher Query & Anchor Preservation
   // =========================================================================
+  function hashTarget() {
+    // CSS :target may not yet be set when a deferred script runs on first load.
+    try {
+      return document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    } catch {
+      return null;
+    }
+  }
+
   function syncLanguageLinks() {
     const langLinks = Array.from(document.querySelectorAll('a.lang, footer a[hreflang]'));
     if (!langLinks.length) return;
     const currentParams = new URLSearchParams(window.location.search);
     const forwarded = new URLSearchParams();
-    for (const key of ['theme', 'project', 'q']) {
+    for (const key of ['area', 'theme', 'project', 'q']) {
       const val = currentParams.get(key);
       if (val && /^[a-z0-9][a-z0-9 -]{0,63}$/i.test(val)) {
         forwarded.set(key, val);
       }
     }
-    const hash = window.location.hash;
-    let validHash = '';
-    if (hash && hash.length > 1) {
-      const targetId = decodeURIComponent(hash.slice(1));
-      if (document.getElementById(targetId)) {
-        validHash = '#' + encodeURIComponent(targetId);
-      }
-    }
+    const target = hashTarget();
+    const validHash = target ? '#' + encodeURIComponent(target.id) : '';
     const qs = forwarded.toString();
     for (const link of langLinks) {
       let baseHref = link.getAttribute('data-base-href') || link.getAttribute('href') || '';
@@ -1308,6 +1311,66 @@
       event.preventDefault();
       if (chatInput) sendChatTurn(chatInput.value);
     });
+  }
+
+  // People: one profile per person, grouped by relationship across all research areas.
+  const areaFilters = document.getElementById('area-filters');
+  if (areaFilters) {
+    const buttons = Array.from(areaFilters.querySelectorAll('button[data-area-filter]'));
+    const groups = Array.from(document.querySelectorAll('#people-list .directory-group'), section => ({
+      section,
+      profiles: section.querySelectorAll('[data-areas]'),
+      jump: document.querySelector(`.directory-jumps a[href="#${section.id}"]`)
+    }));
+
+    function filterDirectory(area) {
+      let total = 0;
+      for (const {section, profiles, jump} of groups) {
+        let count = 0;
+        for (const profile of profiles) {
+          profile.hidden = area !== 'all' && !profile.dataset.areas.split(' ').includes(area);
+          if (!profile.hidden) count++;
+        }
+        section.hidden = count === 0;
+        section.querySelector('.directory-count').textContent = count;
+        if (jump) {
+          jump.hidden = section.hidden;
+          jump.querySelector('.directory-count').textContent = count;
+        }
+        total += count;
+      }
+      for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.areaFilter === area));
+      areaFilters.querySelector('[role="status"] span').textContent = total;
+      document.getElementById('people-no-match').hidden = total > 0;
+    }
+
+    // An incoming person/section anchor takes priority over a conflicting filter.
+    function selectArea(requested, fromLink) {
+      const url = new URL(window.location.href);
+      let area = buttons.some(btn => btn.dataset.areaFilter === requested) ? requested : 'all';
+      filterDirectory(area);
+      const target = hashTarget();
+      if (target?.closest('#people-list [hidden]')) {
+        if (fromLink) {
+          area = 'all';
+          filterDirectory(area);
+          target.scrollIntoView();
+        } else {
+          url.hash = '';
+        }
+      }
+      if (area === 'all') url.searchParams.delete('area');
+      else url.searchParams.set('area', area);
+      if (url.href !== window.location.href) window.history.replaceState(null, '', url);
+      syncLanguageLinks();
+    }
+
+    const readArea = () => selectArea(new URLSearchParams(window.location.search).get('area'), true);
+    for (const btn of buttons) btn.addEventListener('click', () => selectArea(btn.dataset.areaFilter, false));
+    areaFilters.hidden = false;
+    readArea();
+    window.addEventListener('popstate', readArea);
+    window.addEventListener('hashchange', readArea);
   }
 
   // Projects interactive filtering & collapsible search

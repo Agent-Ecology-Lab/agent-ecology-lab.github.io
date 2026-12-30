@@ -313,57 +313,54 @@
         "contactCta": "Discuss this project"
       },
       "people": {
-        "kicker": "Research Directory",
         "title": "People",
-        "lead": "Researchers and collaborators at Agent Ecology Lab studying individual agents, strategic interactions, and the economic systems they form.",
-        "discussCta": "Discuss a project",
-        "contactOptionsCta": "Contact options",
         "jumpsAria": "Directory sections",
-        "academicBackgroundLabel": "Academic background",
-        "educationLabel": "Education",
-        "workLabel": "Projects & publications",
-        "profilesLabel": "Profiles",
-        "moreWorkLabel": "More",
-        "exploreResearchCta": "Research directions",
-        "exploreProjectsCta": "Research projects",
-        "explorePublicationsCta": "Publications",
+        "areaLabel": "Research area",
+        "allAreas": "All areas",
+        "areas": {
+          "micro": "Individual Agents",
+          "meso": "Multi-Agent Systems",
+          "macro": "Agent Economies"
+        },
+        "responsibilities": {
+          "lab-lead": "Lab Lead",
+          "researcher": "Researcher",
+          "coordinator": "Coordinator"
+        },
+        "projectLead": "Project Lead",
+        "researchGuidance": "Research Guidance",
+        "founder": "Founder",
+        "formerMember": "Former Member",
+        "nextPosition": "After the lab",
+        "profileLabel": "Profile",
+        "backgroundLabel": "Background",
+        "projectsLabel": "Projects",
+        "papersLabel": "Publications",
+        "profilesLabel": "Links",
+        "resultsLabel": "People shown",
+        "noMatch": "No profiles match this research area.",
         "groups": {
           "member": {
             "heading": "Members",
-            "jump": "Members",
-            "colName": "Name & Education",
-            "colBg": "Academic Background",
-            "colWork": "Projects & Papers",
-            "colLinks": "Profiles"
+            "jump": "Members"
+          },
+          "advisor": {
+            "heading": "Academic Advisors",
+            "jump": "Advisors"
           },
           "collaborator": {
             "heading": "Research Collaborators",
-            "jump": "Collaborators",
-            "colName": "Name & Affiliation",
-            "colBg": "Collaboration",
-            "colWork": "Shared Work",
-            "colLinks": "Profiles"
-          },
-          "advisor": {
-            "heading": "Advisors",
-            "jump": "Advisors",
-            "colName": "Name & Affiliation",
-            "colBg": "Advisory Focus",
-            "colWork": "Related Work",
-            "colLinks": "Profiles"
+            "jump": "Collaborators"
           },
           "alumnus": {
             "heading": "Alumni",
-            "jump": "Alumni",
-            "colName": "Name & Years",
-            "colBg": "Background",
-            "colWork": "Past Work",
-            "colLinks": "Profiles"
+            "jump": "Alumni"
           }
         },
         "affiliationNote": "Institutions are listed for individual context and do not imply endorsement of the lab.",
-        "monogramAriaPrefix": "Typographic monogram for ",
-        "emptyTitle": "Member profiles will be added here.",
+        "exploreResearchCta": "Explore our research",
+        "contactCta": "Get in touch",
+        "emptyTitle": "Profiles will be added here.",
         "emptyBody": "Explore our research directions or reach out to start a conversation."
       },
       "publications": {
@@ -671,57 +668,54 @@
         "contactCta": "讨论该项目"
       },
       "people": {
-        "kicker": "研究团队名录",
-        "title": "成员",
-        "lead": "Agent Ecology Lab 的团队成员与研究合作者，共同研究单个智能体的决策、多个智能体的互动，以及它们构成的经济系统。",
-        "discussCta": "讨论合作",
-        "contactOptionsCta": "联系方式",
+        "title": "团队",
         "jumpsAria": "名录分组导航",
-        "academicBackgroundLabel": "学术背景",
-        "educationLabel": "教育经历",
-        "workLabel": "在研项目与论文",
-        "profilesLabel": "外部主页",
-        "moreWorkLabel": "更多",
-        "exploreResearchCta": "了解研究方向",
-        "exploreProjectsCta": "浏览全部项目",
-        "explorePublicationsCta": "查看全部论文",
+        "areaLabel": "研究方向",
+        "allAreas": "全部方向",
+        "areas": {
+          "micro": "个体学习与推理",
+          "meso": "多智能体交互与谈判",
+          "macro": "市场与经济系统"
+        },
+        "responsibilities": {
+          "lab-lead": "实验室负责人",
+          "researcher": "研究人员",
+          "coordinator": "协调员"
+        },
+        "projectLead": "项目负责人",
+        "researchGuidance": "科研指导",
+        "founder": "创始人",
+        "formerMember": "曾为团队成员",
+        "nextPosition": "离组去向",
+        "profileLabel": "个人资料",
+        "backgroundLabel": "学术背景",
+        "projectsLabel": "参与项目",
+        "papersLabel": "相关论文",
+        "profilesLabel": "个人链接",
+        "resultsLabel": "显示人数",
+        "noMatch": "该方向暂无公开资料。",
         "groups": {
           "member": {
             "heading": "团队成员",
-            "jump": "团队成员",
-            "colName": "姓名与院校",
-            "colBg": "学术背景",
-            "colWork": "项目与论文",
-            "colLinks": "外部主页"
-          },
-          "collaborator": {
-            "heading": "研究合作者",
-            "jump": "研究合作者",
-            "colName": "姓名与机构",
-            "colBg": "合作说明",
-            "colWork": "共同成果",
-            "colLinks": "外部主页"
+            "jump": "团队成员"
           },
           "advisor": {
             "heading": "学术顾问",
-            "jump": "学术顾问",
-            "colName": "姓名与机构",
-            "colBg": "指导方向",
-            "colWork": "相关课题",
-            "colLinks": "外部主页"
+            "jump": "学术顾问"
+          },
+          "collaborator": {
+            "heading": "研究合作者",
+            "jump": "研究合作者"
           },
           "alumnus": {
             "heading": "往届成员",
-            "jump": "往届成员",
-            "colName": "姓名与年份",
-            "colBg": "学术背景",
-            "colWork": "参与项目",
-            "colLinks": "外部主页"
+            "jump": "往届成员"
           }
         },
-        "affiliationNote": "所列院校与机构仅代表成员及合作者个人的学术背景，不代表相关机构对实验室的隶属关系或官方背书。",
-        "monogramAriaPrefix": "姓名首字母标识：",
-        "emptyTitle": "成员资料将在此更新。",
+        "affiliationNote": "院校信息仅用于介绍个人背景，不代表实验室隶属于相关机构或获得其支持。",
+        "exploreResearchCta": "了解研究方向",
+        "contactCta": "联系团队",
+        "emptyTitle": "团队资料将在此更新。",
         "emptyBody": "欢迎先了解我们的研究方向，或通过联系页面发起交流。"
       },
       "publications": {

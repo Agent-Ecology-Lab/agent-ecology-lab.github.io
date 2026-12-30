@@ -10,6 +10,7 @@
 - Enforces the Warm Paper & Etched Teal design system (`--paper: #FAFAF7`, `--teal: #00675B`, `--ink: #202826`, `--soft: #174D41`, `--line: #bfd3cd`, `--panel: #eff6f2`), self-hosted `Inter` and `Fraunces` WOFF fonts (`assets/fonts/`), zero external font/CDN requests, and the regular-octahedron SVG brand family (`AEL-Octahedron.svg`, `AEL-Oblique.svg`, `AEL-Wordmark.svg`, `favicon.svg`, `favicon.ico`, `og-cover.png`).
 - Verifies homepage 3-scale perspectives (`Micro`, `Meso`, `Macro`), 6 etched-teal robots (`#ecology`), emerging 3D particle sphere (`.globe`), edge particle ribbons (`ael-particles.js`), Frontier Lab News modal dialogs (`s0`–`s5`), Featured Research spotlight (`#research.ael-study`, inline SVG figure, and `<details class="study-note">` experiment & paper disclosure), and `/logo/` 3D studio controls.
 - Confirms zero broken local links, assets, or `#anchor` targets, and zero leaked placeholder strings or example records.
+- Checks the order and membership of populated People sections, each profile's research areas, the filter options and matching Person IDs on both routes. Only current members have a lab `memberOf` entry.
 
 ## Browser & Accessibility Checks
 
@@ -17,4 +18,5 @@
 - Open Agent Workshop from both header and footer in each language. Confirm the browser stays under `/workshop/`, Back returns to the academic page, and legacy links drop unsupported parameters and fragments. With JavaScript disabled, both legacy links should be clickable.
 - Header navigation collapses cleanly below `970px` into an accessible `.toggle` disclosure button (`aria-expanded`, `aria-controls`, `Escape` key closes and restores focus) while preserving masthead 3D octahedron interaction (`850ms` hover/focus oblique transition, `900ms` return, touch tap play-once, `prefers-reduced-motion: reduce` safe).
 - Primary content is statically pre-rendered in semantic HTML and remains readable and navigable when JavaScript is disabled.
+- On both People routes, select Micro, Meso and Macro. Check that group totals and jump links reflect the filtered profiles and that empty sections disappear. Reload and change languages to verify the selected area persists. Opening a conflicting person anchor such as `/people/?area=micro#guangyu-hou` should reveal that person. Use Enter or Space to toggle profiles and follow project and publication links with and without JavaScript.
 - Interactive homepage Micro/Meso/Macro switcher, unified pause button, news `<dialog>` sheets, Featured Research `<details>` experiment disclosure, `/logo/` 3D rotation & SVG exporter, Projects search + theme filter, and Publications BibTeX disclosure operate client-side with zero external network calls.

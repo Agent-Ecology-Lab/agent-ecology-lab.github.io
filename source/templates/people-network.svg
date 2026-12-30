@@ -1,0 +1,77 @@
+<svg class="people-network" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 180" fill="none">
+  <defs>
+    <linearGradient id="people-ink">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".22" stop-color="white"/>
+      <stop offset=".83" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="people-fade">
+      <rect width="680" height="180" fill="url(#people-ink)"/>
+    </mask>
+    <g id="people-wave">
+      <path class="people-wave" d="M-532 130c78 0 134-78 212-78s134 78 212 78 134-78 212-78 134 78 212 78 134-78 212-78 134 78 212 78"/>
+    </g>
+    <g id="people-fan" stroke="#00675b" stroke-width=".72">
+      <use href="#people-wave"/>
+      <use href="#people-wave" transform="rotate(1 350 90)"/>
+      <use href="#people-wave" transform="rotate(2 350 90)"/>
+      <use href="#people-wave" transform="rotate(3 350 90)"/>
+      <use href="#people-wave" transform="rotate(4 350 90)"/>
+      <use href="#people-wave" transform="rotate(5 350 90)"/>
+    </g>
+    <g id="people-node" fill="#00675b">
+      <circle r="12" opacity=".1"/>
+      <circle class="people-echo" r="12" stroke="#008476" fill="none"/>
+      <circle r="6.5" stroke="#fafaf7" stroke-width="2"/>
+    </g>
+    <path id="people-upper" pathLength="100" d="M92 93 167 44 327 39 493 63 615 83"/>
+    <path id="people-cross" pathLength="100" d="M167 44 218 90 327 39 410 103 493 63 558 122 615 83"/>
+    <path id="people-lower" pathLength="100" d="M92 93 222 130 330 122 410 103 558 122"/>
+    <g id="people-tracks">
+      <use class="people-track" href="#people-upper" style="--duration:6s;--phase:-1.1s"/>
+      <use class="people-track" href="#people-cross" style="--duration:8s;--phase:-4.8s"/>
+      <use class="people-track" href="#people-lower" style="--duration:4.8s;--phase:-1.7s"/>
+    </g>
+  </defs>
+  <g mask="url(#people-fade)">
+    <g opacity=".38">
+      <use href="#people-fan" transform="rotate(-8 350 90)"/>
+      <use href="#people-fan" transform="rotate(-2 350 90)"/>
+      <use href="#people-fan" transform="rotate(4 350 90)"/>
+    </g>
+    <g opacity=".22" transform="translate(0 180) scale(1 -1)" style="--speed:21s">
+      <use href="#people-fan" transform="rotate(-6 350 90)"/>
+      <use href="#people-fan"/>
+    </g>
+  </g>
+  <g stroke="#00675b">
+    <g stroke-width=".9" opacity=".45">
+      <use href="#people-upper"/>
+      <use href="#people-cross"/>
+      <use href="#people-lower"/>
+      <path d="M218 90 330 122 327 39"/>
+    </g>
+    <path d="M92 93l126-3 4 40-55-86m163 78 163-59M493 63l30-36 92 56" opacity=".6" stroke-dasharray="1 4"/>
+    <circle cx="327" cy="39" r="23" opacity=".45" stroke-dasharray="1.4 4"/>
+    <circle cx="493" cy="63" r="39" opacity=".45" stroke-dasharray="1.4 4"/>
+  </g>
+  <g class="people-signals" stroke-linecap="round">
+    <use href="#people-tracks" stroke="#009c86" stroke-width="12" stroke-dasharray=".05 99.95" opacity=".15"/>
+    <use href="#people-tracks" stroke="#fafaf7" stroke-width="8" stroke-dasharray=".05 99.95"/>
+    <use href="#people-tracks" stroke="#00917d" stroke-width="5.5" stroke-dasharray=".05 99.95"/>
+  </g>
+  <use href="#people-node" x="167" y="44" style="--delay:-4s"/>
+  <use href="#people-node" x="218" y="90" style="--delay:-3.6s"/>
+  <use href="#people-node" x="327" y="39" style="--delay:-2.8s"/>
+  <use href="#people-node" x="330" y="122" style="--delay:-2.6s"/>
+  <use href="#people-node" x="410" y="103" style="--delay:-2s"/>
+  <use href="#people-node" x="493" y="63" style="--delay:-1.4s"/>
+  <use href="#people-node" x="558" y="122" style="--delay:-.8s"/>
+  <g fill="#00675b">
+    <circle cx="92" cy="93" r="3"/>
+    <circle cx="222" cy="130" r="3.5"/>
+    <circle cx="523" cy="27" r="3"/>
+    <circle cx="615" cy="83" r="3"/>
+  </g>
+</svg>
