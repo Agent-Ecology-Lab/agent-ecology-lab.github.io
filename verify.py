@@ -53,6 +53,10 @@ class Document(HTMLParser):
         self.in_script = False
         self.images_without_alt = 0
         self.content_images_with_empty_alt = 0
+        self.directory_groups: list[str] = []
+        self.section_groups: list[str] = []
+        self.profiles: dict[str, tuple[str, list[str] | None]] = {}
+        self.area_filters: list[str] = []
         self.feed(text)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -77,6 +81,19 @@ class Document(HTMLParser):
             self.current_heading_parts = []
         if tag == "main":
             self.mains += 1
+        if tag == "section":
+            group = self.section_groups[-1] if self.section_groups else ""
+            if "directory-group" in (data.get("class") or "").split():
+                group = data.get("id") or ""
+                self.directory_groups.append(group)
+            self.section_groups.append(group)
+        if tag == "article":
+            group = self.section_groups[-1] if self.section_groups else ""
+            if group or "data-areas" in data:
+                areas = data.get("data-areas")
+                self.profiles[data.get("id") or ""] = (group, sorted(areas.split()) if areas is not None else None)
+        if tag == "button" and "data-area-filter" in data:
+            self.area_filters.append(data.get("data-area-filter") or "")
         if tag == "title" and self.in_head and self.svg_depth == 0:
             self.in_title = True
         if tag == "script":
@@ -108,6 +125,8 @@ class Document(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "head":
             self.in_head = False
+        if tag == "section" and self.section_groups:
+            self.section_groups.pop()
         if tag == "svg" and self.svg_depth > 0:
             self.svg_depth -= 1
         if tag == "a" and self.brand_link_depth > 0:
@@ -146,6 +165,25 @@ class Document(HTMLParser):
             errors.append(f"{label}: expected one GA4 loader for {ga_id} inside <head>")
         if self.ga_configs != [(ga_id, True)]:
             errors.append(f"{label}: expected one GA4 config for {ga_id} inside <head>")
+
+    def check_directory(self, label: str, people: list[dict], errors: list[str]) -> None:
+        if "people-list" not in self.ids:
+            errors.append(f"{label}: missing #people-list container")
+        groups = {"member": "members", "advisor": "advisors", "collaborator": "collaborators", "alumnus": "alumni"}
+        populated = {p["group"] for p in people}
+        expected_groups = [anchor for group, anchor in groups.items() if group in populated]
+        if self.directory_groups != expected_groups:
+            errors.append(f"{label}: expected directory sections {expected_groups}, got {self.directory_groups}")
+        filters = ["all", "micro", "meso", "macro"] if people else []
+        if self.area_filters != filters:
+            errors.append(f"{label}: expected area filters {filters}, got {self.area_filters}")
+        for person in people:
+            pid = person["id"]
+            expected = (groups[person["group"]], sorted(person["researchAreas"]))
+            if self.profiles.get(pid) != expected:
+                errors.append(f"{label}: expected profile #{pid} in {expected}, got {self.profiles.get(pid)}")
+        for pid in self.profiles.keys() - {p["id"] for p in people}:
+            errors.append(f"{label}: unexpected directory profile #{pid}")
 
 
 def check_brand_fonts_and_css(root: Path, errors: list[str]) -> None:
@@ -272,7 +310,7 @@ def main() -> None:
         and featured_research.get("publish") is True
         and featured_research.get("isExample") is False
     )
-    collaborator_ids = {p["id"] for p in published_people if p.get("group") != "member"}
+    member_ids = {p["id"] for p in published_people if p["group"] == "member"}
 
     check_brand_fonts_and_css(root, errors)
 
@@ -515,14 +553,15 @@ def main() -> None:
                         errors.append(f"{label}: inner page JSON-LD missing BreadcrumbList")
                 if label in {"people/index.html", "zh/people/index.html"}:
                     person_nodes = [n for n in graph if isinstance(n, dict) and "Person" in node_types(n)]
-                    if len(person_nodes) != len(published_people):
-                        errors.append(
-                            f"{label}: expected {len(published_people)} Person JSON-LD nodes, got {len(person_nodes)}"
-                        )
-                    for pnode in person_nodes:
-                        pid = str(pnode.get("@id", "")).split("#")[-1]
-                        if pid in collaborator_ids and "memberOf" in pnode:
-                            errors.append(f"{label}: collaborator {pid} must not claim memberOf lab in JSON-LD")
+                    person_ids = [str(n.get("@id", "")).split("#")[-1] for n in person_nodes]
+                    if Counter(person_ids) != Counter(p["id"] for p in published_people):
+                        errors.append(f"{label}: Person JSON-LD nodes must match the published directory")
+                    for pid, pnode in zip(person_ids, person_nodes):
+                        if pid in member_ids:
+                            if pnode.get("memberOf") != {"@id": f"{home.canonical}#organization"}:
+                                errors.append(f"{label}: missing lab memberOf for {pid} in JSON-LD")
+                        elif "memberOf" in pnode:
+                            errors.append(f"{label}: non-member {pid} must not claim memberOf lab in JSON-LD")
                 if label in {"publications/index.html", "zh/publications/index.html"}:
                     art_nodes = [n for n in graph if isinstance(n, dict) and "ScholarlyArticle" in node_types(n)]
                     if len(art_nodes) != len(published_pubs):
@@ -684,11 +723,7 @@ def main() -> None:
     for ppl_rel in ("people/index.html", "zh/people/index.html"):
         ppl_doc = pages.get((root / ppl_rel).resolve())
         if ppl_doc:
-            if "people-list" not in ppl_doc.ids:
-                errors.append(f"{ppl_rel}: missing #people-list container")
-            for person in published_people:
-                if person["id"] not in ppl_doc.ids:
-                    errors.append(f"{ppl_rel}: missing person anchor #{person['id']}")
+            ppl_doc.check_directory(ppl_rel, published_people, errors)
     for pub_rel in ("publications/index.html", "zh/publications/index.html"):
         pub_doc = pages.get((root / pub_rel).resolve())
         if pub_doc:

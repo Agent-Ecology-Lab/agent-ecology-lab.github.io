@@ -30,12 +30,13 @@ LANGUAGES = ("en", "zh")
 MARKER = ".ael-generated"
 PUBLIC_SCOPES = {"lab-work", "member-prior-work"}
 PUB_TYPES = {"preprint", "conference", "workshop", "journal"}
-PERSON_GROUPS = ("member", "collaborator", "advisor", "alumnus")
+RESEARCH_AREAS = ("micro", "meso", "macro")
+RESPONSIBILITIES = ("lab-lead", "researcher", "coordinator")
 NEWS_ICONS = {"anthropic", "microsoft", "deepmind", "google"}
 GROUP_ANCHORS = {
     "member": "members",
-    "collaborator": "collaborators",
     "advisor": "advisors",
+    "collaborator": "collaborators",
     "alumnus": "alumni",
 }
 
@@ -271,13 +272,29 @@ def detect_git_lastmod() -> str | None:
     return None
 
 
+def area_icon(area: str) -> str:
+    shapes = {
+        "all": '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+        "micro": '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',
+        "meso": (
+            '<path d="m10.4 6.7-5 9M13.6 6.7l5 9M7 18.5h10"/>'
+            '<circle cx="12" cy="4.5" r="2.6"/><circle cx="4.5" cy="18.5" r="2.6"/><circle cx="19.5" cy="18.5" r="2.6"/>'
+        ),
+        "macro": '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>',
+    }
+    return (
+        '<svg class="area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">{shapes[area]}</svg>'
+    )
+
+
 def index_directory(
     people: list[dict],
     projects: list[dict],
     publications: list[dict],
 ) -> tuple[dict[str, list[dict]], dict[str, dict[str, list[dict]]]]:
     """Group published people and build reverse links from projects and publications."""
-    groups: dict[str, list[dict]] = {key: [] for key in PERSON_GROUPS}
+    groups: dict[str, list[dict]] = {key: [] for key in GROUP_ANCHORS}
     links: dict[str, dict[str, list[dict]]] = {}
     for person in people:
         pid = person["id"]
@@ -295,6 +312,13 @@ def index_directory(
             if pid in links:
                 links[pid]["papers"].append(paper)
     return {key: rows for key, rows in groups.items() if rows}, links
+
+
+def validate_choices(values: object, choices: tuple[str, ...] | list[str], field: str) -> None:
+    if not isinstance(values, list) or any(not isinstance(v, str) or v not in choices for v in values):
+        raise ValueError(f"{field}: expected a list of values from {list(choices)}")
+    if len(set(values)) != len(values):
+        raise ValueError(f"{field}: duplicate values")
 
 
 def validate_data(
@@ -392,19 +416,26 @@ def validate_data(
             raise ValueError(f"{ctx}.id: duplicate person id {pid}")
         person_ids.add(pid)
         grp = person.get("group")
-        if grp not in PERSON_GROUPS:
-            raise ValueError(f"{ctx}.group: must be one of {list(PERSON_GROUPS)}, got {grp!r}")
+        if grp not in GROUP_ANCHORS:
+            raise ValueError(f"{ctx}.group: must be one of {list(GROUP_ANCHORS)}, got {grp!r}")
+        validate_choices(person.get("researchAreas"), RESEARCH_AREAS, f"{ctx}.researchAreas")
+        validate_choices(person.get("responsibilities"), RESPONSIBILITIES, f"{ctx}.responsibilities")
+        for flag in ("isFounder", "advisorConfirmed"):
+            if flag in person:
+                require_bool(person, flag, ctx)
         if pub:
             published_person_ids.add(pid)
-            for field in ("name", "role"):
-                if not isinstance(person.get(field), str) or not person[field].strip():
-                    raise ValueError(f"{ctx}.{field}: required non-empty string")
-            if not isinstance(person.get("position", ""), str):
-                raise ValueError(f"{ctx}.position: must be a string")
-            if grp == "member" and not person.get("position", "").strip():
-                raise ValueError(f"{ctx}.position: required non-empty academic background for group='member'")
-            if not isinstance(person.get("bio", ""), str):
-                raise ValueError(f"{ctx}.bio: must be a string")
+            if grp == "advisor" and person.get("advisorConfirmed") is not True:
+                raise ValueError(f"{ctx}: public advisor listing requires advisorConfirmed=true")
+            if not isinstance(person.get("name"), str) or not person["name"].strip():
+                raise ValueError(f"{ctx}.name: required non-empty string")
+            for localized in (person, person.get("zh") or {}):
+                for field in ("position", "bio", "nextPosition"):
+                    if not isinstance(localized.get(field, ""), str):
+                        raise ValueError(f"{ctx}.{field}: must be a string")
+                topics = localized.get("researchInterests", [])
+                if not isinstance(topics, list) or not all(isinstance(t, str) and t.strip() for t in topics):
+                    raise ValueError(f"{ctx}.researchInterests: expected a list of topics")
             for lk, lv in (person.get("links") or {}).items():
                 if lv is not None:
                     require_web_url(lv, f"{ctx}.links.{lk}")
@@ -467,6 +498,9 @@ def validate_data(
             for pid in proj.get("peopleIds") or []:
                 if pid not in published_person_ids:
                     warnings.append(f"{ctx}.peopleIds references unpublished/unknown person {pid!r}; omitting link")
+            for field in ("projectLeadIds", "researchGuidanceIds"):
+                if field in proj:
+                    validate_choices(proj[field], proj.get("peopleIds") or [], f"{ctx}.{field}")
             for res_idx, res in enumerate(proj.get("resources") or []):
                 require_web_url(res.get("url"), f"{ctx}.resources[{res_idx}].url")
 
@@ -1329,28 +1363,29 @@ class SiteBuilder:
         linked_people = [
             self.person_by_id[pid] for pid in dict.fromkeys(proj.get("peopleIds") or []) if pid in self.person_by_id
         ]
-        linked_members = [p for p in linked_people if p.get("group") in {"member", "alumnus"}]
-        linked_collabs = [p for p in linked_people if p.get("group") in {"collaborator", "advisor"}]
-        if linked_members:
-            toc_items.append(f'<li><a href="#detail-people">{esc(d["people"])}</a></li>')
-            plinks = "".join(
-                self.text_link(f'{self.page_path(lang, "people")}#{person["id"]}', person["name"], lang)
-                for person in linked_members
-            )
-            body_sections.append(
-                f'<section class="detail-section" id="detail-people"><h2>{esc(d["people"])}</h2>'
-                f'<div class="link-row">{plinks}</div></section>'
-            )
-        if linked_collabs:
-            toc_items.append(f'<li><a href="#detail-collaborators">{esc(d["collaborators"])}</a></li>')
-            clinks = "".join(
-                self.text_link(f'{self.page_path(lang, "people")}#{person["id"]}', person["name"], lang)
-                for person in linked_collabs
-            )
-            body_sections.append(
-                f'<section class="detail-section" id="detail-collaborators"><h2>{esc(d["collaborators"])}</h2>'
-                f'<div class="link-row">{clinks}</div></section>'
-            )
+        directory = self.copy(lang)["people"]
+        for group, anchor in GROUP_ANCHORS.items():
+            links = []
+            for person in linked_people:
+                if person["group"] != group:
+                    continue
+                pid = person["id"]
+                parts = [person["name"]]
+                if pid in proj.get("projectLeadIds", []):
+                    parts.append(directory["projectLead"])
+                if pid in proj.get("researchGuidanceIds", []):
+                    parts.append(directory["researchGuidance"])
+                links.append(self.text_link(f'{self.page_path(lang, "people")}#{pid}', " · ".join(parts), lang))
+            if links:
+                section_id = "detail-people" if group == "member" else f"detail-{anchor}"
+                heading = {"member": d["people"], "collaborator": d["collaborators"]}.get(
+                    group, directory["groups"][group]["heading"]
+                )
+                toc_items.append(f'<li><a href="#{section_id}">{esc(heading)}</a></li>')
+                body_sections.append(
+                    f'<section class="detail-section" id="{section_id}"><h2>{esc(heading)}</h2>'
+                    f'<div class="link-row">{"".join(links)}</div></section>'
+                )
 
         linked_pubs = [self.pub_by_id[pid] for pid in (proj.get("publicationIds") or []) if pid in self.pub_by_id]
         if linked_pubs:
@@ -1397,225 +1432,147 @@ class SiteBuilder:
             f"    </div>"
         )
 
-    def render_directory_row(self, person: dict, gkey: str, lang: str) -> str:
+    def render_area_filters(self, lang: str) -> str:
         c = self.copy(lang)["people"]
-        display_name = str(
-            self.loc(person, "displayName", lang)
-            or (f'{person["name"]} ({person["preferredName"]})' if person.get("preferredName") else person["name"])
-        )
-        raw_role = str(person.get("role") or "").strip()
-        loc_role = str(self.loc(person, "role", lang) or "").strip()
-        show_role = raw_role == "Founder" or (gkey == "member" and raw_role not in {"", "Team Member", "Member"})
-        role_html = f' <span class="person-role">{esc(loc_role)}</span>' if (show_role and loc_role) else ""
-
-        aff_full = str(self.loc(person, "affiliation", lang) or "").strip()
-        aff_short = str(self.loc(person, "affiliationShort", lang) or aff_full).strip()
-        active_years = str(person.get("activeYears") or "").strip()
-        if active_years and gkey == "alumnus":
-            aff_short = f"{aff_short} · {active_years}" if aff_short else active_years
-
-        if aff_short and aff_full and aff_short != aff_full:
-            edu_html = (
-                f'<details class="edu-disclosure">'
-                f'<summary><span class="visually-hidden">{esc(c["educationLabel"])}: </span>{esc(aff_short)}</summary>'
-                f'<span class="edu-full">{esc(aff_full)}</span>'
-                f"</details>"
+        buttons = []
+        for area in ("all", *RESEARCH_AREAS):
+            label = c["allAreas"] if area == "all" else area.title()
+            subtitle = f'<small>{esc(c["areas"][area])}</small>' if area != "all" else ""
+            count = sum(area == "all" or area in p["researchAreas"] for p in self.people)
+            buttons.append(
+                f'<button type="button" data-area-filter="{area}" aria-controls="people-list" '
+                f'aria-pressed="{str(area == "all").lower()}">{area_icon(area)}'
+                f'<span>{esc(label)}{subtitle}</span><span class="area-count">{count}</span></button>'
             )
-        elif aff_short:
-            edu_html = (
-                f'<p class="directory-affiliation"><span class="visually-hidden">{esc(c["educationLabel"])}: </span>'
-                f"{esc(aff_short)}</p>"
-            )
-        else:
-            edu_html = ""
-
-        parts = [part for part in person["name"].split() if part]
-        default_initials = (
-            (parts[0][0] + parts[-1][0]).upper()
-            if len(parts) >= 2
-            else "".join(p[0] for p in parts)[:2].upper()
-        )
-        initials = str(person.get("initials") or default_initials).upper()
-
-        if person.get("avatarUrl"):
-            portrait_html = (
-                f'<img class="person-avatar" src="{esc(person["avatarUrl"])}" '
-                f'width="48" height="48" alt="{esc(display_name)} — {esc(self.site["name"])}">'
-            )
-        else:
-            portrait_html = (
-                f'<div class="initials-portrait" aria-hidden="true">'
-                f'<span class="initials">{esc(initials)}</span>'
-                f"</div>"
-            )
-
-        gmeta = c["groups"][gkey]
-        position = str(self.loc(person, "position", lang) or "").strip()
-        if position:
-            bg_parts = [f'<span class="bg-segment">{esc(seg.strip())}</span>' for seg in position.split("·") if seg.strip()]
-            bg_body = " · ".join(bg_parts)
-            bg_html = (
-                f'<div class="directory-background"><span class="visually-hidden">{esc(gmeta["colBg"])}: </span>'
-                f"{bg_body}</div>"
-            )
-        else:
-            bg_html = ""
-
-        rec_links = self.directory_links.get(person["id"], {"projects": [], "papers": []})
-        work_anchors: list[str] = []
-        active_projects = (
-            [
-                proj
-                for proj in rec_links["projects"]
-                if str(proj.get("status") or "").lower() not in {"completed", "archived"}
-            ]
-            if gkey == "member"
-            else rec_links["projects"]
-        )
-        for proj in active_projects:
-            plabel = str(
-                self.loc(proj, "navLabel", lang)
-                or self.loc(proj, "shortTitle", lang)
-                or self.loc(proj, "title", lang)
-            )
-            work_anchors.append(self.text_link(self.project_path(lang, proj["slug"]), plabel, lang))
-        for paper in rec_links["papers"]:
-            yr = str(paper.get("year") or "")
-            nav_lbl = self.loc(paper, "navLabel", lang)
-            if nav_lbl:
-                plabel = str(nav_lbl)
-            else:
-                venue_head = str(self.loc(paper, "venue", lang) or paper["title"]).split("·")[0].strip()
-                plabel = f"{venue_head} ({yr})" if (yr and yr not in venue_head) else venue_head
-            work_anchors.append(self.text_link(f'{self.page_path(lang, "publications")}#{paper["id"]}', plabel, lang))
-
-        work_html = ""
-        if work_anchors:
-            if len(work_anchors) <= 3:
-                inner_work = "".join(work_anchors)
-            else:
-                visible_work = "".join(work_anchors[:3])
-                extra_work = "".join(work_anchors[3:])
-                inner_work = (
-                    f"{visible_work}"
-                    f'<details class="work-more"><summary>+{len(work_anchors) - 3} {esc(c["moreWorkLabel"])}</summary>'
-                    f'<div class="work-more-list">{extra_work}</div></details>'
-                )
-            work_html = (
-                f'<div class="directory-work"><span class="visually-hidden">{esc(gmeta["colWork"])}: </span>'
-                f"{inner_work}</div>"
-            )
-
-        ext_links: list[str] = []
-        link_order = ("website", "openreview", "scholar", "github", "orcid")
-        person_links = person.get("links") or {}
-        ordered_keys = [k for k in link_order if k in person_links] + [k for k in person_links if k not in link_order]
-        for key in ordered_keys:
-            url = person_links.get(key)
-            if url:
-                ext_links.append(self.text_link(url, pretty_label(key, lang), lang))
-        links_html = (
-            f'<div class="directory-links"><span class="visually-hidden">{esc(c["profilesLabel"])}: </span>'
-            f'{"".join(ext_links)}</div>'
-            if ext_links
-            else ""
-        )
-
-        name_lang = ' lang="en"' if lang == "zh" else ""
         return (
-            f'<article class="directory-row" id="{esc(person["id"])}">'
-            f'<div class="directory-identity">{portrait_html}<div><h3{name_lang}>{esc(display_name)}{role_html}</h3>{edu_html}</div></div>'
-            f"{bg_html}{work_html}{links_html}"
-            f"</article>"
+            '<div id="area-filters" role="group" aria-labelledby="area-label" hidden>'
+            f'<div id="area-label">{esc(c["areaLabel"])}</div>{"".join(buttons)}'
+            f'<p class="visually-hidden" role="status">{esc(c["resultsLabel"])} <span>{len(self.people)}</span></p>'
+            '</div>'
+        )
+
+    def render_profile_details(self, person: dict, name: str, lang: str) -> str:
+        c = self.copy(lang)["people"]
+        work = self.directory_links[person["id"]]
+        parts = []
+
+        def add_section(label: str, content: str) -> None:
+            if content:
+                parts.append(f'<div><dt>{esc(c[label])}</dt><dd>{content}</dd></div>')
+
+        bio = self.loc(person, "bio", lang)
+        projects = []
+        for proj in work["projects"]:
+            if person["group"] == "member" and proj["status"].lower() in {"completed", "archived"}:
+                continue
+            label = self.loc(proj, "shortTitle", lang) or self.loc(proj, "title", lang)
+            projects.append(self.text_link(self.project_path(lang, proj["slug"]), str(label), lang))
+        add_section("projectsLabel", "".join(projects))
+
+        papers = []
+        for paper in work["papers"]:
+            label = self.loc(paper, "navLabel", lang) or self.loc(paper, "title", lang)
+            papers.append(self.text_link(f'{self.page_path(lang, "publications")}#{paper["id"]}', str(label), lang))
+        add_section("papersLabel", "".join(papers))
+
+        background = [self.loc(person, "position", lang)]
+        affiliation = self.loc(person, "affiliation", lang)
+        short = self.loc(person, "affiliationShort", lang)
+        if short and affiliation != short:
+            background.append(affiliation)
+        add_section("backgroundLabel", "".join(f"<p>{esc(s)}</p>" for s in background if s))
+        if person["group"] == "alumnus":
+            add_section("nextPosition", esc(self.loc(person, "nextPosition", lang) or ""))
+
+        links = person.get("links") or {}
+        keys = dict.fromkeys(("website", "openreview", "scholar", "github", "orcid", *links))
+        add_section("profilesLabel", "".join(
+            self.text_link(links[key], pretty_label(key, lang), lang) for key in keys if links.get(key)
+        ))
+        if not parts and not bio:
+            return ""
+        return (
+            '<details class="person-details">'
+            f'<summary><span class="visually-hidden">{esc(c["profileLabel"])} · {esc(name)}</span>'
+            '<span class="profile-toggle" aria-hidden="true"></span></summary>'
+            '<div class="profile-body">'
+            + (f'<p>{esc(bio)}</p>' if bio else "")
+            + (f'<dl>{"".join(parts)}</dl>' if parts else "")
+            + '</div></details>'
+        )
+
+    def render_profile(self, person: dict, lang: str) -> str:
+        c = self.copy(lang)["people"]
+        name = person["name"]
+        if person.get("preferredName"):
+            name += f' ({person["preferredName"]})'
+        name = str(self.loc(person, "displayName", lang) or name)
+        words = person["name"].split()
+        initials = person.get("initials") or (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper()
+        if person.get("avatarUrl"):
+            portrait = f'<img class="person-portrait" src="{esc(person["avatarUrl"])}" alt="{esc(name)}" width="64" height="64">'
+        else:
+            portrait = f'<span class="person-portrait" aria-hidden="true">{esc(initials)}</span>'
+
+        founder = f'<span class="person-founder">{esc(c["founder"])}</span>' if person.get("isFounder") else ""
+        metadata = [c["responsibilities"][role] for role in person["responsibilities"]]
+        if person.get("activeYears") and person["group"] != "member":
+            years = person["activeYears"]
+            metadata.append(years if person["group"] == "alumnus" else f'{c["formerMember"]} {years}')
+        metadata.append(self.loc(person, "affiliationShort", lang) or self.loc(person, "affiliation", lang))
+        byline = " · ".join(esc(value) for value in metadata if value)
+        focus = self.loc(person, "researchInterests", lang) or []
+        focus_line = " · ".join(esc(value) for value in focus if value)
+        tags = "".join(
+            f'<span data-area="{a}">{area_icon(a)}{a.title()}<span class="visually-hidden"> · {esc(c["areas"][a])}</span></span>'
+            for a in person["researchAreas"]
+        )
+        details = self.render_profile_details(person, name, lang)
+        name_lang = ' lang="en"' if lang == "zh" and name.isascii() else ""
+        return (
+            f'<article class="person" id="{esc(person["id"])}" data-areas="{esc(" ".join(person["researchAreas"]))}">'
+            f'<div class="person-summary">{portrait}<div class="person-identity">'
+            f'<div class="person-name"><h3{name_lang}>{esc(name)}</h3>{founder}</div>'
+            + (f'<p>{byline}</p>' if byline else "")
+            + (f'<p class="person-focus">{focus_line}</p>' if focus_line else "")
+            + '</div>'
+            + (f'<div class="person-areas">{tags}</div>' if tags else "")
+            + f'</div>{details}</article>'
         )
 
     def render_people(self, lang: str) -> str:
         c = self.copy(lang)["people"]
-        header_cta_label = c["discussCta"] if self.site.get("email") else c["contactOptionsCta"]
-        header_cta = self.text_link(self.page_path(lang, "contact"), header_cta_label, lang)
-
-        jumps_html = ""
-        if len(self.directory_groups) >= 2:
-            jitems = []
-            for gkey, rows in self.directory_groups.items():
-                anchor = GROUP_ANCHORS[gkey]
-                gmeta = c["groups"][gkey]
-                jitems.append(
-                    f'<li><a href="#{esc(anchor)}">{esc(gmeta["jump"])}&nbsp;<span class="directory-count">{len(rows):02d}</span></a></li>'
-                )
-            jumps_html = (
-                f'<ul class="section-jumps directory-jumps" aria-label="{esc(c["jumpsAria"])}">{"".join(jitems)}</ul>\n'
+        jumps, sections = [], []
+        for group, people in self.directory_groups.items():
+            anchor = GROUP_ANCHORS[group]
+            labels = c["groups"][group]
+            count = f'<span class="directory-count">{len(people)}</span>'
+            jumps.append(f'<a href="#{anchor}">{esc(labels["jump"])} {count}<span aria-hidden="true">↓</span></a>')
+            profiles = "".join(self.render_profile(p, lang) for p in people)
+            sections.append(
+                f'<section class="directory-group" id="{anchor}" aria-labelledby="{anchor}-heading">'
+                f'<h2 id="{anchor}-heading">{esc(labels["heading"])} {count}</h2>{profiles}</section>'
             )
 
-        if not self.directory_groups:
-            body_html = (
-                '<div id="people-list">'
-                + self.render_empty_state(
-                    c["emptyTitle"],
-                    c["emptyBody"],
-                    self.copy(lang)["projects"]["emptyCta"],
-                    self.page_path(lang, "research"),
-                    lang=lang,
-                )
-                + "</div>"
-            )
-        else:
-            group_sections: list[str] = []
-            for gkey, rows in self.directory_groups.items():
-                anchor = GROUP_ANCHORS[gkey]
-                gmeta = c["groups"][gkey]
-                rows_html = "".join(self.render_directory_row(person, gkey, lang) for person in rows)
-                group_sections.append(
-                    f'<section class="directory-group" id="{esc(anchor)}" aria-labelledby="{esc(anchor)}-heading">'
-                    f'<div class="directory-group-header">'
-                    f'<h2 id="{esc(anchor)}-heading">{esc(gmeta["heading"])} <span class="directory-count">{len(rows):02d}</span></h2>'
-                    f"</div>"
-                    f'<div class="directory">'
-                    f'<div class="directory-head" aria-hidden="true">'
-                    f'<span>{esc(gmeta["colName"])}</span>'
-                    f'<span>{esc(gmeta["colBg"])}</span>'
-                    f'<span>{esc(gmeta["colWork"])}</span>'
-                    f'<span>{esc(gmeta["colLinks"])}</span>'
-                    f"</div>"
-                    f"{rows_html}"
-                    f"</div></section>"
-                )
-            note_html = (
-                f'\n    <p class="content-note directory-note">{esc(c["affiliationNote"])}</p>'
-                if c.get("affiliationNote")
-                else ""
-            )
-            explore_links = []
-            if c.get("exploreResearchCta"):
-                explore_links.append(self.text_link(self.page_path(lang, "research"), c["exploreResearchCta"], lang))
-            if self.projects and c.get("exploreProjectsCta"):
-                explore_links.append(self.text_link(self.page_path(lang, "projects"), c["exploreProjectsCta"], lang))
-            if self.publications and c.get("explorePublicationsCta"):
-                explore_links.append(
-                    self.text_link(self.page_path(lang, "publications"), c["explorePublicationsCta"], lang)
-                )
-            explore_html = f'\n    <div class="link-row">{"".join(explore_links)}</div>' if explore_links else ""
-            body_html = f'<div id="people-list">{"".join(group_sections)}</div>{note_html}{explore_html}'
-
-        lead_block = (
-            f'      <div class="page-lead-row">\n'
-            f'        <p class="lead">{esc(c["lead"])}</p>\n'
-            f"        {jumps_html.strip()}\n"
-            f"      </div>\n"
-            if jumps_html
-            else f'      <p class="lead">{esc(c["lead"])}</p>\n'
+        jump_nav = (
+            f'<nav class="directory-jumps" aria-label="{esc(c["jumpsAria"])}">{"".join(jumps)}</nav>'
+            if len(jumps) > 1 else ""
         )
-        kicker_html = f'      <div class="kicker">{esc(c["kicker"])}</div>\n' if c.get("kicker") else ""
+        network = (SOURCE_DIR / "templates/people-network.svg").read_text(encoding="utf-8")
+        header = f'<div class="directory-heading"><h1>{esc(c["title"])}</h1>{jump_nav}{network}</div>'
+        if not sections:
+            empty = self.render_empty_state(
+                c["emptyTitle"], c["emptyBody"], c["exploreResearchCta"], self.page_path(lang, "research"), lang=lang
+            )
+            return f'{header}<div id="people-list">{empty}</div>'
+
         return (
-            f'    <section class="page-heading">\n'
-            f"{kicker_html}"
-            f'      <div class="page-title-row">\n'
-            f'        <h1>{esc(c["title"])}</h1>\n'
-            f"        {header_cta}\n"
-            f"      </div>\n"
-            f"{lead_block}"
-            f"    </section>\n"
-            f"    {body_html}"
+            f'{header}<div class="directory-layout">'
+            f'<div class="directory-tools">{self.render_area_filters(lang)}'
+            f'<div class="directory-links">{self.text_link(self.page_path(lang, "research"), c["exploreResearchCta"], lang)}'
+            f'{self.text_link(self.page_path(lang, "contact"), c["contactCta"], lang)}</div></div>'
+            f'<div id="people-list">{"".join(sections)}<p id="people-no-match" hidden>{esc(c["noMatch"])}</p>'
+            f'<p class="content-note">{esc(c["affiliationNote"])}</p></div></div>'
         )
 
     def render_publications(self, lang: str) -> str:
@@ -1925,11 +1882,16 @@ class SiteBuilder:
             "@id": f'{en_people_url}#{person["id"]}',
             "name": person["name"],
             "url": primary_url,
-            "jobTitle": str(self.loc(person, "role", lang) or person["role"]),
         }
-        position = str(self.loc(person, "position", lang) or "").strip()
-        if position:
-            node["description"] = position
+        c = self.copy(lang)["people"]
+        roles = [c["responsibilities"][key] for key in person["responsibilities"]]
+        if roles:
+            node["jobTitle"] = " · ".join(roles)
+        if person["researchAreas"]:
+            node["knowsAbout"] = [c["areas"][key] for key in person["researchAreas"]]
+        description = self.loc(person, "position", lang) or " · ".join(self.loc(person, "researchInterests", lang) or [])
+        if description:
+            node["description"] = description
         if person.get("group") == "member":
             node["memberOf"] = {"@id": org_id}
         aff_raw = str(self.loc(person, "affiliation", lang) or "").strip()
@@ -2081,7 +2043,7 @@ class SiteBuilder:
             seo_keywords = (self.site.get("seo") or {}).get("keywords") or []
             if seo_keywords:
                 org_node["knowsAbout"] = seo_keywords
-            founders = [p for p in self.people if p.get("group") == "member" and p.get("role") == "Founder"]
+            founders = [p for p in self.people if p.get("group") == "member" and p.get("isFounder")]
             if founders:
                 f_person = founders[0]
                 f_url = (f_person.get("links") or {}).get("website") or f'{self.absolute(self.page_path(lang, "people"))}#{f_person["id"]}'

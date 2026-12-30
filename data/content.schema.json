@@ -383,12 +383,8 @@
         "id",
         "group",
         "name",
-        "role",
-        "position",
-        "affiliation",
-        "bio",
-        "avatarUrl",
-        "links",
+        "researchAreas",
+        "responsibilities",
         "publish",
         "isExample"
       ],
@@ -401,8 +397,8 @@
           "type": "string",
           "enum": [
             "member",
-            "collaborator",
             "advisor",
+            "collaborator",
             "alumnus"
           ]
         },
@@ -416,7 +412,23 @@
             "null"
           ]
         },
-        "role": {
+        "researchAreas": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["micro", "meso", "macro"] }
+        },
+        "responsibilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["lab-lead", "researcher", "coordinator"] }
+        },
+        "isFounder": {
+          "type": "boolean"
+        },
+        "advisorConfirmed": {
+          "type": "boolean"
+        },
+        "nextPosition": {
           "type": "string"
         },
         "position": {
@@ -510,6 +522,18 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "group": { "const": "advisor" },
+              "publish": { "const": true }
+            }
+          },
+          "then": {
+            "required": ["advisorConfirmed"],
+            "properties": { "advisorConfirmed": { "const": true } }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -663,6 +687,16 @@
           "items": {
             "type": "string"
           }
+        },
+        "projectLeadIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "researchGuidanceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
         },
         "publicationIds": {
           "type": "array",
