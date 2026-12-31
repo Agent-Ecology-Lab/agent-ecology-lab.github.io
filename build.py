@@ -2496,6 +2496,7 @@ def main() -> None:
         output / "assets",
         ignore=shutil.ignore_patterns("*.py", "__pycache__", ".DS_Store"),
     )
+    shutil.copyfile(SOURCE_DIR / "assets/brand/favicon.ico", output / "favicon.ico")
 
     title_sep = str((site.get("seo") or {}).get("titleSeparator") or "|").strip() or "|"
     sitemap_entries: list[tuple[str, str]] = []
