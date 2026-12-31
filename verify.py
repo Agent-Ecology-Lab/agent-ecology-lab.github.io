@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import struct
 from urllib.parse import unquote, urljoin, urlparse
 import xml.etree.ElementTree as ET
 
@@ -38,6 +39,7 @@ class Document(HTMLParser):
         self.mains = 0
         self.canonical = ""
         self.alternates: dict[str, str] = {}
+        self.icons: list[dict[str, str]] = []
         self.meta: dict[str, str] = {}
         self.meta_list: list[tuple[str, str]] = []
         self.title_parts: list[str] = []
@@ -114,10 +116,20 @@ class Document(HTMLParser):
                 self.meta[key] = val
                 self.meta_list.append((key, val))
         if tag == "link":
-            if data.get("rel") == "canonical":
+            rel_val = (data.get("rel") or "").strip().lower()
+            if rel_val == "canonical":
                 self.canonical = data.get("href") or ""
-            if data.get("rel") == "alternate":
+            if rel_val == "alternate":
                 self.alternates[data.get("hreflang") or ""] = data.get("href") or ""
+            if rel_val in {"icon", "shortcut icon", "apple-touch-icon", "apple-touch-icon-precomposed"}:
+                self.icons.append(
+                    {
+                        "rel": rel_val,
+                        "type": (data.get("type") or "").strip().lower(),
+                        "sizes": (data.get("sizes") or "").strip().lower(),
+                        "href": data.get("href") or "",
+                    }
+                )
         for attr in ("href", "src"):
             if attr in data:
                 self.links.append((tag, data[attr] or ""))
@@ -186,6 +198,29 @@ class Document(HTMLParser):
             errors.append(f"{label}: unexpected directory profile #{pid}")
 
 
+def read_png_size(path: Path) -> tuple[int, int] | None:
+    raw = path.read_bytes()
+    if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
+        return None
+    w, h = struct.unpack(">II", raw[16:24])
+    return int(w), int(h)
+
+
+def read_ico_sizes(path: Path) -> set[tuple[int, int]] | None:
+    raw = path.read_bytes()
+    if len(raw) < 6:
+        return None
+    reserved, ico_type, count = struct.unpack("<HHH", raw[:6])
+    if reserved != 0 or ico_type != 1 or count < 1 or len(raw) < 6 + 16 * count:
+        return None
+    sizes: set[tuple[int, int]] = set()
+    for idx in range(count):
+        entry = raw[6 + 16 * idx : 22 + 16 * idx]
+        w_byte, h_byte = entry[0], entry[1]
+        sizes.add((w_byte or 256, h_byte or 256))
+    return sizes
+
+
 def check_brand_fonts_and_css(root: Path, errors: list[str]) -> None:
     brand_dir = root / "assets/brand"
     svg_checks = [
@@ -217,12 +252,40 @@ def check_brand_fonts_and_css(root: Path, errors: list[str]) -> None:
         "favicon.ico",
         "favicon-16.png",
         "favicon-32.png",
+        "favicon-48.png",
+        "favicon-96.png",
+        "favicon-192.png",
         "apple-touch-icon-180.png",
         "og-cover.svg",
         "og-cover.png",
     ):
         if not (brand_dir / asset).is_file():
             errors.append(f"Missing required brand asset: assets/brand/{asset}")
+
+    expected_png_sizes = {
+        "favicon-16.png": (16, 16),
+        "favicon-32.png": (32, 32),
+        "favicon-48.png": (48, 48),
+        "favicon-96.png": (96, 96),
+        "favicon-192.png": (192, 192),
+        "apple-touch-icon-180.png": (180, 180),
+    }
+    for png_name, want_size in expected_png_sizes.items():
+        png_path = brand_dir / png_name
+        if png_path.is_file() and read_png_size(png_path) != want_size:
+            errors.append(f"assets/brand/{png_name}: expected PNG dimensions {want_size}, got {read_png_size(png_path)}")
+
+    brand_ico = brand_dir / "favicon.ico"
+    root_ico = root / "favicon.ico"
+    if brand_ico.is_file():
+        ico_sizes = read_ico_sizes(brand_ico)
+        required_ico_sizes = {(16, 16), (32, 32), (48, 48)}
+        if ico_sizes is None or not required_ico_sizes.issubset(ico_sizes):
+            errors.append(f"assets/brand/favicon.ico: expected embedded sizes {sorted(required_ico_sizes)}, got {ico_sizes}")
+    if not root_ico.is_file():
+        errors.append("Missing root /favicon.ico fallback for search crawlers")
+    elif brand_ico.is_file() and root_ico.read_bytes() != brand_ico.read_bytes():
+        errors.append("Root /favicon.ico must match assets/brand/favicon.ico")
 
     # Ensure obsolete pure-B&W assets do not remain
     for obsolete in ("mark-black.svg", "mark-white.svg", "wordmark-horizontal-black.svg"):
@@ -366,6 +429,8 @@ def main() -> None:
             errors.append(f"{label}: incorrect Agent Workshop base path")
         if re.search(r"<iframe\b", raw_pages[path], re.I):
             errors.append(f"{label}: Agent Workshop must run without a frame")
+        if any("mark.svg" in ic["href"] for ic in doc.icons):
+            errors.append(f"{label}: Agent Workshop must use tiled favicon.svg rather than bare mark.svg")
         for tag, link in doc.links:
             url = urlparse(urljoin(f"{origin}{base}/{label}", link))
             if url.scheme in {"http", "https"} and url.netloc == home_url.netloc:
@@ -465,6 +530,7 @@ def main() -> None:
             "description",
             "viewport",
             "theme-color",
+            "application-name",
             "og:type",
             "og:site_name",
             "og:title",
@@ -482,8 +548,18 @@ def main() -> None:
         for meta_key in required_meta:
             if not doc.meta.get(meta_key):
                 errors.append(f"{label}: missing meta {meta_key}")
+        if doc.meta.get("application-name") != "Agent Ecology Lab":
+            errors.append(f"{label}: application-name must be 'Agent Ecology Lab'")
         if doc.meta.get("og:site_name") != "Agent Ecology Lab":
             errors.append(f"{label}: og:site_name must be 'Agent Ecology Lab'")
+        png_icon_sizes = {ic["sizes"] for ic in doc.icons if ic["rel"] == "icon" and ic["type"] == "image/png"}
+        for req_sz in ("16x16", "32x32", "48x48", "96x96", "192x192"):
+            if req_sz not in png_icon_sizes:
+                errors.append(f"{label}: missing Google Search / tab PNG icon size {req_sz}")
+        if not any(ic["rel"] == "icon" and ic["type"] == "image/svg+xml" and ic["sizes"] == "any" for ic in doc.icons):
+            errors.append(f"{label}: missing <link rel='icon' type='image/svg+xml' sizes='any'>")
+        if any("?v=" not in ic["href"] for ic in doc.icons):
+            errors.append(f"{label}: all favicon and apple-touch-icon links must include a ?v= version parameter")
         if doc.meta.get("og:url") != doc.canonical:
             errors.append(f"{label}: og:url does not match canonical")
         if doc.meta.get("og:image"):
