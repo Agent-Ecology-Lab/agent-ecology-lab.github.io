@@ -5,14 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafaf7">
-  <meta name="description" content="Agent Ecology Lab 的竞赛游戏体验。尝试谈判、分配、交易和工厂管理，在复盘中了解智能体的决策。">
+  <meta name="description" content="在月湾集市谈一局，替智能体选择何时修改计划、怎样阅读历史。">
   <title>Agent Workshop · Agent Ecology Lab</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=1d0525b665de">
   <link rel="stylesheet" href="platform.css">
-  <script src="targets.js?v=78473cb53c19"></script>
+  <link rel="stylesheet" href="table.css?v=80581c13c795">
+  <script src="targets.js?v=633bb0b61d12"></script>
   <script src="platform.js"></script>
 </head>
 <body>
@@ -29,10 +30,13 @@
   </div>
 </header>
 <main class="page">
+  <section id="table" aria-labelledby="decision-title"></section>
+  <details id="classic">
+    <summary data-i="classic"></summary>
   <section class="hero" aria-labelledby="title">
     <div class="intro">
       <div class="feature-tag"><span>GLEE</span><span>Bargaining</span></div>
-      <h1 id="title" data-i="headline"></h1>
+      <h2 id="title" data-i="headline"></h2>
       <p data-i="subtitle"></p>
       <div class="actions" id="hero-actions">
         <span id="live-entry"></span>
@@ -42,8 +46,8 @@
     </div>
     <div class="board">
       <div class="pieces" aria-hidden="true">
-       <div><img id="my-coins" alt="" width="600" height="700" src="pieces/jade-6.webp" fetchpriority="high"></div>
-       <div><img id="their-coins" alt="" width="600" height="700" src="pieces/brass-4.webp" fetchpriority="high"></div>
+       <div><img id="my-coins" alt="" width="600" height="700" loading="lazy" src="pieces/jade-6.webp" fetchpriority="high"></div>
+       <div><img id="their-coins" alt="" width="600" height="700" loading="lazy" src="pieces/brass-4.webp" fetchpriority="high"></div>
       </div>
       <div class="offers" aria-live="polite">
         <div><span data-i="me"></span><output id="mine" for="share">$6,000</output></div>
@@ -54,7 +58,9 @@
       </div>
     </div>
   </section>
+  </details>
   <section id="directory">
+    <div class="more-title"><h2 data-i="more"></h2><span id="moonbay-link"></span></div>
     <div class="toolbar">
       <div id="filters" role="group"></div>
       <div class="search">
@@ -82,9 +88,14 @@
 
 <script src="figures.js?v=2a8daf7714f2"></script>
 <script src="scenarios.js"></script>
-<script src="launch.js?v=af0c697fa7f6"></script>
+<script src="launch.js?v=90ece0bbaf32"></script>
 <script src="catalog.js?v=b9b9f99704ea"></script>
 <script src="practice.js"></script>
-<script src="app.js?v=c74f8db1028f"></script>
+<script src="app.js?v=6eaf46153af5"></script>
+<script src="moonbay-referee.js?v=47b25ea64351"></script>
+<script src="decisions.js?v=6a9d4c38941b"></script>
+<script src="meta-run.js?v=4e117f4d2fbe"></script>
+<script src="memory-run.js?v=8697a12b177f"></script>
+<script src="table.js?v=5aa47cf3aef9"></script>
 </body>
 </html>

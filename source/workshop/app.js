@@ -7,6 +7,8 @@ const word = pair => pair[+en];
 const money = n => "$"+n.toLocaleString("en-US");
 const game = id => games.find(g=>g.id===id);
 const text = {
+  classic:["加练 · 试分一万美元","Extra practice · Split $10,000"],
+  more:["继续试玩","More games"],
   games:["游戏","Games"],review:["练习记录","Practice log"],guide:["参赛指南","Compete"],lab:["实验室","Lab"],
   lang:["EN","中文"],projects:["研究项目","Research"],
   headline:["一万美元，怎么分？","Split the $10,000 prize."],
@@ -14,7 +16,12 @@ const text = {
   me:["你","You"],them:["对方","Opponent"],sample:["试试这个分法","Try this split"],rules:["玩法说明","How to play"],
   none:["没有匹配的游戏。试试搜索玩法或赛事名称。","No matches. Try a game or competition name."],reset:["查看全部游戏","Show all games"]
 };
-const catalogue=games.filter(g=>!g.featured || launchInfo(g.id));
+const visibleGame = g => !targets.onlineGames || targets.onlineGames.includes(g.id);
+const catalogue=games.filter(g=>visibleGame(g) && (!g.featured || launchInfo(g.id)));
+if (targets.onlineGames) {
+  $("directory").classList.add("limited");
+  text.more=["GLEE 三种对战","GLEE matches"];
+}
 const groups=Object.keys(competitions).filter(key=>catalogue.some(g=>g.group===key));
 const storeKey="ael-practice-v1";
 try {const saved=JSON.parse(localStorage.getItem(storeKey)||"[]");if(Array.isArray(saved))records=saved.filter(r=>r&&game(r.id)?.practice&&Number.isInteger(r.index)&&r.index>=0&&r.index<3&&[0,1].includes(r.v)&&(!r.share||(Number.isInteger(r.share)&&r.share>=1&&r.share<=9))&&Number.isFinite(r.time)).slice(0,24)}catch{}
@@ -47,12 +54,14 @@ function init(){
     desc.replaceChildren("拖动滑杆，决定你和对方各拿多少。",document.createElement("br"),"若对方拒绝，下一轮你的份额就打九折。");
   }
   $("live-entry").innerHTML=launchLink("split",launchInfo("split")?.direct?t("进入分奖金对战","Play Bargaining"):t("进入对战大厅","Open GLEE arena"),"main-btn");
+  if(targets.onlineGames) $("moonbay-link").innerHTML=launchLink("moonbay",t("逛逛月湾集市 →","Moonbay Market →"),"link");
   offer(); drawGames();
 }
 const art=Object.fromEntries(catalogue.map(g=>[g.id,window.figure(g.art || (g.practice ? g.id : "deal"))]));
 function drawGames(){
   const q=search.value.toLowerCase().trim().split(/\s+/);
   const filtered=catalogue.filter(g=>{
+    if(targets.onlineGames && g.id==="moonbay")return false;
     if(group!=="all" && g.group!==group)return false;
     const c=competitions[g.group];
     const fields=[g.group,...g.name,...g.question,g.topic,g.keys,...c.name,...c.subtitle].join(" ").toLowerCase();
@@ -122,11 +131,11 @@ function showResult(r,fromHistory=false){
   const o=resolved(r),g=game(r.id);
   round=r;
   const proceed=r.share>6&&r.index===0;
-  const more=proceed?button("accept",t("接受 $4,500","Take $4,500"))+button("decline",t("拒绝并结束","Decline"),"link"):
+  const more=!visibleGame(g)?button("history",t("返回记录","All reviews")):proceed?button("accept",t("接受 $4,500","Take $4,500"))+button("decline",t("拒绝并结束","Decline"),"link"):
     (r.share?button("again",t("重新分配","Split again")):button("again",t("重试本局","Try again")))+button("switch",t("换个情境","New scenario"),"link")+(fromHistory?button("history",t("返回记录","All reviews"),"link"):"");
   const label=proceed?t("折损怎么算？","What does the delay cost?"):t("回看这一步","Decision review");
   render(g.group+'　/　'+word(g.name)+'　·　'+o.label,o.result,
-      '<p>'+o.explanation+'</p><div class="result"><h3>'+label+'</h3><p>'+o.lesson+'</p></div><div class="actions wrap">'+more+'</div>'+foot(g));
+      '<p>'+o.explanation+'</p><div class="result"><h3>'+label+'</h3><p>'+o.lesson+'</p></div><div class="actions wrap">'+more+'</div>'+(visibleGame(g)?foot(g):""));
 }
 function review(){
   const lead=t("最近的练习记录保存在这个浏览器里。选一局，看看当时的决定如何影响结果。","Recent practice decisions in this browser. Pick a round to review your choice and result.");
@@ -149,7 +158,7 @@ $("panel-body").addEventListener("click",e=>{
   if(action==="seen")showResult(records[+p],true);
   if(action==="history")review();
   if(action==="again"){
-    if(round.share){panel.close();$("share").value=round.share;offer();$("share").focus()}else start(round.id,round.v);
+    if(round.share){panel.close();$("classic").open=true;$("share").value=round.share;offer();$("share").focus()}else start(round.id,round.v);
   }
   if(action==="switch")start(round.id,round.share?0:1-round.v);
 });
@@ -181,7 +190,7 @@ init();
 const request=new URLSearchParams(location.search);
 if(request.get("guide")==="1")guide();
 if(request.get("log")==="1")review();
-if(game(request.get("practice"))?.practice)start(request.get("practice"));
+if(catalogue.some(g=>g.id===request.get("practice") && g.practice))start(request.get("practice"));
 if(request.has("guide")||request.has("log")||request.has("practice")){
   for(const key of ["guide","log","practice"])request.delete(key);
   history.replaceState(null,"",location.pathname+(request.size?"?"+request:"")+location.hash);

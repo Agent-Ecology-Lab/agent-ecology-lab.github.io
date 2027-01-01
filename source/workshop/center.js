@@ -97,7 +97,7 @@ async function rankContent(active,token){
   const name=current?word(current.name):t("GLEE 三项总榜","GLEE overall");
   const note=t("已计分 "+boardData.total_ranked_matches+" 局，满 "+minimum+" 局定级，按"+(isBell?"累计积分":"场均积分")+"排名。",boardData.total_ranked_matches+" games · "+minimum+" to qualify · Ranked by "+(isBell?"total points.":"average points."))+
     (boardData.unclaimed_matches?t("另有 "+boardData.unclaimed_matches+" 局未认领。"," "+boardData.unclaimed_matches+" unclaimed."):"");
-  let actions=link("/glee/?view=ranking"+(isBell?"&board=bell":""),current&&!isBell?t("总榜详情","Overall stats"):t("详细统计","Full stats"));
+  let actions=isBell&&!launchInfo("bell")?"":link("/glee/?view=ranking"+(isBell?"&board=bell":""),current&&!isBell?t("总榜详情","Overall stats"):t("详细统计","Full stats"));
   const launch=current?launchInfo(current.id):null;
   if(launch)actions+=link(launch.url,t("进入游戏","Play"),"primary");
   const heads=[t("名次","Rank"),t("玩家","Player"),t("对局","Played"),isBell?t("场均积分","Average"):t("总积分","Total"),isBell?t("总积分","Total"):t("场均积分","Average")];
@@ -118,7 +118,7 @@ function activityRows(kind,rows){
     const cells=window.figure(g.id)+'<span><h3>'+escapeText(word(g.name))+'</h3><small>'+escapeText(category)+'</small></span><span class="outcome">'+escapeText(outcome)+'</span>'+timestamp(when)+'<span class="action">'+escapeText(action||t("详情","Details"))+(href?" →":"")+'</span>';
     const html=href?'<a class="game-row"'+tag+' href="'+escapeText(AelSite.url(href))+'">'+cells+'</a>':
       '<details'+tag+'><summary class="game-row">'+cells+'</summary><div class="detail">'+detail.map(line=>'<p>'+escapeText(line)+'</p>').join("")+
-      (kind==="practice"?link("/?practice="+g.id,t("再练一次","Practice again")):"")+'</div></details>';
+      (kind==="practice"&&(!targets.onlineGames||targets.onlineGames.includes(g.id))?link("/?practice="+g.id,t("再练一次","Practice again")):"")+'</div></details>';
     items.push({when,kind,html});
   }
   return items;
@@ -205,7 +205,7 @@ async function personalContent(active,token){
   if(includes("recorded"))actions+=link("/glee/?view=recorded",t("体验历史实录","Try a recorded game"));
   if(includes("glee"))actions+=link("/glee/?view=replay",t("打开复盘","Open replays"));
   if(includes("practice"))actions+=link("/?log=1",t("练习记录","Practice log"));
-  try{if(includes("factory")&&sessionStorage.getItem("scml.seat"))actions+=link("/scml/",t("回到工厂","Return to factory"),"primary")}catch{}
+  try{if(launchInfo("factory")&&includes("factory")&&sessionStorage.getItem("scml.seat"))actions+=link("/scml/",t("回到工厂","Return to factory"),"primary")}catch{}
   get("content").innerHTML=heading(t("最近对局","Recent games"),t("共 "+items.length+" 条记录，按时间倒序显示。",items.length+" "+(items.length===1?"record":"records")+" · Most recent first"),actions)+
     (items.length?'<div class="list">'+items.map(r=>r.html).join("")+'</div>':
       empty(t("还没有对局记录","No games here yet"),t("先玩一局，或从游戏卡片上的「快速练习」开始。","Play a game or try a quick practice from a game card."),"/",t("选择游戏","Choose a game")));
@@ -220,9 +220,9 @@ function render(){
   const options=ranking?[
     ["all",t("GLEE 总榜","GLEE overall")],
     ...games.filter(g=>g.group==="GLEE"&&g.mode).map(g=>[g.mode,word(g.name)]),
-    ["bell",word(game("bell").name)],["factory",t("工厂 · 本机","Factory · Local")]
+    ["bell",word(game("bell").name)+(launchInfo("bell")?"":t(" · 存档"," · Archive"))],["factory",t("工厂 · 本机","Factory · Local")]
   ]:[["all",t("全部","All")],["glee",t("GLEE 对战","GLEE matches")],["recorded",t("历史实录","Recorded")],
-    ["bell",word(game("bell").name)],["factory",word(game("factory").name)],["practice",t("快速练习","Practice")]];
+    ["bell",word(game("bell").name)+(launchInfo("bell")?"":t(" · 存档"," · Archive"))],["factory",word(game("factory").name)+(launchInfo("factory")?"":t(" · 存档"," · Archive"))],["practice",t("快速练习","Practice")]];
   const requested=ranking?board:filter;
   const active=options.some(([k])=>k===requested)?requested:"all";
   get("tabs").innerHTML=tabs(options,active,ranking?"game":"type");

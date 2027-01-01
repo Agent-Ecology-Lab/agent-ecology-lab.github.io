@@ -10,7 +10,7 @@ function targetUrl(raw){
 }
 function launchInfo(id){
   const g=games.find(item=>item.id===id);
-  if(!g || g.enabled===false || (g.featured && !targets.unified))return null;
+  if(!g || (targets.onlineGames && !targets.onlineGames.includes(id)) || g.enabled===false || (g.featured && !targets.unified))return null;
   const service=g.target || competitions[g.group].target;
   const dedicated=targets.unified && g.mode && Object.hasOwn(targets,g.mode);
   const preset=g.url??competitions[g.group].url;
