@@ -128,3 +128,12 @@
   .tbl-mode>span{font-size:.73rem}
   .tbl-options:has([data-do=mp-keep]) button{flex-basis:46%}
 }
+
+.tbl-atoms span[data-focus=pair]{outline:2px solid var(--accent);outline-offset:1px;color:#103f36;font-weight:500;position:relative}
+.tbl-atoms [data-focus=pair] + [data-focus=pair]:before{content:"";background:var(--accent);width:7px;height:3px;position:absolute;left:-8px;top:50%}
+.tbl-board input[type=range]:disabled{opacity:.65;cursor:default}
+@media(max-width:390px){
+  .tbl-options:has([data-do=mp-keep]) button{font-size:.8rem;line-height:1.4;padding:8px 5px}
+  .tbl-board td,.tbl-board th:not(:first-child){white-space:nowrap;padding-inline:3px}
+  .tbl-board th:first-child{overflow-wrap:break-word;padding-inline:3px}
+}
