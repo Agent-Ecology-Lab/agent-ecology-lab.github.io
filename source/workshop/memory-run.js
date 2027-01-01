@@ -1,12 +1,21 @@
-// Four synthetic GLEE prize splits. Adjacent desks form pairs with the same receipt.
+// Two sets of synthetic GLEE prize splits. Adjacent desks form pairs with the same receipt.
 // Only the referee sees a limit. A layout is locked before bids are evaluated.
 const MemoryRun = (() => {
   "use strict";
-  const deals = [
-    {receipt:44, counter:36}, {receipt:44, counter:41},
-    {receipt:52, counter:48}, {receipt:52, counter:42}
+  const sets = [
+    [
+      {receipt:44, counter:36}, {receipt:44, counter:41},
+      {receipt:52, counter:48}, {receipt:52, counter:42}
+    ],
+    [
+      {receipt:45, counter:37}, {receipt:45, counter:44},
+      {receipt:51, counter:46}, {receipt:51, counter:50}
+    ]
   ];
-  let index, layout, plays;
+  let group = 0, index, layout, plays;
+  const sum = rows => Math.round(rows.reduce((n,x)=>n+x.net,0)*10)/10;
+  const picks = () => plays.map(p=>p[p.layout]);
+  const score = () => plays.length === sets[group].length ? sum(picks()) : null;
   function reset() {
     index = 0;
     layout = "round";
@@ -22,21 +31,27 @@ const MemoryRun = (() => {
   }
 
   function settle(i, ask) {
-    const ceiling = [46,49,57,53][i];
-    const counter = deals[i].counter;
+    const ceiling = [[46,49,57,53],[49,51,52,55]][group][i];
+    const counter = sets[group][i].counter;
     const accepted = ask <= ceiling;
     return {ask, ceiling, accepted, net:accepted ? ask : counter*9/10};
   }
 
   function bid(i, order) {
-    const deal = deals[i];
+    const deal = sets[group][i];
     const {ask} = Decisions.read(ledgerFor(deal,order), deal.receipt);
     return settle(i,ask);
   }
 
   function act(key) {
     if (key === "mem-replay") return reset();
-    if (index === deals.length) return;
+    if (index === sets[group].length) {
+      if (key === "mem-switch") {
+        group = 1-group;
+        reset();
+      }
+      return;
+    }
     if (plays[index]) {
       if (key === "mem-next") {
         index++;
@@ -52,10 +67,9 @@ const MemoryRun = (() => {
 
   function draw({t,head,board,note,actions,btn,ledger,fmt}) {
     const name = key => key==="round" ? t("按轮","Rounds") : t("按字段","Fields");
-    const title = t("分奖金 · 四桌挑战","Prize split · Four desks");
-    const chosen = plays.map(p=>p[p.layout]);
-    const sum = rows => Math.round(rows.reduce((n,x)=>n+x.net,0)*10)/10;
-    if (index === deals.length) {
+    const title = t("四桌挑战 · ","Four desks · ")+(group===0?"A":"B");
+    const chosen = picks();
+    if (index === sets[group].length) {
       // Hold bids fixed and recompute the replies of the receiving opponents.
       const swap = chosen.map((_,i)=>settle(i,chosen[i ^ 1].ask));
       const total = sum(chosen);
@@ -76,13 +90,14 @@ const MemoryRun = (() => {
             row(false,t("互换首报","Swap bids"),swap)
           ])+
           `<p>${t("原首报","Your bids")}　${display(chosen)}<br>${t("互换后","Swapped")}　${display(swap)}</p>`)+
-        actions(btn("mem-replay",t("重玩这四桌","Replay all four"),"primary")+btn("lesson",t("回到教学","Back to lesson")))+
+        actions(btn("mem-switch",group===0?t("换新对手 →","New partners →"):t("换回原组 →","Back to set A →"),"primary")+
+          btn("mem-replay",t("重玩本组","Replay set"))+btn("lesson",t("回到教学","Back to lesson"),"quiet"))+
         note(t("报价分给了合适的对手吗？","Did the bids fit their partners?"),
           t(`把收据相同的两桌互换首报，再让各自的对手回应。若原配、互换各占一半，原配实收减去这个随机基准，差额是 ${signed(gain)} 枚。四桌只能说明这次的搭配。`,
             `Swap bids within each equal-receipt pair and recompute replies. Against a 50/50 mix of original and swapped bids, your difference was ${signed(gain)} coins. This describes just these four desks.`));
     }
 
-    const {receipt,counter} = deals[index];
+    const {receipt,counter} = sets[group][index];
     const caption = t(`第 ${index+1} 桌 / 4`,`Desk ${index+1} / 4`);
     const current = plays[index];
     if (current) {
@@ -96,8 +111,10 @@ const MemoryRun = (() => {
       };
       return head(title+" / "+caption,t(`这桌拿到 ${fmt(result.net)} 枚`,`You took ${fmt(result.net)} coins`),
         (current.layout==="round"
-          ? t(`金额紧挨接受记录，智能体多要了 4 枚，开价 ${result.ask}。`,`The amount sat next to “Yes”. The agent asked for ${result.ask}, four more. `)
-          : t(`金额和回应分开了，智能体按收据要 ${receipt}。`,`The reply was separated from the amount. The agent asked for the receipted ${receipt}. `))+explain)+
+          ? t(`第 3 轮的 ${receipt} 紧挨「接受」，报价 ${receipt} + 4 = ${result.ask}。`,
+              `Round 3 showed ${receipt} beside “Yes”. The bid was ${receipt} + 4 = ${result.ask}. `)
+          : t(`读到还价 ${counter} 和成交额 ${receipt}。${counter} + 6 = ${counter+6}，与 ${receipt} 取较高值，报 ${result.ask}。`,
+              `The counter was ${counter} and the deal closed at ${receipt}. Taking the higher of ${counter} + 6 and ${receipt} gave ${result.ask}. `))+explain)+
         board(t("同桌重算","Same desk"),t(`自留上限 ${result.ceiling}`,`Limit ${result.ceiling}`),
           ledger([t("排法","Order"),t("首报","Ask"),t("回应","Reply"),t("实收","Net")],[row("round"),row("field")])+
           `<p>${t(`上次还价 ${counter}，比最终成交少 ${receipt-counter} 枚。`,`Their previous counter of ${counter} fell ${receipt-counter} short of the agreed share.`)}</p>`)+
@@ -106,20 +123,23 @@ const MemoryRun = (() => {
     }
 
     const tab = key => `<button type="button" data-do="mem-${key}" aria-pressed="${layout===key}">${name(key)}</button>`;
-    const atoms = ledgerFor(deals[index],layout).map(({turn,field,value})=>{
+    const atoms = ledgerFor(sets[group][index],layout).map(({turn,field,value})=>{
       const text = field==="amount" ? t(`我得 ${value}`,`Mine ${value}`)
         : field==="by" ? (value==="me"?t("我提议","I offer"):t("对方提议","They offer"))
         : value==="yes" ? t("接受","Yes") : t("拒绝","No");
-      return `<span data-field="${field}"><small>${t("轮","R")}${turn}</small>${text}</span>`;
+      const pair = layout==="round" ? turn===3 && (field==="amount" || field==="reply")
+        : field==="amount" && (turn===2 || turn===3);
+      return `<span data-field="${field}"${pair?' data-focus="pair"':''}><small>${t("轮","R")}${turn}</small>${text}</span>`;
     }).join("");
     return head(title+" / "+caption,t(`上次拿 ${receipt}，敢多要吗？`,`Last deal ${receipt}. Ask for more?`),
-      t("每桌分 100 枚。你选排法，智能体开价。若同轮金额后紧跟「接受」，它会在成交额上加 4，否则照收据要价。",
-        "Split 100 per desk. You pick the order. The agent adds 4 when an amount is followed immediately by a same-round “Yes”. Otherwise it asks for the receipt amount."))+
-      board(t("这位对手的旧账","Last deal"),`<div class="tbl-switch">${tab("round")+tab("field")}</div>`,
-        `<div class="tbl-atoms">${atoms}</div><p>${t("首报被拒后，智能体接下和上次相同的还价，实收打九折。","If refused, the agent takes the same counter as last time at a 10% discount.")}</p>`)+
+      t("每桌分 100 枚。若金额后紧跟同轮的「接受」，智能体就报成交额加 4。若还价与成交额相邻，就报还价加 6，最低报成交额。",
+        "Split 100. If an amount leads straight to a same-round “Yes”, the agent adds 4. If the counter and closing amount touch, it asks for the counter plus 6, at least the closing amount."))+
+      board(t("上局记录","Last deal"),`<div class="tbl-switch">${tab("round")+tab("field")}</div>`,
+        `<div class="tbl-atoms">${atoms}</div><p>${t("从左到右逐行读。标出的两格决定开价。","Read each row left to right, top to bottom. The marked pair determines the bid.")}</p>`)+
       actions(btn("mem-send",t(`提交「${name(layout)}」并开价`,`Send “${name(layout)}” and bid`),"primary")+btn("lesson",t("回到教学","Back to lesson"),"quiet"))+
       note(t(`已收 ${fmt(sum(chosen))} 枚`,`${fmt(sum(chosen))} coins earned`),
-        t("目标是超过两种固定排法。先看对手上次还给你多少，再决定怎样排这九条事实。","Beat both fixed orders. Check the previous counter before arranging the nine facts."));
+        t(`目标是超过两种固定排法。首报被拒就接下上次的还价，实收 ${counter} × 0.9 = ${fmt(counter*9/10)} 枚。`,
+          `Beat both fixed orders. If refused, take the previous counter for ${counter} × 0.9 = ${fmt(counter*9/10)} coins.`));
   }
-  return {draw,act,reset};
+  return {draw,act,reset,score};
 })();

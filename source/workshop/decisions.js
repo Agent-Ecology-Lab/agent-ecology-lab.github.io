@@ -43,7 +43,14 @@ const Decisions = (() => {
       return item.field === "amount" && next?.field === "reply" &&
         next.turn === item.turn && next.value === "yes";
     });
-    return {ask: match ? match.value + 4 : receipt, found: Boolean(match)};
+    if (match) return {ask:match.value+4,found:true};
+    // Same scan, same ledger. Consecutive amounts expose the negotiation gap.
+    const counter = tokens.find((item,i) => {
+      const next=tokens[i+1];
+      return item.field==="amount" && item.turn===2 &&
+        next?.field==="amount" && next.turn===3;
+    });
+    return {ask:counter ? Math.max(receipt,counter.value+6) : receipt,found:false};
   }
   const desks = [42,34];
   function trial(index, layout) {

@@ -10,7 +10,7 @@
   const zh = () => document.documentElement.lang !== "en";
   const t = (cn, en) => zh() ? cn : en;
   let run = D.start(), amount = 55;
-  let p = 60, lockedP = 60, computed = false, selected = null;
+  let p = 60, lockedP = 60, computed = false, selected = null, tentative = null;
   let picks = [], desk = 0, layout = "round", summary = false;
   const fmt = n => Number(n.toFixed(2)).toString();
   const label = id => ({
@@ -50,22 +50,22 @@
         actions(btn("restart",t("重谈一局","Replay"))+link("meta")) +
         note("Agent Planning",t("计划要写到下一步。比如「先要 60，如果被拒就接受末轮报价」。重放知道了底线，第一次出价时你还不知道。","A plan includes a fallback. Ask for 60, then take the last offer if refused. The replay reveals a limit you did not know when you acted."));
     }
-    const tip = round===1 ? t("你和对手分 100 枚金币，对方愿意给你 45。每多谈一轮，你能拿到的价值就再打八折。","Split 100 coins with a trader. The other side offers you 45. Each round of delay cuts what you keep by 20%.")
+    const tip = round===1 ? t("你们分 100 枚金币。现在收下 45，或再谈一轮，实收打八折。如果你的报价被拒，对手最后会给你 52，届时要打两次八折。","Split 100 coins. Take 45 now or counter at a 20% delay cost. If they refuse, their final offer will be 52 with two rounds of discount.")
       : proposing ? t("拖动滑杆，决定给自己留多少。对方有一条隐藏的底线，拒绝后只剩最后一次还价。","Set your share. Your partner across the table has a hidden limit. If they refuse, they get one final offer.")
       : t(`对方拒绝了 ${amount}，改给你 52 枚。已经过两轮，接受只能拿到 52 × 0.8²。拒绝则双方得零。`,`They declined ${amount} and offered you 52. Two rounds have passed. Accept for 52 × 0.8² or walk away with zero.`);
     return head(t("GLEE 分奖金  /  月湾集市","GLEE bargaining  /  Moonbay"),
       round===1?t("45 枚，现在收吗？","Take 45 coins now?"):proposing?t("你想给自己留多少？","What will you ask for?"):t("最后一次报价","One final offer"),tip) +
       board(t(`第 ${round} 轮 / 共 3 轮`,`Round ${round} of 3`),t("共 100 枚","100 coins"),`
         <div class="tbl-stacks">
-          <div><img alt="" src="pieces/jade-${stack(take)}.webp"><span>${t("你","You")} <strong id="own">${take}</strong></span></div>
-          <div><img alt="" src="pieces/brass-${stack(100-take)}.webp"><span>${t("对方","Them")} <strong id="other">${100-take}</strong></span></div>
+          <div><img alt="" fetchpriority="high" src="pieces/jade-${stack(take)}.webp"><span>${t("你","You")} <strong id="own">${take}</strong></span></div>
+          <div><img alt="" fetchpriority="high" src="pieces/brass-${stack(100-take)}.webp"><span>${t("对方","Them")} <strong id="other">${100-take}</strong></span></div>
         </div>
         ${proposing?`<input id="counter" type="range" step="1" min="1" max="99" value="${amount}" aria-label="${t("自留金币","Your share")}">`:""}
-        <p id="net-hint">${preview(take)}</p>`) +
+        <p aria-live="polite" id="net-hint">${preview(take)}</p>`) +
       actions(round===1?btn("take",t("接受 45 枚","Take 45"),"primary")+btn("reject",t("拒绝，自己报价","Reject and counter")):
         proposing?btn("offer",t("发出报价","Send offer"),"primary")+btn("restart",t("回到开局","Start over")):
         btn("take",t("接受 52 枚","Take 52"),"primary")+btn("leave",t("结束谈判","Walk away"))) +
-      note("Agent Planning",t("规划就是先想好怎么谈。你要留下多少？如果对方拒绝，下一步怎么办？","Plan both your bid and your fallback. What share would you ask for, and what would you do if they refused?"));
+      note("Agent Planning",t("先定一个计划。下轮至少要到 57 才能超过 45。你打算要多少？如果被拒，要不要收下末轮的 52？","You need at least 57 next round to beat 45. Pick a bid and a fallback. Would you accept 52 in the final round?"));
   }
   function stack(n) {return Math.min(9,Math.max(1,Math.round(n/10)))}
   function preview(n) {
@@ -86,25 +86,41 @@
         `${r[key].first} + ${r[key].low}`,`${r[key].first} + ${r[key].high}`,fmt(r[key].net)]))+
       `<p>${t(`平市 ${100-p}% · 旺市 ${p}% · 各行最后扣推演费 ${r.fee}。`,`Calm ${100-p}% · Boom ${p}% · Final column deducts ${r.fee} for analysis.`)}</p>`;
   }
+  function costComparison() {
+    const without=D.revision(lockedP,false)[tentative].net;
+    const after=D.revision(lockedP,computed)[selected].net;
+    const change=after-without, delta=(change>0?"+":"")+fmt(change);
+    return t(`当时旺市概率 ${lockedP}%。原打算「${routeName(tentative)}」，直接执行的期望是 ${fmt(without)}。${computed?"推演扣 1 枚后":"直接执行后"}，净期望 ${fmt(after)}，差额 ${delta}。`,
+      `At ${lockedP}%, your initial choice “${routeName(tentative)}” was worth ${fmt(without)}. ${computed?"After a 1-coin fee":"With no fee"}, your final expected payoff was ${fmt(after)} (${delta}).`);
+  }
+  function outlook(n) {
+    return t(`每局分 100 枚。若等一局，有 ${100-n}% 的机会共得 85 枚，${n}% 的机会共得 105 枚。`,
+      `Split 100 each deal. Waiting gives a ${100-n}% chance of 85 in total and a ${n}% chance of 105.`);
+  }
   function meta() {
     const r = D.revision(p, computed);
-    const slider = `<div class="tbl-prob"><label for="chance">${t("下局旺市概率","Chance of a boom")}</label><output for="chance" id="prob">${p}%</output></div><input id="chance" type="range" min="0" max="100" step="5" value="${p}" style="--pct:${p}%">`;
+    const slider = `<div class="tbl-prob"><label for="chance">${t("下局旺市概率","Chance of a boom")}</label><output for="chance" id="prob">${p}%</output></div><input id="chance" ${tentative&&!selected?"disabled":""} type="range" min="0" max="100" step="5" value="${p}" style="--pct:${p}%">`;
     if (selected) return head(t("两局期望实收 · 按概率加权","Two deals · probability weighted"),
       `<span id="expected">${routeName(selected)} · ${fmt(r[selected].net)}</span>`,
       t("试着拖动概率。若放弃修订，两局都要 40。现在改能多得 10，等一局则有机会抓住旺市。","Move the probability slider. Forfeiting means asking 40 twice. Revising now adds 10. Waiting can capture a boom.")+
       `<span class="tbl-math">${t("等待比现在改多得","Waiting minus revising now")} = 20 × p − 5</span>`)+
       board(t("重算同一策略","Reprice your policy"),t("p 可调整","Adjust p"),slider+`<div id="branches">${tree(r)+analysis(p,r)}</div>`)+
       actions(btn("challenge",t("进入六局挑战 →","Play six deals →"),"primary")+btn("restart",t("重试","Retry"))+link("memory"))+
-      note("Agent Meta-Planning",t("你决定的是何时动用修订权。这里下局会公布上限，且修改一定生效。如果等不到可靠信息，25% 还成立吗？","You chose when to spend a revision. Here the next limit is revealed and the edit always works. Would 25% survive without that information?"));
+      note("Agent Meta-Planning",costComparison()+t(" 如果下一局看不清行情，25% 还成立吗？"," Would 25% still hold without next deal’s reveal?"));
     return head(t("GLEE 分奖金  /  两局合约","GLEE bargaining  /  Two deals"),
       t("最后一次改计划，何时用？","When should you use your last edit?"),
       t("每局只报一次，智能体原本每次都要 40 枚。现在改成 45，两局都得照办。若保留机会，首局拿 40，下局看清行情再改到当时的上限。","One bid each deal. Your agent asks for 40. Revise to 45 now and it stays locked. Wait and you take 40 first, then revise to the revealed limit before deal two."))+
       board(t("修订权 × 1","1 revision"),t("第 1 局 · 未出价","Deal 1 · No bid yet"),
         `<div class="tbl-path"><div>${t("本局上限","Limit now")}<strong>45</strong></div><i>→</i><div>${t("下局平市","Next · Calm")}<strong>45</strong></div><div>${t("下局旺市","Next · Boom")}<strong>65</strong></div></div>${slider}
-        <div id="branches">${computed?tree(r):`<p>${t("每局分 100 枚。自留不超过上限就成交，超出得零。","Each deal splits 100. Ask above the limit and you get zero.")}</p>`}</div>`)+
-      actions(btn("now",routeName("now"),"primary")+btn("wait",routeName("wait"))+
-        (computed?`<small>${t("已扣 1 枚 · 仍在首局","Paid 1 · Still on deal 1")}</small>`:btn("compute",t("花 1 枚推演","Compare for 1 coin"),"quiet")))+
-      note("Agent Meta-Planning",t("选时机前，还能花 1 枚让智能体算两条路的平均收益。推演不推进对局，也不花掉修订权。","Before acting, pay 1 coin to compare expected payoffs. Thinking advances no deal and uses no revision."));
+        <div id="branches">${computed?tree(r):`<p>${outlook(p)}</p>`}</div>`)+
+      actions(!tentative||computed?
+        btn("now",routeName("now"))+btn("wait",routeName("wait")):
+        btn("execute",t(`直接执行「${routeName(tentative)}」`,`Execute “${routeName(tentative)}”`),"primary")+
+        btn("compute",t("花 1 枚推演","Compare for 1 coin"))+btn("rethink",t("重选","Reset"),"quiet"))+
+      note("Agent Meta-Planning", !tentative?
+        t("先选一个初步打算。下一步你再决定，是照做，还是花 1 枚让智能体帮你算一遍。","Choose a provisional plan. Next, execute it or pay 1 coin to compare both."):
+        computed?t(`原打算「${routeName(tentative)}」。已扣 1 枚，还在首局。你现在可以改选。`,`You first chose “${routeName(tentative)}”. You paid 1 and are still on deal one. Keep or change your choice.`):
+        t("推演只帮你算平均收益，不会透露未来行情。它不推进对局，也不花掉修订权。算过之后，你可以改选。","Analysis only calculates averages. It reveals no future market, advances no deal and uses no revision. You can switch afterwards."));
   }
 
   const layoutName = key => key==="round" ? t("按轮","By round") : t("按字段","By field");
@@ -113,7 +129,8 @@
     return `<div class="tbl-atoms">${facts.map(({turn,field,value})=>{
       const txt = field==="by" ? (value==="me"?t("我提议","I offer"):t("对方提议","They offer")) :
         field==="amount"?t(`我得 ${value}`,`Mine ${value}`):value==="yes"?t("接受","Yes"):t("拒绝","No");
-      return `<span data-field="${field}"><small>${t("轮","R")}${turn}</small>${txt}</span>`;
+      const pair=layout==="round" ? turn===3 && field!=="by" : field==="amount" && turn>=2;
+      return `<span data-field="${field}"${pair?' data-focus="pair"':''}><small>${t("轮","R")}${turn}</small>${txt}</span>`;
     }).join("")}</div>`;
   }
   function memory() {
@@ -140,7 +157,7 @@
       };
       return head(caption+"  /  "+layoutName(picked),t(`开价 ${a.ask}，实收 ${a.net}`,`Asked ${a.ask}, earned ${a.net}`),
         (a.found?t("它读到相邻的「我得 46、接受」，于是在 46 上加了 4。","It saw “Mine 46” next to “Yes” in the same round, so it added 4. "):
-          t("金额和同轮的回应分开了，它没配上，沿用收据上的 46。","The amount was separated from its reply, so the reader used 46 from the receipt. "))+
+          t(`它读到相邻的还价 ${a.counter} 和成交额 46，取 ${a.counter} + 6 与 46 中较大的数，报 ${a.ask}。`,`It read ${a.counter} next to 46 and bid the higher of ${a.counter} + 6 and 46, or ${a.ask}. `))+
         (a.accepted?t("对方当场同意。","The other side accepted."):t(`对方只肯给 ${a.counter}，下一轮拿到 ${a.counter} × 0.9 = ${a.net}。`,`The counter was ${a.counter}. One round later, ${a.counter} × 0.9 = ${a.net}.`)))+
         board(t("同一对手，换种排法","Same partner, both layouts"),t(`上限 ${a.ceiling}`,`Limit ${a.ceiling}`),
           ledger([t("排法","Order"),t("首报","Ask"),t("回应","Reply"),t("实收","Net")],[row("round"),row("field")])+
@@ -149,11 +166,11 @@
         note("Agent Adaptive Memory Selection",t("有限的读者可能漏掉相隔很远的事实。换一种排法，它的第一口价也会跟着变。","A limited reader can miss facts that sit far apart. Reordering them can change its opening offer."));
     }
     return head(caption+"  /  "+t("上次成交 46","Last deal 46"),t("把哪份旧账交给智能体？","Which ledger will you send?"),
-      t("你和对手又要分 100 枚。这次你只选旧账的排法。智能体若看到同轮金额紧挨「接受」，就多要 4 枚，否则照收据要 46。","Last time you split 100. Choose only the order of the record. If the agent sees an amount followed immediately by a same-round “Yes”, it asks for 4 more. Otherwise it asks for the receipted 46.")) +
+      t("再分 100 枚，你只选旧账的排法。智能体按轮读到成交就多要 4 枚。按字段读到连续两次金额，就要上次还价加 6，至少要到成交额。","Split 100 again. Choose the order. By round, the agent sees the accepted bid and adds 4. By field, it compares the last two amounts and asks for the counter plus 6, at least the receipt.")) +
       board(t("上局的 9 条事实","9 facts from the last deal"),`<div class="tbl-switch">${tab("round")+tab("field")}</div>`,atoms()+
-        `<p>${t("上局每轮的提议者、自留金额、回应各占一格。试着切换排法，再决定发哪份。","Each round has a proposer, your share and a reply. Switch layouts before sending one.")}</p>`)+
+        `<p>${t("从左往右逐行读。框出的两格是智能体用到的线索。切换排法，看看它们如何变化。","Read left to right, row by row. The outlines mark the pair the agent reads. Switch layouts to compare.")}</p>`)+
       actions(btn("send",t(`提交「${layoutName(layout)}」并开价`,`Send “${layoutName(layout)}” and bid`),"primary"))+
-      note("Agent Adaptive Memory Selection",t("首报被拒后，智能体会接受对方与上次相同的还价，价值打九折。上限在你提交后揭晓。","If refused, the agent accepts the same counter as last time at a 10% discount. You learn the limit after submitting."));
+      note("Agent Adaptive Memory Selection",t(`被拒就收下上次还价的九折，实收 ${D.desks[desk]} × 0.9 = ${D.desks[desk]*9/10} 枚。提交后才知道对手的上限。`,`Refusal pays 90% of the previous counter, or ${D.desks[desk]*9/10}. The limit is revealed after you commit.`));
   }
 
   function draw(focus=false) {
@@ -164,7 +181,7 @@
       '<button data-do="lesson" aria-pressed="'+(!advanced)+'">'+t("先学规则","Tutorial")+'</button>'+
       '<button data-do="challenge" aria-pressed="'+advanced+'">'+(topic==="memory"?t("四桌挑战","Four desks"):t("六局挑战","Six deals"))+'</button></div></div>';
     const chapters = topics.map((id,i)=>`<a data-topic="${id}" href="${url(id)}" ${topic===id?'aria-current="step"':""}>
-      <span>${done(id)?"✓":"0"+(i+1)}</span><div>${label(id)}<small>${name(id)}</small></div></a>`).join("");
+      <span>${(advanced&&topic===id?runner.score()!==null:done(id))?"✓":"0"+(i+1)}</span><div>${label(id)}<small>${name(id)}</small></div></a>`).join("");
     host.innerHTML=`<div class="tbl-tabs" role="navigation" aria-label="${t("教学关卡","Lessons")}">${chapters}</div>
       ${switcher}<div class="tbl-scene">${chapterView}</div>
       <div class="tbl-foot"><span>${t("模拟教学 · 仅本页保留进度","Simulated · Progress lasts until reload")}</span>
@@ -192,13 +209,14 @@
       host.querySelector("#prob").textContent=n+"%";
       const r=D.revision(p,computed);
       if (computed || selected) host.querySelector("#branches").innerHTML=tree(r)+(selected?analysis(p,r):"");
+      if (!computed && !selected) host.querySelector("#branches").textContent=outlook(p);
       if (selected) host.querySelector("#expected").textContent=routeName(selected)+" · "+fmt(r[selected].net);
     }
   }
   function resetOne() {
     if(inChallenge()) return (topic==="meta"?MetaRun:MemoryRun).reset();
     if (topic==="planning") { run=D.start();amount=55 }
-    if (topic==="meta") { computed=false;selected=null;p=60 }
+    if (topic==="meta") { computed=false;selected=null;tentative=null;p=60 }
     if (topic==="memory") { picks=[];layout="round";desk=0;summary=false }
   }
   function recap() {
@@ -212,6 +230,9 @@
       selected?t("旺市概率 "+lockedP+"%，"+routeName(selected)+"，净期望 "+fmt(D.revision(lockedP,computed)[selected].net)+" 枚。","Boom "+lockedP+"%, "+routeName(selected)+", net expectation "+fmt(D.revision(lockedP,computed)[selected].net)+"."):"",
       picks.length?picks.map(layoutName).join(" → ")+t("，实收 "," · Net ")+D.scores(picks).player:""
     ];
+    for(const [i,score,game] of [[1,MetaRun.score(),t("六局挑战","Six deals")],[2,MemoryRun.score(),t("四桌挑战","Four desks")]]) {
+      if(score!==null) attempts[i]+=(attempts[i]?"<br>":"")+t(`${game}实收 ${fmt(score)} 枚。`,`${game} · ${fmt(score)} coins.`);
+    }
     render(t("月湾分金 · 讨论题","Moonbay · Discussion"),t("你改变了什么？","What did you change?"),
       topics.map((id,i)=>`<div class="tbl-review"><h3>${i+1}. ${name(id)}</h3><p>${rows[i]}</p><strong>${attempts[i]}</strong></div>`).join("")+
       `<p class="minor">${t("本页用确定的教学规则解释研究问题。没有调用语言模型，也没有使用真人记录或论文实验结果。","These are teaching rules. No language model, player records or paper results are used.")}</p>`);
@@ -242,8 +263,13 @@
     else if(key==="reject") run=D.act(run,"reject");
     else if(key==="leave") run=D.act(run,"leave");
     else if(key==="offer") run=D.act(run,"offer",amount);
+    else if(key==="rethink") tentative=null;
     else if(key==="compute") computed=true;
-    else if(key==="now" || key==="wait") {selected=key;lockedP=p}
+    else if(key==="execute") selected=tentative;
+    else if(key==="now" || key==="wait") {
+      if(computed) selected=key;
+      else {tentative=key;lockedP=p}
+    }
     else if(key==="round" || key==="field") layout=key;
     else if(key==="send") picks.push(layout);
     else if(key==="next-desk") {
