@@ -141,7 +141,8 @@
       </header>`;
       shadow.getElementById("lang").onclick=()=>{
         writeLanguage(lang==="en"?"zh":"en");
-        if(query.has("lang")){
+        const query = new URLSearchParams(location.search);
+        if(query.has("lang")||home){
           query.set("lang",lang);
           history.replaceState(history.state,"",location.pathname+"?"+query+location.hash);
         }
@@ -164,6 +165,14 @@
     });
     render();
     window.addEventListener("ael:view",render);
+    if(home)window.addEventListener("popstate",()=>{
+      const next=new URLSearchParams(location.search).get("lang");
+      if(["en","zh"].includes(next)&&next!==lang){
+        writeLanguage(next);
+        window.dispatchEvent(new CustomEvent("ael:language",{detail:lang}));
+        render();
+      }
+    });
     document.body.prepend(bar);
     const icon=document.querySelector("link[rel=icon]")||document.createElement("link");
     icon.rel="icon";icon.type="image/svg+xml";icon.href=url("/favicon.svg?v=3");document.head.append(icon);
