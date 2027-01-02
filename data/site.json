@@ -221,18 +221,21 @@
           "items": [
             {
               "slug": "glee-economic-games",
+              "view": "system",
               "key": "Agent economies",
               "title": "GLEE · Economic games",
               "question": "Can an agent reach a deal while earning less for the person it represents?"
             },
             {
               "slug": "anl-automated-negotiation",
+              "view": "multiple",
               "key": "Multi-agent systems",
               "title": "ANL · Automated negotiation",
               "question": "When should an agent make a concession if it doesn’t know the other side’s limits?"
             },
             {
               "slug": "wsdm-agentic-search",
+              "view": "single",
               "key": "Learning and memory",
               "title": "WSDM Cup · Agentic search",
               "question": "When does a successful search from the past lead an agent astray on a new task?"
@@ -576,18 +579,21 @@
           "items": [
             {
               "slug": "glee-economic-games",
+              "view": "system",
               "key": "智能体经济",
               "title": "GLEE · 多智能体经济博弈",
               "question": "智能体谈成了交易，委托人却赚得更少吗？"
             },
             {
               "slug": "anl-automated-negotiation",
+              "view": "multiple",
               "key": "多智能体系统",
               "title": "ANL · 自动谈判",
               "question": "不知道对手的底价时，谈判智能体应该何时让步？"
             },
             {
               "slug": "wsdm-agentic-search",
+              "view": "single",
               "key": "学习与记忆",
               "title": "WSDM Cup · 智能体搜索",
               "question": "曾经成功的搜索路径，何时会误导面对新任务的智能体？"

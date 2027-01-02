@@ -161,8 +161,7 @@ header {
   border: 0;
 }
 
-header::after,
-.hero::after {
+header::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -173,8 +172,9 @@ header::after,
   width: min(94%, 84rem);
 }
 
-.hero::after {
-  width: min(91.5%, 80rem);
+[data-page="home"] header::after,
+[data-page="home"] .lang::before {
+  content: none;
 }
 
 .mast,
@@ -298,14 +298,17 @@ header nav a:hover,
 /* ==========================================================================
    Buttons & Links
    ========================================================================== */
-.actions {
+.hero .actions {
   margin-top: clamp(1.35rem, 1.8vw, 1.75rem);
-  gap: 0.85rem;
+  max-width: min(58%, 35rem);
+  gap: 0.3rem clamp(1.35rem, 2vw, 2rem);
   flex-wrap: wrap;
 }
 
-.hero .actions {
-  max-width: min(58%, 35rem);
+.secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
 }
 
 .hero .actions a {
@@ -353,7 +356,13 @@ header nav a:hover,
   color: #fff;
 }
 
-.secondary,
+.hero .actions .secondary {
+  border: 0;
+  padding-inline: 0;
+  font-weight: 400;
+  -webkit-text-stroke: 0.36px;
+}
+
 .button-secondary {
   border-color: #26756a;
   background: var(--paper);
@@ -362,7 +371,6 @@ header nav a:hover,
   -webkit-text-stroke: 0.36px;
 }
 
-.secondary:hover,
 .button-secondary:hover {
   background: var(--panel);
   border-color: var(--teal);
@@ -376,8 +384,7 @@ header nav a:hover,
 }
 
 #more-news,
-.text-link,
-.under {
+.text-link {
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.9375rem;
@@ -386,8 +393,7 @@ header nav a:hover,
   color: var(--teal);
 }
 
-.text-link,
-.under {
+.text-link {
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
@@ -404,7 +410,6 @@ header nav a:hover,
 }
 
 .text-link:hover,
-.under:hover,
 #more-news:hover,
 .source:hover {
   color: var(--teal-dark, #00473f);
@@ -444,12 +449,19 @@ html[lang="zh-CN"] .kicker {
   isolation: isolate;
   overflow: hidden;
   background: var(--paper);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   min-height: clamp(27rem, 35vw, 31rem);
 }
 
+/* Let just the background network fade into the paper at both edges. */
+.hero [data-ael-field] {
+  mask-image: linear-gradient(transparent, #000 3.5rem, #000 calc(100% - 4rem), transparent);
+}
+
 .intro {
+  grid-area: 1 / 1;
   padding-block: clamp(2.5rem, 3.5vw, 3.5rem) clamp(3rem, 4.2vw, 4.2rem);
   position: relative;
 }
@@ -538,12 +550,12 @@ html[lang="zh-CN"] .intro p.purpose {
 }
 
 .research-view {
-  position: absolute;
-  right: max(var(--pad), calc((100% - var(--max)) / 2));
+  /* Let a wrapped caption reserve its own clearance above the divider. */
+  grid-area: 1 / 1;
+  justify-self: end;
+  margin-right: max(var(--pad), calc((100% - var(--max)) / 2));
   width: min(33.5vw, 24.5rem);
-  margin: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  margin-block: clamp(1.75rem, 2.6vw, 2.5rem);
 }
 
 .lab-scene {
@@ -792,8 +804,80 @@ html[lang="zh-CN"] .intro p.purpose {
 /* ==========================================================================
    Homepage Sections: Frontier Lab News, GLEE Feature & Registers
    ========================================================================== */
+.home-divider {
+  --mark-size: clamp(2rem, 3.2vw, 2.75rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 0;
+  color: var(--teal);
+  pointer-events: none;
+}
+
+.home-divider::before,
+.home-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+.divider-dots {
+  width: calc(var(--mark-size) * 100 / 44);
+  fill: currentColor;
+}
+
+.divider-mark {
+  --x: 122;
+  width: var(--mark-size);
+  fill: currentColor;
+}
+
+.divider-mark .ael-logo-halos {
+  display: none;
+}
+
+.divider-mark .ael-logo-back :last-child,
+.divider-mark .ael-front-dot-3 {
+  --x: 110;
+}
+
+.divider-mark .ael-logo-back :first-child,
+.divider-mark .ael-front-dot-2 {
+  --x: 134;
+}
+
+/* Wait for the hero's motion control, which also respects reduced motion. */
+.hero:not(.paused):has(.motion:not([hidden])) + .home-divider {
+  --motion-state: running;
+}
+
+.home-divider circle:not(.ael-halo) {
+  stroke: currentColor;
+  stroke-width: 0;
+  animation: divider-pulse 3.8s ease-in-out calc(var(--x) * 14ms) infinite;
+  animation-play-state: var(--motion-state, paused);
+}
+
+/* Move the SVG centers directly, keeping the fine dots sharp and the mark in place. */
+.home-divider .divider-dots circle {
+  animation-name: divider-pulse, divider-wave;
+}
+
+@keyframes divider-pulse {
+  0%, 52%, 100% { stroke-width: 0; fill: currentColor; stroke: currentColor; }
+  24% { stroke-width: 0.9px; fill: #00947e; stroke: #00947e; }
+}
+
+@keyframes divider-wave {
+  0%, 58%, 100% { cy: 10px; }
+  24% { cy: 7.7px; }
+  44% { cy: 10.65px; }
+}
+
 .section {
-  padding-block: clamp(2.2rem, 3.2vw, 3.5rem) clamp(2.8rem, 4vw, 4.5rem);
+  --column-gap: clamp(1.75rem, 4.25vw, 4.5rem);
+  --row-gap: clamp(2.25rem, 3vw, 2.75rem);
 }
 
 .section-head,
@@ -806,19 +890,20 @@ html[lang="zh-CN"] .intro p.purpose {
 
 .section-head {
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: clamp(1.35rem, 1.8vw, 1.9rem);
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(1.6rem, 2.1vw, 2.25rem);
 }
 
 #news {
-  padding-top: clamp(1.5rem, 2vw, 2.1rem);
+  padding-block: clamp(2rem, 3vw, 3.4rem) clamp(3.6rem, 5vw, 6rem);
 }
 
 #news h2 {
   font-size: clamp(1.45rem, 1.9vw, 1.9rem);
 }
 
-#more-news {
+#more-news,
+.register .text-link {
   min-height: 2.5rem;
   font-size: 0.9375rem;
   gap: 0.55em;
@@ -842,12 +927,13 @@ html[lang="zh-CN"] .intro p.purpose {
   transform: rotate(45deg);
 }
 
-.stories {
-  --gap: clamp(1.15rem, 2vw, 2.1rem);
+/* Align projects with the news columns and give paper titles two columns. */
+.stories,
+.selected-projects,
+.entry.paper {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: calc(2 * var(--gap));
-  row-gap: 2.25rem;
+  gap: var(--row-gap) var(--column-gap);
 }
 
 .story {
@@ -858,21 +944,6 @@ html[lang="zh-CN"] .intro p.purpose {
   display: none;
 }
 
-.story:after {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--gap));
-  top: 1px;
-  bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
-
-.stories.featured .story:first-child:after,
-.stories:not(.featured) .story:nth-child(3n + 1):after {
-  display: none;
-}
-
 .info {
   justify-content: space-between;
   gap: 0.5rem;
@@ -880,6 +951,10 @@ html[lang="zh-CN"] .intro p.purpose {
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+}
+
+.story .info {
+  gap: 0.25rem 0.75rem;
 }
 
 .info span {
@@ -904,7 +979,8 @@ html[lang="zh-CN"] .intro p.purpose {
   letter-spacing: 0;
 }
 
-.story h3 {
+.story h3,
+.project h3 {
   margin: 0.8rem 0 0.55rem;
   text-wrap: balance;
 }
@@ -915,7 +991,10 @@ html[lang="zh-CN"] .intro p.purpose {
   inset: 0;
 }
 
-.story:hover h3 {
+.story:hover h3,
+.entry:hover h3,
+.register .text-link:hover span:first-child,
+.hero .secondary:hover {
   color: var(--teal);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -926,6 +1005,7 @@ html[lang="zh-CN"] .intro p.purpose {
 .entry p {
   font-size: 0.95rem;
   line-height: 1.58;
+  color: #36433e;
 }
 
 .story:focus-within {
@@ -939,25 +1019,61 @@ html[lang="zh-CN"] .intro p.purpose {
 
 /* Editorial Registers (Selected Projects & Publications on Home) */
 .register {
-  padding-block: clamp(2.8rem, 4vw, 4.25rem) 0;
+  padding-top: clamp(3.75rem, 6vw, 6.5rem);
 }
 
-.entry {
-  display: grid;
-  grid-template-columns: 23% 1fr;
-  gap: 4%;
-  padding-block: 1.4rem;
-  border-top: 1px solid var(--line);
+.register .section-head,
+.project-links {
+  flex-wrap: wrap;
 }
 
-.entry:last-of-type,
-.entry:nth-last-child(2):has(+ .under) {
-  border-bottom: 1px solid var(--line);
+.project-links {
+  display: flex;
+  gap: 0 clamp(1rem, 2.4vw, 2.25rem);
 }
 
-.under {
-  display: inline-flex;
-  margin-top: 1.2rem;
+.register .text-link {
+  text-decoration: none;
+}
+
+.register .arrow {
+  font-size: 1.2em;
+  -webkit-text-stroke: 0;
+}
+
+/* The gutters break the rules at exactly the same places as the columns. */
+.project::before,
+.section-head + .paper > div::before {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-bottom: clamp(1rem, 1.32vw, 1.4rem);
+  background: #448e84;
+}
+
+.project .key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project .key svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  fill: currentColor;
+}
+
+.project p {
+  text-wrap: balance;
+}
+
+.paper > :last-child {
+  grid-column: span 2;
+}
+
+.paper + .paper {
+  margin-top: var(--row-gap);
 }
 
 .key {
@@ -969,7 +1085,7 @@ html[lang="zh-CN"] .intro p.purpose {
 
 .key small {
   display: block;
-  color: var(--soft);
+  color: var(--muted);
   font-weight: 400;
   font-size: 0.84rem;
   line-height: 1.45;
@@ -977,23 +1093,15 @@ html[lang="zh-CN"] .intro p.purpose {
 }
 
 .entry h3 {
-  max-width: 42em;
+  font-size: clamp(1.2rem, 1.45vw, 1.42rem);
+  max-width: 33em;
 }
 
-.entry:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  color: var(--teal);
-}
-
-.entry p {
+.paper p {
   margin-top: 0.5rem;
 }
 
-#news .story p,
 .sheet p,
-.entry p,
 .footer-main p {
   color: var(--ink);
 }
@@ -2456,12 +2564,11 @@ html[lang="zh-CN"] .badge {
   width: 100%;
   height: 100%;
   border-radius: 1.02rem;
-  background: linear-gradient(155deg, #fcfdfb 0%, #eaf4f0 100%);
-  border: 1.6px solid var(--teal);
+  background: var(--paper);
+  border: 1px solid #00675B26;
   box-shadow:
-    inset 0 0 0 1.1px #ffffff,
-    0 12px 28px -7px rgba(8, 46, 40, 0.28),
-    0 3px 8px rgba(8, 46, 40, 0.12);
+    0 4px 16px rgba(8, 46, 40, 0.12),
+    0 1px 3px rgba(8, 46, 40, 0.05);
   color: var(--teal);
   --ael-front-base: #00675b;
   --ael-front-online: #10b981;
@@ -2954,18 +3061,22 @@ dialog.agent-dialog[open] {
   }
 }
 
-@media (max-width: 576px) {
+/* Keep the launcher in the page margin once the wide gutters disappear. */
+@media (max-width: 86rem) {
   .agent-dock {
-    right: 0.85rem;
-    bottom: 0.85rem;
+    right: 0.45rem;
+    bottom: 1rem;
   }
   .agent-dock-launcher {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
   .agent-dock-medallion {
-    border-radius: 0.98rem;
+    border-radius: 0.85rem;
   }
+}
+
+@media (max-width: 576px) {
   dialog.agent-dialog {
     width: calc(100vw - 1rem);
     max-height: calc(100dvh - 1rem);
@@ -3232,6 +3343,15 @@ footer {
   margin-top: clamp(3rem, 4.8vw, 5.5rem);
 }
 
+[data-page="home"] footer {
+  background: #eff4ef;
+  margin-top: clamp(3.5rem, 5.6vw, 6.25rem);
+}
+
+[data-page="home"] .credit {
+  border-top: 0;
+}
+
 .footer-main,
 .credit {
   justify-content: space-between;
@@ -3338,9 +3458,6 @@ html[lang="zh-CN"] #level-text {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1230px) {
-  .stories {
-    --gap: 2.1vw;
-  }
   .info {
     font-size: 0.96rem;
   }
@@ -3365,7 +3482,6 @@ html[lang="zh-CN"] #level-text {
   }
   .research-view {
     width: min(34vw, 23rem);
-    right: var(--pad);
   }
   .hero {
     min-height: clamp(25.5rem, 38vw, 29rem);
@@ -3382,8 +3498,9 @@ html[lang="zh-CN"] #level-text {
   .info span {
     gap: 0.4rem;
   }
-  .stories {
-    --gap: 1.85vw;
+  .story .info {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .info .icon {
     height: 1.3rem;
@@ -3417,6 +3534,8 @@ html[lang="zh-CN"] #level-text {
   }
   header nav a {
     padding: 0.85rem 0;
+  }
+  body:not([data-page="home"]) header nav a {
     border-top: 1px solid var(--line);
   }
   .toggle {
@@ -3464,7 +3583,7 @@ html[lang="zh-CN"] #level-text {
   }
   .research-view {
     width: 35.5vw;
-    right: 3vw;
+    margin-right: 3vw;
   }
   #level-text {
     padding-inline: 6px;
@@ -3476,19 +3595,8 @@ html[lang="zh-CN"] #level-text {
   #level-text span {
     font-size: 0.8rem;
   }
-  .stories {
-    --gap: 2.2vw;
-  }
-  .story .info {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
   .story h3 {
     margin-top: 0.65rem;
-  }
-  .entry {
-    grid-template-columns: 25% 1fr;
   }
   .footer-links {
     column-gap: 1.4rem;
@@ -3514,11 +3622,11 @@ html[lang="zh-CN"] #level-text {
     width: 1.85em;
     height: 1.85em;
   }
-  header::after,
-  .hero::after {
+  header::after {
     width: calc(100% - 2 * var(--pad));
   }
   .hero {
+    display: flex;
     flex-direction: column;
   }
   .intro {
@@ -3575,7 +3683,7 @@ html[lang="zh-CN"] #level-text {
   .hero .actions {
     max-width: none;
     margin-top: 1.4rem;
-    gap: 0.72rem min(3vw, 0.85rem);
+    column-gap: clamp(1rem, 4.5vw, 1.6rem);
   }
   .hero .actions a {
     padding: 0.6rem 1.2rem;
@@ -3583,14 +3691,12 @@ html[lang="zh-CN"] #level-text {
     gap: 0.48em;
   }
   .research-view {
-    position: relative;
-    inset: auto;
-    transform: none;
     width: min(88%, 25rem);
     margin: 1.65rem auto 2.6rem;
   }
   .motion {
-    right: 1.5%;
+    left: 1.5%;
+    right: auto;
   }
   #level-text {
     margin-top: 0.87rem;
@@ -3602,26 +3708,17 @@ html[lang="zh-CN"] #level-text {
   #level-text span {
     font-size: 0.85rem;
   }
-  .stories {
+  .stories,
+  .selected-projects,
+  .entry.paper {
     grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .story {
-    padding-block: 1.45rem;
-    border-top: 1px solid var(--line);
-  }
-  .story:last-child {
-    padding-bottom: 0;
-  }
-  .story:after {
-    display: none;
   }
   .story .info {
     align-items: center;
     flex-direction: row;
-    gap: 0.75rem;
   }
-  .story h3 {
+  .story h3,
+  .project h3 {
     margin: 0.75rem 0 0.4rem;
     font-size: 1.22rem;
   }
@@ -3629,28 +3726,38 @@ html[lang="zh-CN"] #level-text {
   .entry p {
     font-size: 0.94rem;
   }
-  .section {
-    padding-block: 1.85rem;
+  #news {
+    padding-bottom: 3rem;
   }
   .section-head {
-    margin-bottom: 1rem;
+    margin-bottom: 1.65rem;
     gap: 0.5rem;
   }
   h2,
   #news h2 {
     font-size: clamp(1.3rem, 5.2vw, 1.65rem);
   }
-  #more-news {
+  #more-news,
+  .register .text-link {
     font-size: 0.88rem;
     gap: 0.32em;
   }
   .register {
-    padding-block: 2.35rem 0;
+    padding-top: 3.5rem;
   }
-  .entry {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding-block: 1.25rem;
+  .entry.paper {
+    gap: 0.65rem;
+  }
+  .project::before,
+  .section-head + .paper > .key::before {
+    width: 4rem;
+    margin-bottom: 0.8rem;
+  }
+  .section-head + .paper > div:last-child::before {
+    content: none;
+  }
+  .paper > :last-child {
+    grid-column: auto;
   }
   .key {
     font-size: 0.92rem;
@@ -3762,9 +3869,17 @@ html[lang="zh-CN"] #level-text {
   .research-view {
     margin-bottom: 2.5rem;
   }
-  .motion {
-    width: 36px;
-    height: 36px;
+  #level-text {
+    max-width: calc(100vw - 7rem);
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .section-head {
+    justify-content: flex-start;
+    column-gap: 1.25rem;
+  }
+  #more-news {
+    flex: none;
   }
   .story h3 {
     font-size: 1.18rem;
@@ -3822,7 +3937,8 @@ html[lang="zh-CN"] #level-text {
   #news h2 {
     font-size: 5.65vw;
   }
-  #more-news {
+  #more-news,
+  .register .text-link {
     font-size: 0.8rem;
   }
   .credit {
@@ -3867,7 +3983,6 @@ html[lang="zh-CN"] #level-text {
 #research.ael-study {
   --study-ink: #202826;
   --study-accent: #00675b;
-  --study-rule: #84b5a3;
   --study-paper: #dfeee4;
   --study-serif: var(--serif, Georgia, "Songti SC", "Noto Serif CJK SC", serif);
   color: var(--study-ink);
@@ -3880,8 +3995,8 @@ html[lang="zh-CN"] #level-text {
 .ael-study *, .ael-study *::before, .ael-study *::after { box-sizing: border-box }
 .ael-study .study-page { width: min(100% - 2 * var(--pad,4.5vw), var(--max,76rem)); margin-inline:auto }
 .ael-study .study-grid { display:grid; grid-template-columns: 1.17fr 1fr; gap:6%; align-items:center }
-.ael-study .study-eyebrow { display:flex; align-items:center; gap:.75rem; color:#174D41; font-size:0.875rem; line-height:1.5; letter-spacing:-.006em }
-.ael-study .study-eyebrow i { display:block; width:2.2em; border-top:1px solid; opacity:.82 }
+.ael-study .study-eyebrow { display:flex; align-items:center; gap:.62rem; color:#174D41; font-size:0.875rem; line-height:1.5; letter-spacing:-.006em }
+.ael-study .study-eyebrow i { width:.28em; height:.28em; border-radius:50%; background:currentColor; opacity:.72 }
 .ael-study .study-eyebrow span:first-child {font-weight:600}
 .ael-study .study-eyebrow span:last-child {font-size:.94em; letter-spacing:.05em}
 #research.ael-study h2 {
@@ -3902,14 +4017,14 @@ html[lang="zh-CN"] #level-text {
 .ael-study .study-value { font:400 44px var(--study-serif); fill:#174D41; letter-spacing:-.042em; font-variant-numeric:lining-nums tabular-nums }
 .ael-study .study-figure figcaption {text-align:center;font-size:clamp(.8rem,.88vw,.88rem); line-height:1.58; color:#305a50; margin:.55em auto 0;text-wrap:balance}
 .ael-study .study-note {margin:1.5rem 0 0}
-.ael-study .study-note summary {list-style:none;display:inline-flex;align-items:center;gap:.75em;padding:.5rem 0 .35rem;color:#00675B;cursor:pointer;font-weight:600;border-bottom:1px solid #468578;font-size:0.9375rem;letter-spacing:-.012em}
+.ael-study .study-note summary {list-style:none;display:inline-flex;align-items:center;gap:.75em;padding:.5rem 0 .35rem;color:#00675B;cursor:pointer;font-weight:600;font-size:0.9375rem;letter-spacing:-.012em}
 .ael-study .study-note summary::-webkit-details-marker{display:none}
 .ael-study summary svg {width:1.05em;height:1.05em;flex:none;transition:transform .24s ease}
 .ael-study .study-note[open] summary svg{transform:rotate(45deg)}
-.ael-study .study-note summary:hover {color:#123830;border-color:currentColor}
+.ael-study .study-note summary:hover {color:#123830}
 .ael-study :is(summary,a):focus-visible{outline:2px solid var(--study-accent);outline-offset:5px}
 .ael-study .study-note[open] .note-closed,.ael-study .study-note:not([open]) .note-open{display:none}
-.ael-study .study-inside {display:grid;grid-template-columns:1.17fr 1fr;gap:6%;margin:1.55rem auto 0;border-top:1px solid var(--study-rule);padding-top:1.65rem}
+.ael-study .study-inside {display:grid;grid-template-columns:1.17fr 1fr;gap:6%;margin:2.25rem auto 0}
 #research.ael-study .study-inside h3{font:400 clamp(1.2rem,1.42vw,1.4rem)/1.25 var(--study-serif);margin:0 0 .5em;letter-spacing:-.02em}
 .ael-study .study-inside p {margin:.55rem 0;color:var(--study-ink);font-size:0.95rem;line-height:1.64;text-wrap:pretty}
 .ael-study:lang(zh) .study-inside p {line-height:1.8}
@@ -3944,7 +4059,7 @@ html[lang="zh-CN"] #level-text {
   .ael-study .study-label{font-size:22px}
   .ael-study .study-value{font-size:46px}
   .ael-study .study-note{margin-top:1.1rem}
-  .ael-study .study-inside{margin-top:1.3rem;padding-top:1.25rem}
+  .ael-study .study-inside{margin-top:1.5rem}
   .ael-study .study-inside>div+div{padding-top:.95rem}
 }
 @media(prefers-reduced-motion:reduce){.ael-study summary svg{transition:none}}
