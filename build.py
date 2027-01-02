@@ -82,6 +82,26 @@ def agent_logo_svg(css_class: str = "agent-logo-icon") -> str:
         "</g></svg>"
     )
 
+
+def home_divider() -> str:
+    """Taper the two runs of dots toward the rules, keeping the mark at its original proportions."""
+    dots = ((6, 1), (16, 1.25), (26, 1.55), (37, 2), (49, 2.45), (62, 3), (76, 3.6))
+
+    def wing(right: bool) -> str:
+        # The phase follows the x position across the full 100 + 44 + 100 unit motif.
+        circles = "".join(
+            f'<circle cx="{100 - x if right else x}" cy="10" r="{r}" style="--x:{244 - x if right else x}"/>'
+            for x, r in dots
+        )
+        return f'<svg class="divider-dots" viewBox="0 0 100 20">{circles}</svg>'
+
+    return (
+        '<div class="wrap home-divider" aria-hidden="true">'
+        f'{wing(False)}{agent_logo_svg("divider-mark")}{wing(True)}'
+        "</div>"
+    )
+
+
 PERSPECTIVE_ICONS = {
     "single": '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.4"/></svg>',
     "multiple": (
@@ -1067,9 +1087,10 @@ class SiteBuilder:
         proj_entries: list[str] = []
         for p_item in sp["items"]:
             href = self.project_path(lang, p_item["slug"])
+            icon = PERSPECTIVE_ICONS.get(p_item.get("view"), "")
             proj_entries.append(
                 f'<a class="entry project" href="{esc(href)}">'
-                f'<span class="key">{esc(p_item["key"])}</span>'
+                f'<span class="key">{icon}{esc(p_item["key"])}</span>'
                 f'<div><h3>{esc(p_item["title"])}</h3><p>{esc(p_item["question"])}</p></div>'
                 f"</a>"
             )
@@ -1102,9 +1123,10 @@ class SiteBuilder:
             f'      <p class="purpose">{esc(h["purpose"])}</p>\n'
             f'      <div class="actions">'
             f'<a class="primary" href="{esc(self.page_path(lang, "research"))}">{esc(h["primaryCta"])}</a>'
+            f'<div class="secondary-actions">'
             f'<a class="secondary" href="{esc(self.page_path(lang, "publications"))}">{BOOK_SVG}{esc(h["publicationsCta"])}</a>'
             f'<a class="secondary" href="{esc(self.workshop_path(lang))}">{WORKSHOP_SVG}{esc(h["workshopCta"])}</a>'
-            f"</div>\n"
+            f"</div></div>\n"
             f"    </div>\n"
             f'    <figure class="research-view">\n'
             f'      <div class="lab-scene" id="agents">\n'
@@ -1119,6 +1141,7 @@ class SiteBuilder:
             f"    </figure>\n"
             f'    <script src="{esc(asset_base)}/ael-particles.js" defer></script>\n'
             f"  </section>\n"
+            f"  {home_divider()}\n"
             f'  <section id="news" class="wrap section" aria-labelledby="news-heading">\n'
             f'    <div class="section-head">\n'
             f'      <h2 id="news-heading">{esc(news_cfg["heading"])}</h2>\n'
@@ -1134,15 +1157,17 @@ class SiteBuilder:
             f'  <section class="section wrap register" id="projects" aria-labelledby="selected-projects-heading">\n'
             f'    <div class="section-head">\n'
             f'      <h2 id="selected-projects-heading">{esc(sp["heading"])}</h2>\n'
-            f'      <a class="text-link" href="{esc(self.page_path(lang, "projects"))}">{esc(sp["allProjectsCta"])}</a>\n'
+            f'      <div class="project-links">\n'
+            f'        {self.text_link(self.page_path(lang, "research"), sp["allDirectionsCta"], lang)}\n'
+            f'        {self.text_link(self.page_path(lang, "projects"), sp["allProjectsCta"], lang)}\n'
+            f"      </div>\n"
             f"    </div>\n"
-            f'    {"".join(proj_entries)}\n'
-            f'    <a class="under" href="{esc(self.page_path(lang, "research"))}">{esc(sp["allDirectionsCta"])}</a>\n'
+            f'    <div class="selected-projects">{"".join(proj_entries)}</div>\n'
             f"  </section>\n"
             f'  <section class="section wrap register" id="publications" aria-labelledby="home-publications-heading">\n'
             f'    <div class="section-head">\n'
             f'      <h2 id="home-publications-heading">{esc(pub_sec["heading"])}</h2>\n'
-            f'      <a class="text-link" href="{esc(self.page_path(lang, "publications"))}">{esc(pub_sec["allPublicationsCta"])}</a>\n'
+            f'      {self.text_link(self.page_path(lang, "publications"), pub_sec["allPublicationsCta"], lang)}\n'
             f"    </div>\n"
             f'    {"".join(pub_entries)}\n'
             f"  </section>"
